@@ -1,6 +1,6 @@
 import { TransitionLink } from "@/components/layout/PageTransition";
 import Image from "next/image";
-import { ArrowRight, Camera, Film, Palette, Terminal } from "lucide-react";
+import { ArrowRight, Camera, Film, Palette, Sparkles, Terminal } from "lucide-react";
 import type { Metadata } from "next";
 
 import { assetPath } from "@/lib/paths";
@@ -11,6 +11,7 @@ import {
   getPhotographyWorks,
   getVideographyWorks,
 } from "@/data/creative";
+import { vibeCodingClips, vibeCodingPhotos } from "@/data/vibeCoding";
 
 export const metadata: Metadata = routeMetadata("/creative/", {
   title: "Creative Directory",
@@ -28,6 +29,7 @@ export default function CreativeLandingPage() {
   const videographyCount = getVideographyWorks().length;
   const graphicDesignCount = getGraphicDesignWorks().length;
   const creativeCodeCount = getCreativeCodeWorks().length;
+  const vibeCodingCount = vibeCodingPhotos.length + vibeCodingClips.length;
 
   const disciplines = [
     {
@@ -98,6 +100,23 @@ export default function CreativeLandingPage() {
         poster: assetPath("/assets/photography/Creative/creative%20code/creative-code-poster.webp"),
       },
     },
+    {
+      id: "vibe-coding",
+      number: "05",
+      title: "VIBE CODING",
+      subtitle: "AI-Assisted Engineering Process Archive",
+      description:
+        "Behind-the-scenes field photographs and screen recordings documenting AI-assisted coding sessions, workstation setups, mobile previews, and terminal workflows.",
+      count: `${String(vibeCodingCount).padStart(2, "0")} Process Records`,
+      tag: "Process Archive",
+      href: "/creative/vibe-coding",
+      icon: Sparkles,
+      preview: {
+        type: "image" as const,
+        src: assetPath("/assets/photography/Creative/vibe-coding/vibe-12.webp"),
+        alt: "Vibe Coding workstation with 3D scene preview",
+      },
+    },
   ];
 
   return (
@@ -118,7 +137,7 @@ export default function CreativeLandingPage() {
               A structured directory organized into four distinct creative disciplines: lens-based photography, motion videography, print &amp; publication design, and computational code.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>04 Disciplines</span>
+              <span>05 Disciplines</span>
               <span>•</span>
               <span>Select Category To Explore</span>
             </div>
@@ -126,7 +145,7 @@ export default function CreativeLandingPage() {
         </div>
       </div>
 
-      {/* 4 Discipline Directory Cards */}
+      {/* 5 Discipline Directory Cards */}
       <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
         {disciplines.map((item) => {
           const Icon = item.icon;
@@ -223,7 +242,7 @@ export default function CreativeLandingPage() {
       {/* Continuity Footer */}
       <div className="max-w-6xl mx-auto mt-32 pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
         <span className="text-zinc-500 uppercase tracking-wider">
-          DEMONZ Visual Architecture // 4 Categories Active &amp; Verified
+          DEMONZ Visual Architecture // 5 Categories Active &amp; Verified
         </span>
         <TransitionLink
           href="/work"

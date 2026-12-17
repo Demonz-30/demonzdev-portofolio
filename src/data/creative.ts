@@ -605,35 +605,34 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (1280 × 720 px)"
     }
   },
-// BLOCKED (content integrity): no distinct authentic original for this work was found in _staging/downloads or public. It still shares 16,9.webp with #16 robusta-lampung-composition; no substitution made.
 {
-    id: "joglo-community-gathering",
-    slug: "joglo-community-gathering",
+    id: "pouch-studio-cutout",
+    slug: "pouch-studio-cutout",
     number: "17",
-    title: "JOGLO COMMUNITY GATHERING",
-    category: "Event Documentary",
-    tagline: "Traditional Architectural Setting & Collective Presence",
-    shortIntro: "Environmental documentary photograph of a community gathering within an authentic wooden Joglo hall.",
-    description: "Wide-angle observational capture of community participants gathered under the exposed timber rafters of a traditional Joglo structure. The composition documents cultural cohesion, shared interaction, and spatial architecture.",
-    image: assetPath("/assets/photography/Creative/fotografi/16,9.webp"),
-    width: 1280,
-    height: 720,
-    aspectRatio: "16/9",
-    orientation: "landscape",
+    title: "DEMONZ COFFEE // STUDIO POUCH CUTOUT",
+    category: "Commercial Product",
+    tagline: "Sealed Robusta Pouch on a Clean Neutral Surface",
+    shortIntro: "Studio product photograph of the sealed black Demonz Coffee Robusta pouch standing upright against a light neutral surface.",
+    description: "A direct commercial product study documenting the finished stand-up pouch: matte black packaging, origin label typography, and the signature coffee splash graphic photographed upright under even studio light.",
+    image: assetPath("/assets/photography/Creative/fotografi/pouch-studio-cutout.webp"),
+    width: 900,
+    height: 1600,
+    aspectRatio: "9/16",
+    orientation: "portrait",
     year: "2026",
-    role: "Event & Documentary Photography",
-    tools: ["Documentary Capture", "Architectural Framing", "Ambient Light", "Cultural Context"],
+    role: "Product Photography & Packaging Documentation",
+    tools: ["Product Photography", "Packaging Detail", "Studio Lighting", "Commercial Composition"],
     visualDetails: {
-      composition: "Symmetrical wide framing utilizing vertical wooden pillars as natural frames",
-      lighting: "Diffused open-hall ambient daylight balanced with interior incandescent pendants",
-      colorPalette: "Rich natural teak timbers, clean tile reflections, and diverse textile tones"
+      composition: "Vertically centered stand-up pouch filling the frame edge-to-edge",
+      lighting: "Even soft studio light with gentle falloff on a pale neutral backdrop",
+      colorPalette: "Matte black pouch, warm roast amber graphic, and light grey surface"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "1280 × 720 px",
-      format: "WebP (1280 × 720 px)"
+      dimensions: "900 × 1600 px",
+      format: "WebP (900 × 1600 px)"
     }
   },
 // VERIFIED ASSET: 16,9 (2).webp perceptually matches _staging/downloads/Photography/1QxNDPU5-RIdlGgX1mw3y_yUv9yLtj698/demonzcoffe/foto/quality_restoration_20260729172513269.jpg.
@@ -667,35 +666,34 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (1280 × 720 px)"
     }
   },
-// BLOCKED (content integrity): no distinct authentic original for this work was found in _staging/downloads or public. It still shares 16,9 (2).webp with #18 botanical-foliage-study; no substitution made.
 {
-    id: "handover-moment-joglo",
-    slug: "handover-moment-joglo",
+    id: "coffee-box-handheld",
+    slug: "coffee-box-handheld",
     number: "19",
-    title: "HANDOVER MOMENT // JOGLO",
-    category: "Event Documentary",
-    tagline: "Formal Book Presentation in Traditional Pavilion",
-    shortIntro: "Documentary capture of a formal handover and presentation moment inside the Joglo hall.",
-    description: "A focused documentary record of a presentation ceremony. Community members and guests share a commemorative book presentation against the backdrop of seated participants and traditional wooden architecture.",
-    image: assetPath("/assets/photography/Creative/fotografi/16,9%20(2).webp"),
-    width: 1280,
-    height: 720,
-    aspectRatio: "16/9",
-    orientation: "landscape",
+    title: "DEMONZ COFFEE // KRAFT BOX HANDHELD",
+    category: "Commercial Product",
+    tagline: "Branded Kraft Packaging Box Presented Outdoors",
+    shortIntro: "Handheld product documentation of the brown kraft Demonz Coffee packaging box with circular brand sticker.",
+    description: "Outdoor product detail showing the physical kraft packaging box held in one hand. The circular Demonz Coffee Co. sticker, clean box edges, and printed preparation surface establish the tactile brand collateral.",
+    image: assetPath("/assets/photography/Creative/fotografi/coffee-box-handheld.webp"),
+    width: 1200,
+    height: 1600,
+    aspectRatio: "3/4",
+    orientation: "portrait",
     year: "2026",
-    role: "Documentary Photography",
-    tools: ["Photojournalism", "Event Coverage", "Available Light", "Candid Pacing"],
+    role: "Packaging & Brand Collateral Photography",
+    tools: ["Packaging Photography", "Handheld Product Shot", "Natural Daylight", "Brand Collateral"],
     visualDetails: {
-      composition: "Center-focused subjects framed by attending community members",
-      lighting: "Natural ambient hall light with gentle open-air side fill",
-      colorPalette: "Warm wood tones, soft neutral apparel, and lilac book accent"
+      composition: "Diagonally tilted box held in the lower-left foreground against open concrete",
+      lighting: "Bright diffused outdoor daylight with soft contact shadows",
+      colorPalette: "Natural kraft brown, black circular sticker, and cool grey concrete"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "1280 × 720 px",
-      format: "WebP (1280 × 720 px)"
+      dimensions: "1200 × 1600 px",
+      format: "WebP (1200 × 1600 px)"
     }
   },
 {
@@ -788,7 +786,6 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (960 × 1280 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16.webp is duplicated with #24 minimal-studio-portrait. No substitution made.
 {
     id: "urban-multimedia-documentary",
     slug: "urban-multimedia-documentary",
@@ -819,35 +816,34 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (1153 × 1364 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16.webp is duplicated with #23 urban-multimedia-documentary. No substitution made.
 {
-    id: "minimal-studio-portrait",
-    slug: "minimal-studio-portrait",
+    id: "packaging-workbench-session",
+    slug: "packaging-workbench-session",
     number: "24",
-    title: "MINIMAL STUDIO PORTRAIT",
-    category: "Studio Portraiture",
-    tagline: "Clean Studio Headshot Against Neutral Backdrop",
-    shortIntro: "Understated studio portrait studying natural expression against a minimalist neutral backdrop.",
-    description: "A disciplined, restrained studio portrait emphasizing form and mood over ornamentation. Soft directional studio light gently defines facial features and draped fabric contours.",
-    image: assetPath("/assets/photography/Creative/fotografi/9,16.webp"),
-    width: 1153,
-    height: 1364,
-    aspectRatio: "1153/1364",
+    title: "PACKAGING WORKBENCH // PRODUCTION SESSION",
+    category: "Craft & Process Photography",
+    tagline: "Behind-the-Scenes Packaging Table and Laptop Workspace",
+    shortIntro: "Documentary photograph of a Demonz Coffee packaging workbench with printed cards, pouch stock, and an active laptop session.",
+    description: "Process documentation capturing the physical packaging workflow: stacks of marked coffee pouches, printed promotional cards, and a laptop used during preparation, with a hand arranging items on the table.",
+    image: assetPath("/assets/photography/Creative/fotografi/packaging-workbench.webp"),
+    width: 1200,
+    height: 1600,
+    aspectRatio: "3/4",
     orientation: "portrait",
     year: "2026",
-    role: "Studio Portrait Photography",
-    tools: ["Studio Lighting", "Minimal Composition", "Portrait Framing", "Neutral Backdrop"],
+    role: "Production Documentation & Behind-the-Scenes",
+    tools: ["Process Documentation", "Available Light", "Workplace Storytelling", "Packaging Detail"],
     visualDetails: {
-      composition: "Centered portrait orientation with generous vertical head space",
-      lighting: "Soft frontal studio fill light producing subtle garment shadows",
-      colorPalette: "Monochromatic grey curtain tones and deep matte black apparel"
+      composition: "Elevated downward angle across a cluttered worktable with layered packaging materials",
+      lighting: "Mixed indoor ambient light with window spill across printed sheets",
+      colorPalette: "Kraft paper beige, matte black pouches, and cool desk tones"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "1153 × 1364 px",
-      format: "WebP (1153 × 1364 px)"
+      dimensions: "1200 × 1600 px",
+      format: "WebP (1200 × 1600 px)"
     }
   },
 // VERIFIED ASSET: 9,16 (2).webp perceptually matches _staging/downloads/Photography/1QxNDPU5-RIdlGgX1mw3y_yUv9yLtj698/demonzcoffe/foto/quality_restoration_20251019144105111.jpg.
@@ -881,38 +877,36 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (1200 × 1600 px)"
     }
   },
-// BLOCKED (content integrity): no distinct authentic original for this work was found in _staging/downloads or public. It still shares 9,16 (2).webp with #25 artisanal-batch-formulation; no substitution made.
 {
-    id: "octabox-silhouette-study",
-    slug: "octabox-silhouette-study",
+    id: "pouch-on-weathered-stone",
+    slug: "pouch-on-weathered-stone",
     number: "26",
-    title: "OCTABOX SILHOUETTE STUDY",
-    category: "Conceptual Studio Lighting",
-    tagline: "High-Contrast Backlit Silhouette Geometry",
-    shortIntro: "Minimal conceptual studio study framing a figure silhouette directly against an illuminated octagonal softbox.",
-    description: "An exercise in extreme contrast and graphic shape. Positioned directly between camera and light source, the subject is rendered in pure silhouette within the octagonal geometric frame.",
-    image: assetPath("/assets/photography/Creative/fotografi/9,16%20(2).webp"),
-    width: 1200,
+    title: "POUCH ON WEATHERED STONE",
+    category: "Commercial Product",
+    tagline: "Outdoor Product Still Life on Textured Stone",
+    shortIntro: "Commercial still life of the sealed Demonz Coffee pouch resting on a weathered outdoor stone surface.",
+    description: "A textural product study placing the black stand-up pouch on rough, aged stone. Diffused outdoor light reveals the pouch seal, label print, and the tactile contrast between matte packaging and weathered mineral surface.",
+    image: assetPath("/assets/photography/Creative/fotografi/pouch-on-weathered-stone.webp"),
+    width: 900,
     height: 1600,
-    aspectRatio: "3/4",
+    aspectRatio: "9/16",
     orientation: "portrait",
     year: "2026",
-    role: "Studio Lighting & Silhouette Study",
-    tools: ["High-Contrast Lighting", "Silhouette Composition", "Studio Softbox", "Geometric Framing"],
+    role: "Commercial Product Photography",
+    tools: ["Product Staging", "Natural Light", "Texture Contrast", "Selective Focus"],
     visualDetails: {
-      composition: "Center-aligned geometric silhouette framed within an octagonal glow",
-      lighting: "Single high-output studio octabox backlight with zero frontal fill",
-      colorPalette: "Pristine diffuse white against deep obsidian shadows"
+      composition: "Centered vertical pouch framed by dark stone edges and shallow depth",
+      lighting: "Soft overcast daylight with gentle highlights along the pouch seal",
+      colorPalette: "Charcoal stone, matte black packaging, and warm amber splash accent"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "1200 × 1600 px",
-      format: "WebP (1200 × 1600 px)"
+      dimensions: "900 × 1600 px",
+      format: "WebP (900 × 1600 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16 (3).webp is duplicated with #28 golden-hour-street-portrait. No substitution made.
 {
     id: "aromatic-steam-dynamics",
     slug: "aromatic-steam-dynamics",
@@ -943,38 +937,36 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (1064 × 1600 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16 (3).webp is duplicated with #27 aromatic-steam-dynamics. No substitution made.
 {
-    id: "golden-hour-street-portrait",
-    slug: "golden-hour-street-portrait",
+    id: "brew-and-pouch-still-life",
+    slug: "brew-and-pouch-still-life",
     number: "28",
-    title: "GOLDEN HOUR STREET PORTRAIT",
-    category: "Street & Natural Light",
-    tagline: "Low Sun Angles & High-Contrast Street Styling",
-    shortIntro: "Street portrait bathed in late afternoon golden light, emphasizing floral pattern styling and warm rim shadows.",
-    description: "An environmental street portrait captured during peak golden hour. Low-angled sunlight illuminates floral shirt patterns and sunglasses reflections against warm street textures.",
-    image: assetPath("/assets/photography/Creative/fotografi/9,16%20(3).webp"),
-    width: 1064,
+    title: "MANUAL BREW & POUCH // TABLE STUDY",
+    category: "Commercial Product",
+    tagline: "Coffee Pouch Paired with a Glass of Brewed Coffee",
+    shortIntro: "Tabletop product composition pairing the Demonz Coffee pouch with a clear glass of brewed black coffee on a saucer.",
+    description: "A café-style still life pairing packaged coffee with the served beverage. The glass of brewed coffee sits on a saucer in the foreground while the branded pouch stands behind it against a warm indoor backdrop.",
+    image: assetPath("/assets/photography/Creative/fotografi/brew-and-pouch-still-life.webp"),
+    width: 900,
     height: 1600,
-    aspectRatio: "2/3",
+    aspectRatio: "9/16",
     orientation: "portrait",
     year: "2026",
-    role: "Street & Natural Light Portraiture",
-    tools: ["Golden Hour Lighting", "Street Styling", "Natural Fill", "Color Grading"],
+    role: "Commercial Still Life & Beverage Pairing",
+    tools: ["Still Life", "Tabletop Styling", "Indoor Natural Light", "Product Pairing"],
     visualDetails: {
-      composition: "Vertical street composition with subject resting against an urban utility pole",
-      lighting: "Raking golden-hour sunlight creating warm rim contours and specular highlights",
-      colorPalette: "Warm amber sun tones, floral emeralds, and cool pavement asphalt"
+      composition: "Vertical tabletop arrangement with beverage foreground and pouch anchored behind",
+      lighting: "Soft window light with warm reflections in the glass and pouch",
+      colorPalette: "Deep coffee brown, matte black, muted red tabletop, and cream tones"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "1064 × 1600 px",
-      format: "WebP (1064 × 1600 px)"
+      dimensions: "900 × 1600 px",
+      format: "WebP (900 × 1600 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16 (4).webp is duplicated with #30 natural-canopy-portraiture. No substitution made.
 {
     id: "the-psychology-of-money",
     slug: "the-psychology-of-money",
@@ -1005,35 +997,34 @@ export const photographyWorks: PhotographyWork[] = [
       format: "WebP (900 × 1600 px)"
     }
   },
-// BLOCKED (content integrity): no authentic source image for this work was found in _staging/downloads; 9,16 (4).webp is duplicated with #29 the-psychology-of-money. No substitution made.
 {
-    id: "natural-canopy-portraiture",
-    slug: "natural-canopy-portraiture",
+    id: "rooftop-coffee-still-life",
+    slug: "rooftop-coffee-still-life",
     number: "30",
-    title: "NATURAL CANOPY PORTRAITURE",
-    category: "Environmental Portraiture",
-    tagline: "Framed Between Tree Trunks Under Tropical Sunlight",
-    shortIntro: "Environmental portrait framed naturally between two tree trunks with tropical palm leaves in the background.",
-    description: "An outdoor environmental portrait utilizing natural foreground elements. Two textured trunks frame the subject, with palm fronds and overhead sunlight creating an organic visual rhythm.",
-    image: assetPath("/assets/photography/Creative/fotografi/9,16%20(4).webp"),
-    width: 900,
+    title: "ROOFTOP COFFEE // TERRACOTTA STILL LIFE",
+    category: "Commercial Product",
+    tagline: "Outdoor Pouch and Beans on Sunlit Roof Tiles",
+    shortIntro: "Outdoor commercial still life arranging the Demonz Coffee pouch and roasted beans across weathered terracotta roof tiles.",
+    description: "A sunlit product study using aged terracotta roof tiles as a textural stage. The black pouch and scattered roasted coffee beans are framed under warm directional daylight, emphasizing craft and origin.",
+    image: assetPath("/assets/photography/Creative/fotografi/rooftop-coffee-still-life.webp"),
+    width: 1200,
     height: 1600,
-    aspectRatio: "9/16",
+    aspectRatio: "3/4",
     orientation: "portrait",
     year: "2026",
-    role: "Environmental Portraiture",
-    tools: ["Natural Framing", "Direct Daylight", "Tropical Foliage", "Depth Separation"],
+    role: "Commercial Product & Environmental Staging",
+    tools: ["Outdoor Product Staging", "Natural Sunlight", "Material Texture", "Editorial Composition"],
     visualDetails: {
-      composition: "Natural dual-pillar framing guiding focus directly to the central subject",
-      lighting: "Direct top daylight filtering through palm fronds with strong foreground shadows",
-      colorPalette: "Warm bark textures, golden palm yellows, and floral garment patterns"
+      composition: "High-angle view across repeating roof tiles with pouch and scattered beans",
+      lighting: "Warm directional daylight casting defined tile shadows",
+      colorPalette: "Weathered terracotta orange, matte black packaging, and roasted bean browns"
     },
     technicalDetails: {
       camera: "Not available",
       lens: "Not available",
       settings: "Not available",
-      dimensions: "900 × 1600 px",
-      format: "WebP (900 × 1600 px)"
+      dimensions: "1200 × 1600 px",
+      format: "WebP (1200 × 1600 px)"
     }
   },
 {

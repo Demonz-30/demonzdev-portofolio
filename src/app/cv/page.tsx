@@ -113,6 +113,13 @@ export default function CvV4Page() {
             >
               linkedin.com/in/muhammad-munir-alfaruq
             </a>
+            <a
+              href={assetPath("/cv/DEMONZDEV_CV_V4.pdf")}
+              download="DEMONZDEV_CV_V4.pdf"
+              className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-blue-600 hover:underline print:hidden"
+            >
+              Download CV PDF (V4)
+            </a>
           </div>
         </header>
 

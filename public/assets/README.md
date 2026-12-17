@@ -5,11 +5,12 @@ This directory contains the local media used by the DEMONZDEV portfolio. All fil
 ## Canonical Structure
 
 - `assets/photography/gallery/*.webp` — 15 curated editorial photographs used by `/creative/photography` works #01–#15.
-- `assets/photography/Creative/fotografi/*.webp` — 11 WebP files used by photography works #16–#33. Spaces in filenames must be written as `%20` in URL paths.
+- `assets/photography/Creative/fotografi/*.webp` — WebP files used by photography works #16–#33 (including 6 authentic Demonz Coffee originals imported from Google Drive `FOTOGRAFI /demonzcoffe` to replace duplicated images). Spaces in legacy filenames must be written as `%20` in URL paths.
 - `assets/photography/Creative/videography/` — full MP4/WebM videos and posters for `/creative/videography` works #02–#04.
 - `assets/photography/Creative/video grafi/` — legacy folder name retained for the full `videpgrafi.mp4` reel and its poster. The 5-second `videpgrafi-teaser.*` files are preview-only and are not wired as the full reel source.
 - `assets/photography/Creative/creative code/` — Creative Code MP4 recordings and aspect-specific poster images.
 - `assets/photography/Creative/graphic-design/` — WebP exports used by `/creative/graphic-design`.
+- `assets/photography/Creative/vibe-coding/` — 16 WebP field photographs and 5 screen-recording clips (+ posters) imported from Google Drive `FOTOGRAFI /vibe coding ` for `/creative/vibe-coding`. Large clips were transcoded to H.264/AAC for web delivery.
 - `assets/projects/` — project covers, logos, and UI previews referenced by `src/data/projects.ts` and `/cv`.
 - `assets/media/` — portrait imagery for About/Hero slots (`portrait-main.webp` is the referenced file).
 - `assets/brand/` — official DEMONZ brand assets (`demonz-logo.jpg`, `demonz-logo-animated.webp`, `demonz-logo-poster.webp`).
