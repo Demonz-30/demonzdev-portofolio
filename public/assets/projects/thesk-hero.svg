@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="thesk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071014" />
+      <stop offset="50%" stop-color="#060C10" />
+      <stop offset="100%" stop-color="#040709" />
+    </linearGradient>
+    <radialGradient id="thesk-glow-teal" cx="28%" cy="30%" r="62%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="thesk-glow-violet" cx="78%" cy="68%" r="60%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="thesk-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F1B20" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#0A1216" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="thesk-step" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#112228" />
+      <stop offset="100%" stop-color="#0B171C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#thesk-bg)" />
+  <circle cx="360" cy="240" r="430" fill="url(#thesk-glow-teal)" />
+  <circle cx="990" cy="560" r="460" fill="url(#thesk-glow-violet)" />
+
+  <g stroke="#16303A" stroke-width="1" opacity="0.45">
+    <line x1="80" y1="0" x2="80" y2="800" />
+    <line x1="320" y1="0" x2="320" y2="800" />
+    <line x1="640" y1="0" x2="640" y2="800" />
+    <line x1="960" y1="0" x2="960" y2="800" />
+    <line x1="1200" y1="0" x2="1200" y2="800" />
+    <line x1="0" y1="160" x2="1280" y2="160" />
+    <line x1="0" y1="400" x2="1280" y2="400" />
+    <line x1="0" y1="640" x2="1280" y2="640" />
+  </g>
+
+  <!-- Main Card -->
+  <rect x="140" y="110" width="1000" height="580" rx="24" fill="url(#thesk-card)" stroke="#17323B" stroke-width="1.5" />
+
+  <!-- Header Bar -->
+  <rect x="140" y="110" width="1000" height="62" rx="24" fill="#0F1B20" />
+  <circle cx="184" cy="141" r="6" fill="#EF4444" />
+  <circle cx="208" cy="141" r="6" fill="#F59E0B" />
+  <circle cx="232" cy="141" r="6" fill="#10B981" />
+  <text x="260" y="147" fill="#5E7C88" font-family="monospace" font-size="13">thesk/SKILL.md • Uliya Skill Kit catalog v2.0.0 • static-pass</text>
+
+  <!-- Badge -->
+  <rect x="200" y="205" width="168" height="30" rx="15" fill="#0B2F2B" stroke="#14B8A6" stroke-width="1" />
+  <text x="216" y="225" fill="#2DD4BF" font-family="sans-serif" font-size="11" font-weight="bold" letter-spacing="1.6">MEETING INTELLIGENCE</text>
+  <rect x="380" y="205" width="214" height="30" rx="15" fill="#191331" stroke="#8B5CF6" stroke-width="1" />
+  <text x="396" y="225" fill="#C4B5FD" font-family="sans-serif" font-size="11" font-weight="bold" letter-spacing="1.4">SCHEMATIC WORKFLOW</text>
+
+  <text x="200" y="282" fill="#F8FAFC" font-family="sans-serif" font-size="40" font-weight="900" letter-spacing="-1">THESK</text>
+  <text x="334" y="282" fill="#5E7C88" font-family="sans-serif" font-size="22" font-weight="400">— From Voices to Decisions</text>
+  <text x="200" y="316" fill="#94A3B8" font-family="sans-serif" font-size="16">Human-approved Minutes of Meeting from recorded meeting audio on UGREEN AI NAS</text>
+
+  <!-- Stage Connector Line -->
+  <line x1="286" y1="430" x2="994" y2="430" stroke="#1D3A44" stroke-width="2" stroke-dasharray="6 6" />
+
+  <!-- Stage 1 -->
+  <g transform="translate(200, 360)">
+    <rect x="0" y="0" width="176" height="170" rx="16" fill="url(#thesk-step)" stroke="#1E3D47" stroke-width="1.2" />
+    <circle cx="32" cy="34" r="15" fill="#0B2F2B" stroke="#14B8A6" stroke-width="1" />
+    <text x="32" y="39" text-anchor="middle" fill="#2DD4BF" font-family="monospace" font-size="13" font-weight="bold">01</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="sans-serif" font-size="16" font-weight="bold">Discovery</text>
+    <text x="20" y="104" fill="#7C97A2" font-family="monospace" font-size="11">ug-filesystem find</text>
+    <text x="20" y="122" fill="#7C97A2" font-family="monospace" font-size="11">type=audio</text>
+    <text x="20" y="150" fill="#14B8A6" font-family="sans-serif" font-size="11" font-weight="bold">file-agent</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(420, 360)">
+    <rect x="0" y="0" width="176" height="170" rx="16" fill="url(#thesk-step)" stroke="#1E3D47" stroke-width="1.2" />
+    <circle cx="32" cy="34" r="15" fill="#0B2F2B" stroke="#14B8A6" stroke-width="1" />
+    <text x="32" y="39" text-anchor="middle" fill="#2DD4BF" font-family="monospace" font-size="13" font-weight="bold">02</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="sans-serif" font-size="16" font-weight="bold">Transcribe</text>
+    <text x="20" y="104" fill="#7C97A2" font-family="monospace" font-size="11">audio-transcription</text>
+    <text x="20" y="122" fill="#7C97A2" font-family="monospace" font-size="11">+ extract draft</text>
+    <text x="20" y="150" fill="#14B8A6" font-family="sans-serif" font-size="11" font-weight="bold">knowledge-agent</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(640, 360)">
+    <rect x="0" y="0" width="176" height="170" rx="16" fill="#191331" stroke="#8B5CF6" stroke-width="1.6" />
+    <circle cx="32" cy="34" r="15" fill="#2A1C52" stroke="#A78BFA" stroke-width="1" />
+    <text x="32" y="39" text-anchor="middle" fill="#DDD6FE" font-family="monospace" font-size="13" font-weight="bold">03</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="sans-serif" font-size="16" font-weight="bold">Human Review</text>
+    <text x="20" y="104" fill="#C4B5FD" font-family="monospace" font-size="11">waiting_approval</text>
+    <text x="20" y="122" fill="#C4B5FD" font-family="monospace" font-size="11">explicit consent</text>
+    <text x="20" y="150" fill="#A78BFA" font-family="sans-serif" font-size="11" font-weight="bold">APPROVAL GATE</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(860, 360)">
+    <rect x="0" y="0" width="176" height="170" rx="16" fill="url(#thesk-step)" stroke="#1E3D47" stroke-width="1.2" />
+    <circle cx="32" cy="34" r="15" fill="#0B2F2B" stroke="#14B8A6" stroke-width="1" />
+    <text x="32" y="39" text-anchor="middle" fill="#2DD4BF" font-family="monospace" font-size="13" font-weight="bold">04</text>
+    <text x="20" y="78" fill="#F1F5F9" font-family="sans-serif" font-size="16" font-weight="bold">Verified Save</text>
+    <text x="20" y="104" fill="#7C97A2" font-family="monospace" font-size="11">save-text → .md</text>
+    <text x="20" y="122" fill="#7C97A2" font-family="monospace" font-size="11">verified=true</text>
+    <text x="20" y="150" fill="#14B8A6" font-family="sans-serif" font-size="11" font-weight="bold">knowledge-agent</text>
+  </g>
+
+  <!-- Output Pills -->
+  <g transform="translate(200, 566)">
+    <rect x="0" y="0" width="200" height="44" rx="10" fill="#0B171C" stroke="#1E3D47" stroke-width="1" />
+    <text x="16" y="27" fill="#94A3B8" font-family="monospace" font-size="11">Confirmed decisions</text>
+  </g>
+  <g transform="translate(416, 566)">
+    <rect x="0" y="0" width="200" height="44" rx="10" fill="#0B171C" stroke="#1E3D47" stroke-width="1" />
+    <text x="16" y="27" fill="#94A3B8" font-family="monospace" font-size="11">Tentative proposals</text>
+  </g>
+  <g transform="translate(632, 566)">
+    <rect x="0" y="0" width="200" height="44" rx="10" fill="#0B171C" stroke="#1E3D47" stroke-width="1" />
+    <text x="16" y="27" fill="#94A3B8" font-family="monospace" font-size="11">Action items · owner</text>
+  </g>
+  <g transform="translate(848, 566)">
+    <rect x="0" y="0" width="200" height="44" rx="10" fill="#0B171C" stroke="#1E3D47" stroke-width="1" />
+    <text x="16" y="27" fill="#94A3B8" font-family="monospace" font-size="11">Unclear segments</text>
+  </g>
+
+  <text x="200" y="654" fill="#5E7C88" font-family="monospace" font-size="12">Static validator: 0 errors · 0 warnings  |  Physical NAS runtime testing: pending</text>
+</svg>

@@ -60,6 +60,7 @@ export interface Project {
     | "Concept"
     | "Functional Prototype"
     | "Hackathon Submission / Working Demo"
+    | "Hackathon Submission Candidate — Static-Pass (Physical NAS Testing Pending)"
     | "Advanced Functional Prototype"
     | "Live Showcase";
   accentColor?: string;
@@ -609,6 +610,68 @@ export const projects: Project[] = [
         { label: "Target State", value: "In Development Prototype" }
       ],
       status: "In Development — Milestone P0.11 (Local MVP Prototype)"
+    }
+  },
+  {
+    id: "thesk",
+    title: "THESK",
+    subtitle: "From Voices to Decisions — Human-Approved Meeting Intelligence",
+    tagline: "Orchestration Skill Design for Local Meeting Minutes on UGREEN AI NAS",
+    description: "AI Meeting Intelligence orchestration Skill developed for the UGREEN AI NAS Hackathon 2026. Converts recorded meeting audio into structured, human-approved Minutes of Meeting with explicit decisions, accountable action items, and a mandatory review gate before Markdown is saved. Statically validated against the official Uliya Starter Kit checker; physical NAS runtime testing remains pending.",
+    category: "ai-system",
+    featured: true,
+    year: "2026",
+    status: "Hackathon Submission Candidate — Static-Pass (Physical NAS Testing Pending)",
+    accentColor: "#14b8a6",
+    accent: "#14b8a6",
+    isApp: false,
+    focus: ["Meeting Intelligence", "Human-in-the-Loop Approval", "Orchestration Skill", "UGREEN AI NAS", "Evidence-Grounded Synthesis"],
+    stack: ["Uliya Skill Kit v2.0.0", "SKILL.md Orchestration", "file-agent", "knowledge-agent", "Markdown"],
+    media: {
+      cover: assetPath("/assets/projects/thesk-hero.svg"),
+      coverWebp: assetPath("/assets/projects/thesk-hero.svg"),
+      dashboardPreview: assetPath("/assets/projects/thesk-hero.svg"),
+      aspectRatio: "16/10",
+      orientation: "landscape"
+    },
+    caseStudy: {
+      overview: "THESK (From Voices to Decisions) is an AI Meeting Intelligence orchestration Skill designed for the UGREEN AI NAS Hackathon 2026. Built on the Uliya Skill Kit capability catalog v2.0.0, it turns recorded meeting audio into structured, human-approved Minutes of Meeting containing explicit decisions and accountable action items. The visual shown is a schematic of the documented workflow, not a product screenshot.",
+      problem: "Recorded meetings accumulate in storage without usable documentation: manual note-taking and post-meeting write-ups are time-consuming, while raw audio alone does not provide a reliable record of decisions and commitments. Generic AI summaries add another risk by promoting tentative proposals or unresolved debate into apparent decisions.",
+      solution: "THESK defines a strict four-stage orchestration workflow across registered NAS experts: discover audio via file-agent, transcribe and synthesize via knowledge-agent, pause for explicit human review in waiting_approval, and persist the approved Markdown only after confirmation. Synthesis separates confirmed decisions, discussion points, tentative proposals, and action items, and marks missing owners or deadlines as [NOT SPECIFIED].",
+      product: "A single-file SKILL.md orchestration package (1 file, 8,246 bytes), a frozen Round 1 application (468-word answers to the 10 official questions), and a Round 2 finalist readiness pack comprising a 35-case test matrix, a 10-fixture audio corpus specification, a testing-day checklist, and an FMEA risk register. The test matrix is planned and untested pending physical NAS access; multi-file historical reconciliation and automated file tagging are not built.",
+      design: "Explicit workflow states: waiting_user when the directory or target recording is ambiguous, waiting_approval before any storage write, and completed only when the child expert returns verified=true with outputFile. Missing approval, rejection, or cancellation transitions to cancelled with no storage mutation. Muffled or ambiguous audio is isolated for human review instead of being guessed.",
+      development: "The parent Skill invokes no direct file APIs and delegates discovery to file-agent and transcription/storage to knowledge-agent. The SKILL.md package was validated with the official Starter Kit checker (check-skill.mjs) with a static-pass result, 0 errors, and 0 warnings. Physical UGREEN AI NAS runtime validation has not occurred; host ASR accuracy on bilingual meetings, long-audio memory limits, and approval gateway timeout behavior remain unverified.",
+      technology: "Uliya Skill Kit capability catalog v2.0.0, ug-filesystem find (type=audio) via file-agent, ug-knowledge audio-transcription and save-text via knowledge-agent, SKILL.md orchestration, Markdown output.",
+      architecture: "Hierarchical delegation architecture: the parent Skill coordinates file-agent and knowledge-agent without calling file APIs directly. A four-stage sequence (discovery, transcription and synthesis, human review, verified storage) enforces an approval boundary before write and treats missing approval as non-consent.",
+      keyFeatures: [
+        "Four-stage orchestration: discover audio, transcribe and synthesize, human review, verified save",
+        "Explicit approval gate (waiting_approval) before any Markdown file is written",
+        "Four-way semantic separation: confirmed decisions, discussion points, tentative proposals, action items",
+        "Unassigned owners and deadlines marked as [NOT SPECIFIED]",
+        "Unclear, muffled, or noisy segments isolated for human review",
+        "Verified persistence: success only on verified=true with outputFile",
+        "Statically validated SKILL.md package (0 errors, 0 warnings)"
+      ],
+      features: [
+        "Four-stage orchestration: discover audio, transcribe and synthesize, human review, verified save",
+        "Explicit approval gate (waiting_approval) before any Markdown file is written",
+        "Four-way semantic separation: confirmed decisions, discussion points, tentative proposals, action items",
+        "Unassigned owners and deadlines marked as [NOT SPECIFIED]",
+        "Unclear, muffled, or noisy segments isolated for human review",
+        "Verified persistence: success only on verified=true with outputFile",
+        "Statically validated SKILL.md package (0 errors, 0 warnings)"
+      ],
+      technologies: {
+        ai: ["Uliya Skill Kit catalog v2.0.0", "file-agent (ug-filesystem)", "knowledge-agent (ug-knowledge audio-transcription, save-text)"],
+        backend: ["SKILL.md orchestration", "Markdown persistence"]
+      },
+      metrics: [
+        { label: "Static Validator", value: "static-pass · 0 errors · 0 warnings" },
+        { label: "Skill Package", value: "1 file · 8,246 bytes" },
+        { label: "Round 1 Application", value: "468 / 500 words" },
+        { label: "Physical NAS Runtime Tests", value: "Pending (not yet executed)" }
+      ],
+      status: "Hackathon Submission Candidate — Static-Pass (Physical NAS Testing Pending)"
     }
   }
 ];
