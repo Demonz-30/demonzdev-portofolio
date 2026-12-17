@@ -11,7 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const imageMaskRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const imgElementRef = useRef<HTMLImageElement>(null);
   const cornersRef = useRef<(HTMLDivElement | null)[]>([]);
   const textRef = useRef<HTMLDivElement>(null);
@@ -38,31 +40,40 @@ export function About() {
         );
       }
 
-      // 2. Image mask reveals upward while image scales and settles (0.97 -> 1.0 or 1.04 -> 1.0 settling)
-      if (imageMaskRef.current) {
+      // 2. Lightweight GPU-friendly portrait entrance: frame settles, curtain lifts,
+      // and the photo scales gently into place (transform + opacity only).
+      if (glowRef.current) {
         tl.fromTo(
-          imageMaskRef.current,
-          { clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)" },
-          {
-            clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-            duration: 0.9,
-            ease: "power3.out",
-          },
-          "-=0.2"
+          glowRef.current,
+          { opacity: 0, scale: 0.9 },
+          { opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" },
+          0
+        );
+      }
+
+      if (frameRef.current) {
+        tl.fromTo(
+          frameRef.current,
+          { opacity: 0, y: 26, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: "power3.out" },
+          "-=0.15"
+        );
+      }
+
+      if (curtainRef.current) {
+        tl.fromTo(
+          curtainRef.current,
+          { scaleY: 1 },
+          { scaleY: 0, duration: 0.95, ease: "power3.inOut" },
+          "<"
         );
       }
 
       if (imgElementRef.current) {
         tl.fromTo(
           imgElementRef.current,
-          { scale: 1.04, y: 18, opacity: 0.3 },
-          {
-            scale: 1.0,
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "power3.out",
-          },
+          { scale: 1.08 },
+          { scale: 1.0, duration: 1.15, ease: "power3.out" },
           "<"
         );
       }
@@ -89,12 +100,10 @@ export function About() {
       const corners = cornersRef.current.filter(Boolean);
       corners.forEach((el) => el && gsap.set(el, { opacity: 1, scale: 1 }));
 
-      if (imageMaskRef.current) {
-        gsap.set(imageMaskRef.current, { clipPath: "none" });
-      }
-      if (imgElementRef.current) {
-        gsap.set(imgElementRef.current, { scale: 1, y: 0, opacity: 1 });
-      }
+      if (glowRef.current) gsap.set(glowRef.current, { opacity: 1, scale: 1 });
+      if (frameRef.current) gsap.set(frameRef.current, { opacity: 1, y: 0, scale: 1 });
+      if (curtainRef.current) gsap.set(curtainRef.current, { scaleY: 0, opacity: 0 });
+      if (imgElementRef.current) gsap.set(imgElementRef.current, { scale: 1 });
 
       const texts = textRef.current?.querySelectorAll(".about-text");
       if (texts) {
@@ -118,12 +127,19 @@ export function About() {
           data-cursor="image"
         >
           <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-none aspect-[4/5] lg:min-h-[700px]">
+            {/* Soft ambient purple halo behind the portrait */}
+            <div
+              ref={glowRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle_at_35%_25%,rgba(112,0,255,0.28),transparent_65%)] blur-2xl will-change-transform"
+            />
+
             {/* Outer precision frame */}
-            <div className="w-full h-full p-2.5 sm:p-3 border border-white/10 bg-zinc-950/40 rounded-sm relative">
-              <div
-                ref={imageMaskRef}
-                className="w-full h-full relative overflow-hidden bg-zinc-900 rounded-[2px]"
-              >
+            <div
+              ref={frameRef}
+              className="w-full h-full p-2.5 sm:p-3 border border-white/10 bg-zinc-950/40 rounded-sm relative will-change-transform"
+            >
+              <div className="w-full h-full relative overflow-hidden bg-zinc-900 rounded-[2px]">
                 <Image
                   ref={imgElementRef}
                   src={assetPath("/assets/media/portrait-main.webp")}
@@ -131,7 +147,13 @@ export function About() {
                   fill
                   priority
                   sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="object-cover object-[50%_15%] origin-center"
+                  className="object-cover object-[50%_15%] origin-center will-change-transform"
+                />
+                {/* One-shot reveal curtain (transform only) */}
+                <div
+                  ref={curtainRef}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 origin-bottom bg-gradient-to-t from-brand-purple/40 via-zinc-950 to-black will-change-transform"
                 />
               </div>
 

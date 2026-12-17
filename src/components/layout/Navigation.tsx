@@ -199,7 +199,7 @@ export function Navigation() {
             className="w-10 h-10 relative flex items-center justify-center bg-transparent transition-all duration-500 ease-out group-hover:scale-[1.03]"
           >
             <Image
-              src={assetPath(reducedMotion ? "/assets/brand/demonz-logo-poster.webp" : "/assets/brand/demonz-logo-animated.webp")}
+              src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
               alt="DEMONZDEV"
               width={40}
               height={40}

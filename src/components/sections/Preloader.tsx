@@ -720,11 +720,11 @@ export function Preloader() {
             className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full overflow-hidden border border-brand-purple/40 shadow-[0_0_30px_rgba(112,0,255,0.25)] md:shadow-[0_0_40px_rgba(112,0,255,0.25)] flex items-center justify-center bg-black"
           >
             <Image
-              src={assetPath("/assets/brand/demonz-logo.jpg")}
+              src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
               alt="DEMONZ"
               fill
               sizes="(max-width: 768px) 80px, 128px"
-              className="object-contain p-2 sm:p-2.5 notranslate"
+              className="object-contain p-2.5 sm:p-3 notranslate"
               translate="no"
               priority
             />

@@ -84,3 +84,57 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--brand);
 }
+
+/* Multi-page CV document theme tokens */
+.cv-doc[data-cv-theme="dark"] {
+  --cv-bg: #07050c;
+  --cv-sheet: #0f0a19;
+  --cv-panel: #161021;
+  --cv-text: #f5f3ff;
+  --cv-soft: #c7c2d6;
+  --cv-muted: #918aa3;
+  --cv-border: rgba(255, 255, 255, 0.12);
+  --cv-accent: #a970ff;
+  --cv-chip: rgba(112, 0, 255, 0.16);
+}
+
+.cv-doc[data-cv-theme="light"] {
+  --cv-bg: #f4f1f9;
+  --cv-sheet: #ffffff;
+  --cv-panel: #f8f6fc;
+  --cv-text: #171122;
+  --cv-soft: #3d364c;
+  --cv-muted: #6b637c;
+  --cv-border: #e6e0f0;
+  --cv-accent: #6d28d9;
+  --cv-chip: #f2ecff;
+}
+
+@media print {
+  .cv-doc,
+  .cv-doc[data-cv-theme="dark"],
+  .cv-doc[data-cv-theme="light"] {
+    --cv-bg: #ffffff;
+    --cv-sheet: #ffffff;
+    --cv-panel: #f8f6fc;
+    --cv-text: #171122;
+    --cv-soft: #3d364c;
+    --cv-muted: #6b637c;
+    --cv-border: #e6e0f0;
+    --cv-accent: #5b21b6;
+    --cv-chip: #f2ecff;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .cv-doc .cv-sheet {
+    max-width: none;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    break-after: page;
+  }
+  .cv-doc .cv-sheet:last-child {
+    break-after: auto;
+  }
+}

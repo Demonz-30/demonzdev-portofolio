@@ -20,7 +20,7 @@ export function LabTeaser() {
               03 // LAB &amp; EXPERIMENTS
             </span>
             <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white uppercase">
-              CREATIVE CODE
+              EXPERIMENTS
             </h2>
           </div>
           <p className="text-sm md:text-base text-zinc-400 max-w-md font-light">

@@ -1116,6 +1116,426 @@ export const photographyWorks: PhotographyWork[] = [
       dimensions: "960 × 1280 px",
       format: "WebP (960 × 1280 px)"
     }
+  },
+{
+    id: "minsoc-matchday-player-portrait",
+    slug: "minsoc-matchday-player-portrait",
+    number: "34",
+    title: "MINSOC // MATCHDAY PLAYER PORTRAIT",
+    category: "Sports & Event Documentary",
+    tagline: "Full-Body Matchday Portrait on the Pitch",
+    shortIntro: "Vertical portrait of a MINSOC player in white-black kit pausing with the ball on the green futsal pitch.",
+    description: "A full-body matchday portrait captured with a 210mm telephoto from the touchline. The player stands composed with the ball at his feet while the goal net and perimeter fencing layer the background into soft depth.",
+    image: assetPath("/assets/photography/gallery/minsoc-matchday-player-portrait.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Sports Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Telephoto Sports Capture", "Vertical Framing"],
+    visualDetails: {
+      composition: "Centered full-body vertical portrait with the ball anchoring the lower third and goal net behind",
+      lighting: "Even outdoor stadium daylight with soft fill on the kit and pitch",
+      colorPalette: "Vibrant turf green, crisp black-white kit, and muted urban background tones"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "210mm • f/6.3 • 1/125s • ISO 100",
+      dimensions: "3265 × 5803 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-matchday-strike",
+    slug: "minsoc-matchday-strike",
+    number: "35",
+    title: "MINSOC // MATCHDAY STRIKE",
+    category: "Sports & Event Documentary",
+    tagline: "Frozen Ball Contact Against a Dark Backdrop",
+    shortIntro: "Action frame isolating a MINSOC player mid-strike with arms extended for balance as the ball leaves the foot.",
+    description: "Captured at the peak moment of a strike during the MINSOC 29/11/26 matchday. The dark perimeter wall behind the pitch isolates the illuminated player and ball, turning a fast sports action into a graphic silhouette study.",
+    image: assetPath("/assets/photography/gallery/minsoc-matchday-strike.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Sports Action & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "High-Speed Freeze", "Peak-Action Framing"],
+    visualDetails: {
+      composition: "Off-center vertical action frame with extended arms creating diagonal balance across the dark backdrop",
+      lighting: "Directional afternoon sun on the player contrasting against shaded wall",
+      colorPalette: "Luminous jersey whites, deep shadow charcoal, and saturated pitch green"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "210mm • f/6.3 • 1/100s • ISO 100",
+      dimensions: "3376 × 6000 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-goal-area-action",
+    slug: "minsoc-goal-area-action",
+    number: "36",
+    title: "MINSOC // GOAL AREA ACTION",
+    category: "Sports & Event Documentary",
+    tagline: "Wide-Frame Match Action Around the Goal Mouth",
+    shortIntro: "Landscape match frame showing MINSOC players converging around the goal area during active play.",
+    description: "Documenting the flow of a matchday game from a wide telephoto perspective. Players in contrasting dark-yellow and white kits track the ball near the goal while event perimeter signage sets the tournament context.",
+    image: assetPath("/assets/photography/gallery/minsoc-goal-area-action.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Sports Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Wide Action Framing", "Tournament Coverage"],
+    visualDetails: {
+      composition: "Horizontal wide frame with players distributed across the goal mouth and event backdrop",
+      lighting: "Diffused afternoon daylight across the full pitch",
+      colorPalette: "Turf green, crimson signage, and contrasting dark-yellow and white kits"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "158mm • f/6.3 • 1/250s • ISO 500",
+      dimensions: "6530 × 3674 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-attacking-touch",
+    slug: "minsoc-attacking-touch",
+    number: "37",
+    title: "MINSOC // ATTACKING TOUCH",
+    category: "Sports & Event Documentary",
+    tagline: "Controlled Ball Strike with Defender Pressure",
+    shortIntro: "Vertical action capture of a MINSOC attacker leaning into a controlled strike on the run.",
+    description: "A fast shutter frame freezing a player in white-blue kit during an attacking sequence. The telephoto compression tightens the athletic posture against the green pitch and sidelines.",
+    image: assetPath("/assets/photography/gallery/minsoc-attacking-touch.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Sports Action & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "High-Speed Freeze", "Dynamic Pose Capture"],
+    visualDetails: {
+      composition: "Vertical action framing with the striking leg and ball anchoring the lower left",
+      lighting: "Bright outdoor daylight with crisp shadow separation",
+      colorPalette: "Fresh pitch green, clean white-blue kit, and dark stationary accents"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "205mm • f/6.3 • 1/500s • ISO 1000",
+      dimensions: "2378 × 4227 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-keeper-duo-portrait",
+    slug: "minsoc-keeper-duo-portrait",
+    number: "38",
+    title: "MINSOC // KEEPER & TEAMMATE PORTRAIT",
+    category: "Sports & Event Documentary",
+    tagline: "Two-Player Matchday Portrait in Red and Pink Kits",
+    shortIntro: "Vertical portrait of two MINSOC players standing together after play, one wearing goalkeeper gloves.",
+    description: "A relaxed two-player portrait in front of the futsal court. The red and pink keeper kits contrast against the green pitch while the players face the camera with an arm-around posture.",
+    image: assetPath("/assets/photography/gallery/minsoc-keeper-duo-portrait.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Sports Portrait & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Natural Light Portrait", "Team Documentation"],
+    visualDetails: {
+      composition: "Centered vertical duo portrait with even spacing and full-body framing",
+      lighting: "Soft overcast daylight with even facial illumination",
+      colorPalette: "Crimson red, pink patterned jersey, and calm turf green"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "55mm • f/4.5 • 1/500s • ISO 500",
+      dimensions: "3376 × 6000 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-jersey-50-profile",
+    slug: "minsoc-jersey-50-profile",
+    number: "39",
+    title: "MINSOC // JERSEY 50 PROFILE",
+    category: "Sports & Event Documentary",
+    tagline: "Three-Quarter Profile of a Player in Yellow Kit",
+    shortIntro: "Vertical sideline profile of a MINSOC player wearing jersey 50, looking across the field.",
+    description: "An observational sideline frame capturing a player mid-turn in yellow jersey 50. The telephoto isolates the subject against a soft green-tree background, emphasizing kit texture and numeral detail.",
+    image: assetPath("/assets/photography/gallery/minsoc-jersey-50-profile.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Sports Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Telephoto Isolation", "Sideline Observation"],
+    visualDetails: {
+      composition: "Vertical three-quarter profile with jersey number and extended arm leading toward frame edge",
+      lighting: "Open shade daylight with soft rim separation on the shoulder",
+      colorPalette: "Warm yellow jersey, deep black shorts, and lush backdrop greens"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "149mm • f/5.6 • 1/500s • ISO 1000",
+      dimensions: "2296 × 4081 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "minsoc-team-bench-break",
+    slug: "minsoc-team-bench-break",
+    number: "40",
+    title: "MINSOC // TEAM BENCH BREAK",
+    category: "Sports & Event Documentary",
+    tagline: "Team Rest Moment Along the Sideline Bench",
+    shortIntro: "Landscape documentary frame of a MINSOC squad resting together along the sideline wall.",
+    description: "A behind-the-play documentary moment showing the team seated in a row during a break. The wide framing preserves the full group, the court edge, and the quiet rhythm between matches.",
+    image: assetPath("/assets/photography/gallery/minsoc-team-bench-break.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Sports Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Environmental Group Framing", "Sideline Documentary"],
+    visualDetails: {
+      composition: "Horizontal line-up across the lower half with negative wall space above",
+      lighting: "Even daylight with soft shadow along the wall",
+      colorPalette: "Yellow and cyan jerseys against a neutral grey wall and green turf"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "152mm • f/5.6 • 1/500s • ISO 250",
+      dimensions: "6000 × 3376 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-children-gathering",
+    slug: "ironayan-children-gathering",
+    number: "41",
+    title: "IRONAYAN // CHILDREN’S GATHERING",
+    category: "Community & Religious Documentary",
+    tagline: "Young Participants in Candid Indoor Play",
+    shortIntro: "Candid documentary frame of children gathered in front of the mosque’s patterned glass doors and calligraphy wall.",
+    description: "A human-interest documentary capture during the IRONAYAN community program. Children stand in the foreground against bright glass doors and traditional calligraphy, documenting the communal and intergenerational atmosphere.",
+    image: assetPath("/assets/photography/gallery/ironayan-children-gathering.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Community Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "YN50mm f/1.8 Prime", "Available Light Documentary", "Candid Framing"],
+    visualDetails: {
+      composition: "Horizontal candid frame with children distributed across foreground depth and doorway geometry behind",
+      lighting: "Soft interior ambient light balanced with daylight from the glazed doors",
+      colorPalette: "Warm skin tones, navy and yellow clothing, and calm cream architecture"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "YN50mm f/1.8",
+      settings: "50mm • f/1.8 • 1/30s • ISO 1000",
+      dimensions: "5768 × 3245 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-welcome-handshake",
+    slug: "ironayan-welcome-handshake",
+    number: "42",
+    title: "IRONAYAN // WELCOME HANDSHAKE",
+    category: "Community & Religious Documentary",
+    tagline: "Intergenerational Greeting at the Mosque Entrance",
+    shortIntro: "Documentary frame of women exchanging a warm handshake at the IRONAYAN community entrance.",
+    description: "Captured in the natural flow of arrival, this frame focuses on the handshake between two participants. Purple, orange, and grey hijab tones layer the composition against the bright architectural glazing.",
+    image: assetPath("/assets/photography/gallery/ironayan-welcome-handshake.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Community Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "YN50mm f/1.8 Prime", "Environmental Portrait", "Candid Event Coverage"],
+    visualDetails: {
+      composition: "Horizontal mid-shot with the handshake at center and layered figures deepening the frame",
+      lighting: "Soft diffused entrance light with gentle backlight from the windows",
+      colorPalette: "Plum purple, warm orange, slate grey, and bright daylight whites"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "YN50mm f/1.8",
+      settings: "50mm • f/1.8 • 1/60s • ISO 2000",
+      dimensions: "5837 × 3284 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-evening-sharing",
+    slug: "ironayan-evening-sharing",
+    number: "43",
+    title: "IRONAYAN // EVENING SHARING",
+    category: "Community & Religious Documentary",
+    tagline: "Smiling Exchange Between Two Participants at Night",
+    shortIntro: "Vertical documentary portrait of two women sharing a light moment with food boxes outdoors at night.",
+    description: "A candid nighttime frame from the IRONAYAN gathering. One participant smiles broadly while holding a food box, while the companion beside her turns in conversation, illuminated by warm event lighting against the dark courtyard.",
+    image: assetPath("/assets/photography/gallery/ironayan-evening-sharing.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Community Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "YN50mm f/1.8 Prime", "Low-Light Prime Capture", "Candid Portraiture"],
+    visualDetails: {
+      composition: "Vertical medium portrait with two figures forming a diagonal conversational line",
+      lighting: "Warm artificial event light against a deep night background",
+      colorPalette: "Blue patterned hijab, black attire, ivory food boxes, and deep night shadows"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "YN50mm f/1.8",
+      settings: "50mm • f/2.0 • 1/100s • ISO 1000",
+      dimensions: "3376 × 6000 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-speaker-address",
+    slug: "ironayan-speaker-address",
+    number: "44",
+    title: "IRONAYAN // SPEAKER ADDRESS",
+    category: "Community & Religious Documentary",
+    tagline: "Vertical Portrait of a Speaker with Handheld Microphone",
+    shortIntro: "Vertical portrait of a woman in a maroon hijab speaking into a handheld microphone during the program.",
+    description: "An attentive speaker portrait from the IRONAYAN event. Shot with a telephoto lens from across the room, the frame isolates the expressive gesture and microphone against a clean pale wall.",
+    image: assetPath("/assets/photography/gallery/ironayan-speaker-address.webp"),
+    width: 1080,
+    height: 1920,
+    aspectRatio: "9/16",
+    orientation: "portrait",
+    year: "2026",
+    role: "Community Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Telephoto Event Portrait", "Vertical Composition"],
+    visualDetails: {
+      composition: "Centered vertical seated portrait with the microphone leading toward the speaker’s expression",
+      lighting: "Soft interior ambient light with clean even exposure on the face",
+      colorPalette: "Deep maroon hijab, patterned red-brown dress, and soft off-white wall"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "145mm • f/5.6 • 1/30s • ISO 2000",
+      dimensions: "2532 × 4500 px (Native Master)",
+      format: "WebP (1080 × 1920 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-community-circle",
+    slug: "ironayan-community-circle",
+    number: "45",
+    title: "IRONAYAN // COMMUNITY CIRCLE",
+    category: "Community & Religious Documentary",
+    tagline: "Intergenerational Study Circle on the Mosque Floor",
+    shortIntro: "Landscape documentary frame of men and children seated together in a study circle inside the mosque.",
+    description: "A wide observational frame preserving the full gathering in the mosque interior. Participants sit along the green carpet while children rest in the front row, capturing the shared spatial rhythm of the program.",
+    image: assetPath("/assets/photography/gallery/ironayan-community-circle.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Community Documentary & Event Photography",
+    tools: ["Sony ILCE-6000", "YN50mm f/1.8 Prime", "Environmental Group Framing", "Available Light Interior"],
+    visualDetails: {
+      composition: "Horizontal mid-wide frame with seated rows arranged along the blue wall and green carpet",
+      lighting: "Even fluorescent interior light across the room",
+      colorPalette: "Mosque green carpet, cobalt blue trim, and earth-toned clothing"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "YN50mm f/1.8",
+      settings: "50mm • f/2.0 • 1/60s • ISO 800",
+      dimensions: "5908 × 3324 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-smiling-participant",
+    slug: "ironayan-smiling-participant",
+    number: "46",
+    title: "IRONAYAN // SMILING PARTICIPANT",
+    category: "Community & Religious Documentary",
+    tagline: "Candid Smile in Tight Environmental Portrait",
+    shortIntro: "Warm landscape portrait of a smiling participant during the IRONAYAN community session.",
+    description: "A close human-interest portrait capturing an unguarded smile in the middle of the gathering. The telephoto lens compresses the background into soft vertical folds, keeping attention on expression and warmth.",
+    image: assetPath("/assets/photography/gallery/ironayan-smiling-participant.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Community Portraiture & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Telephoto Portrait", "Candid Expression Capture"],
+    visualDetails: {
+      composition: "Horizontal close portrait with the face placed near the left third and background framing",
+      lighting: "Soft ambient interior light with natural contrast on the smile",
+      colorPalette: "Deep navy shirt, warm skin tones, and muted grey-white background"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "130mm • f/5.6 • 1/60s • ISO 4000",
+      dimensions: "6000 × 3376 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
+  },
+{
+    id: "ironayan-participant-portrait",
+    slug: "ironayan-participant-portrait",
+    number: "47",
+    title: "IRONAYAN // PARTICIPANT PORTRAIT",
+    category: "Community & Religious Documentary",
+    tagline: "Two Smiling Participants Before the Calligraphy Wall",
+    shortIntro: "Landscape portrait of two smiling women in patterned and mauve hijabs during the IRONAYAN gathering.",
+    description: "A paired participant portrait taken near the mosque’s geometric calligraphy panel. The two subjects face the camera with relaxed expressions while a third figure and window light add depth behind them.",
+    image: assetPath("/assets/photography/gallery/ironayan-participant-portrait.webp"),
+    width: 1920,
+    height: 1080,
+    aspectRatio: "16/9",
+    orientation: "landscape",
+    year: "2026",
+    role: "Community Portraiture & Event Photography",
+    tools: ["Sony ILCE-6000", "E 55-210mm F4.5-6.3 OSS", "Telephoto Portrait", "Event Portraiture"],
+    visualDetails: {
+      composition: "Horizontal two-subject portrait with calligraphy panel framing the upper background",
+      lighting: "Soft ambient interior light with gentle directional falloff",
+      colorPalette: "Mauve, brown geometric, and soft yellow hijab accents against ivory wall"
+    },
+    technicalDetails: {
+      camera: "Sony ILCE-6000",
+      lens: "E 55-210mm F4.5-6.3 OSS",
+      settings: "210mm • f/6.3 • 1/60s • ISO 4000",
+      dimensions: "6000 × 3376 px (Native Master)",
+      format: "WebP (1920 × 1080 px Optimized)"
+    }
   }
 ];
 

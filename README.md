@@ -60,7 +60,9 @@ The portfolio maintains dedicated creative archives documenting visual and exper
   Commercial product staging, origin collateral studies, landscape compositions, architecture, and botanical detail studies with comprehensive technical camera and lighting metadata.
 - **Videography** (`/creative/videography`)  
   Brand motion reels, pacing studies, and promotional video production focused on dynamic rhythm and cinematic framing.
-- **Creative Code & Experiments** (`/creative/creative-code`, `/experiments`)  
+- **Vibe Coding** (`/creative/vibe-coding`)
+  AI-assisted engineering process archive documenting workstation sessions, screen recordings, and terminal workflows.
+- **Experiments Playground** (`/experiments`)
   Computational visual studies exploring particle dynamics, algorithmic grid coordinates, real-time GLSL fragment shaders, and interactive 3D WebGL artifacts.
 
 ## Tech Stack
@@ -91,7 +93,7 @@ demonz-site/
 │   ├── app/                 # Next.js App Router (pages, layouts, metadata)
 │   │   ├── about/           # Editorial about and philosophy page
 │   │   ├── contact/         # Contact dock and communication channels
-│   │   ├── creative/        # Creative archives (photography, videography, creative-code)
+│   │   ├── creative/        # Creative archives (photography, videography, graphic-design, vibe-coding)
 │   │   ├── experiments/     # Interactive visual experiments playground
 │   │   ├── work/            # Work directory and [id] case study routes
 │   │   ├── globals.css      # Global Tailwind styling and typography layers
@@ -165,8 +167,6 @@ The application exposes the following key public routes:
 - `/creative/photography/[slug]` - Deep-dive photography entry pages
 - `/creative/videography` - Videography and motion showcase
 - `/creative/videography/[slug]` - Videography detail showcase (`demonz-motion-reel`)
-- `/creative/creative-code` - Creative code and visual computing experiments
-- `/creative/creative-code/[slug]` - Computational visual experiment detail
 - `/experiments` - Interactive laboratory and generative playground
 - `/contact` - Direct contact channels, interactive dock, and collaboration inquiries
 

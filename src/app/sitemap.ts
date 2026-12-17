@@ -5,7 +5,6 @@ import {
   getPhotographyWorks,
   getVideographyWorks,
   getGraphicDesignWorks,
-  getCreativeCodeWorks,
 } from "@/data/creative";
 
 export const dynamic = "force-static";
@@ -54,12 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/creative/graphic-design`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/creative/creative-code`,
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.7,
@@ -122,14 +115,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  // Creative Code Works
-  const creativeCodeRoutes: MetadataRoute.Sitemap = getCreativeCodeWorks().map((work) => ({
-    url: `${baseUrl}/creative/creative-code/${work.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
   // exported pages use trailingSlash: true; keep sitemap URLs identical to canonicals
   const allRoutes = [
     ...staticRoutes,
@@ -137,7 +122,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...photographyRoutes,
     ...videographyRoutes,
     ...graphicDesignRoutes,
-    ...creativeCodeRoutes,
   ];
 
   return allRoutes.map((route) => ({

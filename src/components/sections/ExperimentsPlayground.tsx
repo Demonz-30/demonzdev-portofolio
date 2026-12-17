@@ -149,7 +149,7 @@ function ExperimentCard({ data }: { data: ExperimentItem }) {
                 {data.desc}
               </p>
               <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                <span className="uppercase text-brand-purple-light">Launch Creative Code</span>
+                <span className="uppercase text-brand-purple-light">Concept Study</span>
                 <span>→</span>
               </div>
             </div>
@@ -248,29 +248,14 @@ export function ExperimentsPlayground() {
               Experiments where code becomes motion, interaction, and visual systems.
             </p>
 
-            {/* Creative Code Continuity Bridge */}
-            <div className="mt-8 pointer-events-auto">
-              <TransitionLink
-                href="/creative/creative-code"
-                className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-widest uppercase text-brand-purple-light hover:text-white transition-colors group"
-              >
-                <span>Explore Creative Code Reel</span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </TransitionLink>
-            </div>
           </div>
 
           {/* Right Column: Clickable Experiment Cards */}
           <div className="lg:col-span-7 mt-8 lg:mt-0 pt-0 lg:pt-[16vh] pb-[8vh]">
             {experimentsData.map((exp) => (
-              <TransitionLink
-                key={exp.id}
-                href={exp.href || "/creative/creative-code"}
-                data-cursor="project"
-                className="block group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple rounded-2xl mb-10 last:mb-0"
-              >
+              <div key={exp.id} data-cursor="project" className="block group mb-10 last:mb-0">
                 <ExperimentCard data={exp} />
-              </TransitionLink>
+              </div>
             ))}
           </div>
         </div>
@@ -282,10 +267,10 @@ export function ExperimentsPlayground() {
           04 Computational Experiments Active
         </span>
         <TransitionLink
-          href="/creative/creative-code"
+          href="/creative"
           className="text-brand-purple-light hover:text-white transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
         >
-          <span>View Creative Code Archive</span>
+          <span>Explore Creative Directory</span>
           <span>→</span>
         </TransitionLink>
       </div>

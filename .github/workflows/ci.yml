@@ -62,7 +62,7 @@ jobs:
           test -f out/creative/photography/index.html || { echo "ERROR: 'out/creative/photography/index.html' missing"; exit 1; }
           test -f out/creative/videography/index.html || { echo "ERROR: 'out/creative/videography/index.html' missing"; exit 1; }
           test -f out/creative/graphic-design/index.html || { echo "ERROR: 'out/creative/graphic-design/index.html' missing"; exit 1; }
-          test -f out/creative/creative-code/index.html || { echo "ERROR: 'out/creative/creative-code/index.html' missing"; exit 1; }
+          test -f out/creative/vibe-coding/index.html || { echo "ERROR: 'out/creative/vibe-coding/index.html' missing"; exit 1; }
           test -f out/assets/projects/kitchen-ledger-hero.png || { echo "ERROR: 'out/assets/projects/kitchen-ledger-hero.png' missing"; exit 1; }
           test -f out/404.html || { echo "ERROR: 'out/404.html' missing"; exit 1; }
           echo "SUCCESS: Static export structure verified successfully."

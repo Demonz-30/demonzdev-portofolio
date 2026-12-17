@@ -261,7 +261,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative h-screen w-full flex flex-col justify-center items-start px-5 sm:px-6 md:px-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-black">
+    <section ref={containerRef} className="relative min-h-[100svh] md:h-screen w-full flex flex-col justify-center items-start px-5 sm:px-6 md:px-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-black">
       <HomepageVideoBackground />
 
       {/* WebGL Canvas Background / Artifact (Desktop) */}
@@ -272,24 +272,24 @@ export function Hero() {
       {/* Static Fallback (Mobile) */}
       <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center opacity-30 mix-blend-screen pointer-events-none overflow-hidden">
         <div className="relative w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] hero-mobile-logo">
-          <Image src={assetPath("/assets/brand/demonz-logo.jpg")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 260px, 300px" className="object-contain" priority />
+          <Image src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 260px, 300px" className="object-contain" priority />
         </div>
       </div>
 
       {/* Typography Overlay */}
-      <div ref={contentRef} className="max-w-7xl w-full relative z-10 pointer-events-none mt-[7vh] sm:mt-[10vh] md:mt-[16vh] flex flex-col items-start text-left">
+      <div ref={contentRef} className="max-w-7xl w-full relative z-10 pointer-events-none mt-[4vh] sm:mt-[8vh] md:mt-[16vh] flex flex-col items-start text-left">
         <div className="w-full text-left overflow-hidden mb-2.5 sm:mb-3">
           <span className="hero-ui-element hero-eyebrow inline-block text-[11px] sm:text-xs font-mono tracking-widest text-brand-purple-light uppercase border border-brand-purple/40 px-3 py-1 sm:px-3.5 sm:py-1 rounded-full bg-surface/80 backdrop-blur-md">
             Creative Technologist
           </span>
         </div>
         <div className="w-full text-left overflow-hidden">
-          <h1 className="hero-ui-element hero-headline text-[clamp(2.75rem,13.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-white uppercase mb-2 text-left notranslate" translate="no">
+          <h1 className="hero-ui-element hero-headline text-[clamp(2.25rem,12.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-white uppercase mb-2 text-left notranslate break-words" translate="no">
             DEMONZDEV
           </h1>
         </div>
-        <div className="w-full text-left overflow-hidden h-7 md:h-8 flex items-center justify-start">
-          <h2 className="hero-ui-element hero-role text-base sm:text-lg md:text-2xl text-zinc-300 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-left">
+        <div className="w-full max-w-full text-left overflow-hidden min-h-8 md:h-8 flex items-center justify-start">
+          <h2 className="hero-ui-element hero-role text-sm sm:text-lg md:text-2xl text-zinc-300 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-left max-w-full">
             <span ref={roleTextRef} className="inline-block notranslate" translate="no" suppressHydrationWarning>
               {ROTATING_ROLES[0]}
             </span>
@@ -300,7 +300,7 @@ export function Hero() {
             />
           </h2>
         </div>
-        <div className="w-full text-left overflow-hidden max-w-xl">
+        <div className="w-full text-left max-w-xl">
           <p className="hero-ui-element hero-description text-sm md:text-base text-zinc-400 font-light leading-relaxed mt-2.5 sm:mt-4 mb-5 sm:mb-8 text-left">
             Building digital products, mobile platforms, and interactive systems where engineering depth meets creative execution.
           </p>

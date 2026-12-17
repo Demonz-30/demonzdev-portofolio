@@ -1,12 +1,11 @@
 import { TransitionLink } from "@/components/layout/PageTransition";
 import Image from "next/image";
-import { ArrowRight, Camera, Film, Palette, Sparkles, Terminal } from "lucide-react";
+import { ArrowRight, Camera, Film, Palette, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 
 import { assetPath } from "@/lib/paths";
 import { routeMetadata } from "@/lib/metadata";
 import {
-  getCreativeCodeWorks,
   getGraphicDesignWorks,
   getPhotographyWorks,
   getVideographyWorks,
@@ -16,11 +15,11 @@ import { vibeCodingClips, vibeCodingPhotos } from "@/data/vibeCoding";
 export const metadata: Metadata = routeMetadata("/creative/", {
   title: "Creative Directory",
   description:
-    "Discipline-based creative directory spanning Photography, Videography, Graphic Design, and Creative Code by DEMONZDEV.",
+    "Discipline-based creative directory spanning Photography, Videography, Graphic Design, and Vibe Coding by DEMONZDEV.",
   openGraph: {
     title: "Creative Directory | DEMONZDEV",
     description:
-      "Discipline-based creative directory spanning Photography, Videography, Graphic Design, and Creative Code by DEMONZDEV.",
+      "Discipline-based creative directory spanning Photography, Videography, Graphic Design, and Vibe Coding by DEMONZDEV.",
   },
 });
 
@@ -28,7 +27,6 @@ export default function CreativeLandingPage() {
   const photographyCount = getPhotographyWorks().length;
   const videographyCount = getVideographyWorks().length;
   const graphicDesignCount = getGraphicDesignWorks().length;
-  const creativeCodeCount = getCreativeCodeWorks().length;
   const vibeCodingCount = vibeCodingPhotos.length + vibeCodingClips.length;
 
   const disciplines = [
@@ -84,25 +82,8 @@ export default function CreativeLandingPage() {
       },
     },
     {
-      id: "creative-code",
-      number: "04",
-      title: "CREATIVE CODE",
-      subtitle: "Generative Systems & Interactive Visuals",
-      description:
-        "Screen-based visual experiments interrogating algorithmic motion, dynamic layout systems, and real-time computational interactions.",
-      count: `${String(creativeCodeCount).padStart(2, "0")} Visual Systems`,
-      tag: "Computational",
-      href: "/creative/creative-code",
-      icon: Terminal,
-      preview: {
-        type: "video" as const,
-        src: assetPath("/assets/photography/Creative/creative%20code/creative-code-teaser.mp4"),
-        poster: assetPath("/assets/photography/Creative/creative%20code/creative-code-poster.webp"),
-      },
-    },
-    {
       id: "vibe-coding",
-      number: "05",
+      number: "04",
       title: "VIBE CODING",
       subtitle: "AI-Assisted Engineering Process Archive",
       description:
@@ -134,10 +115,10 @@ export default function CreativeLandingPage() {
           </div>
           <div className="max-w-md space-y-3">
             <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
-              A structured directory organized into four distinct creative disciplines: lens-based photography, motion videography, print &amp; publication design, and computational code.
+              A structured directory organized into four distinct creative disciplines: lens-based photography, motion videography, print &amp; publication design, and AI-assisted vibe coding.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>05 Disciplines</span>
+              <span>04 Disciplines</span>
               <span>•</span>
               <span>Select Category To Explore</span>
             </div>
@@ -145,7 +126,7 @@ export default function CreativeLandingPage() {
         </div>
       </div>
 
-      {/* 5 Discipline Directory Cards */}
+      {/* 4 Discipline Directory Cards */}
       <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
         {disciplines.map((item) => {
           const Icon = item.icon;
@@ -242,7 +223,7 @@ export default function CreativeLandingPage() {
       {/* Continuity Footer */}
       <div className="max-w-6xl mx-auto mt-32 pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
         <span className="text-zinc-500 uppercase tracking-wider">
-          DEMONZ Visual Architecture // 5 Categories Active &amp; Verified
+          DEMONZ Visual Architecture // 4 Categories Active &amp; Verified
         </span>
         <TransitionLink
           href="/work"
