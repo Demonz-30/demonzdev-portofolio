@@ -76,6 +76,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/cv`,
+      lastModified: currentDate,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 
   // Selected Work Case Studies
@@ -118,7 +124,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [
+  // exported pages use trailingSlash: true; keep sitemap URLs identical to canonicals
+  const allRoutes = [
     ...staticRoutes,
     ...caseStudyRoutes,
     ...photographyRoutes,
@@ -126,5 +133,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...graphicDesignRoutes,
     ...creativeCodeRoutes,
   ];
+
+  return allRoutes.map((route) => ({
+    ...route,
+    url: route.url === baseUrl ? `${baseUrl}/` : `${route.url.replace(/\/+$/, "")}/`,
+  }));
 }
 

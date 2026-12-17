@@ -1,9 +1,7 @@
-import type { NextConfig } from "next";
-
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const basePath = isGitHubPages ? "/demonzdev-portofolio" : "";
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   output: "export",
   basePath,
   trailingSlash: true,

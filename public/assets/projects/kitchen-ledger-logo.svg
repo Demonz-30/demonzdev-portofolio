@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Brand Purple & Emerald Gradients -->
+    <linearGradient id="kl-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B4DFF" />
+      <stop offset="50%" stop-color="#7000FF" />
+      <stop offset="100%" stop-color="#4A00B3" />
+    </linearGradient>
+
+    <linearGradient id="kl-emerald-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+
+    <linearGradient id="kl-dark-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241442" />
+      <stop offset="100%" stop-color="#110A24" />
+    </linearGradient>
+
+    <linearGradient id="kl-accent-line" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#7000FF" stop-opacity="0.2" />
+    </linearGradient>
+
+    <radialGradient id="kl-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#7000FF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle Drop Shadow for depth -->
+    <filter id="kl-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Glow Behind Node -->
+  <circle cx="256" cy="256" r="140" fill="url(#kl-core-glow)" />
+
+  <!-- Main Isometric Ledger Folio Structure (Stylized Interlocking K-L Geometry) -->
+  <g filter="url(#kl-shadow)">
+    <!-- Plate 1: Left Vertical Ledger Spine / Folio Pillar (K-Spine) -->
+    <path
+      d="M148 132 L208 98 L208 344 L148 378 Z"
+      fill="url(#kl-purple-grad)"
+    />
+    <!-- Left Plate Top Facet -->
+    <path
+      d="M148 132 L208 98 L256 126 L196 160 Z"
+      fill="#B778FF"
+      opacity="0.85"
+    />
+
+    <!-- Plate 2: Upper Angled Folio Flap (K-Arm / Transaction Inflow) -->
+    <path
+      d="M218 226 L312 142 L364 172 L270 256 Z"
+      fill="url(#kl-emerald-grad)"
+    />
+    <!-- Upper Flap Top Facet -->
+    <path
+      d="M312 142 L364 172 L320 198 L268 168 Z"
+      fill="#6EE7B7"
+      opacity="0.75"
+    />
+
+    <!-- Plate 3: Lower Horizontal Ledger Base / Inventory Registry (L-Foot / Outflow) -->
+    <path
+      d="M208 344 L364 344 L364 394 L148 394 L208 344 Z"
+      fill="url(#kl-dark-plate)"
+      stroke="url(#kl-purple-grad)"
+      stroke-width="2.5"
+    />
+
+    <!-- Plate 4: Lower Angled Reconciled Register (K-Leg / Ledger Shelf) -->
+    <path
+      d="M256 264 L364 340 L318 368 L218 290 Z"
+      fill="url(#kl-purple-grad)"
+      opacity="0.92"
+    />
+
+    <!-- Technical Ledger Register Grid Lines (Bookkeeping Rows) -->
+    <line x1="164" y1="184" x2="192" y2="168" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round" />
+    <line x1="164" y1="224" x2="192" y2="208" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round" />
+    <line x1="164" y1="264" x2="192" y2="248" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round" />
+    <line x1="164" y1="304" x2="192" y2="288" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Horizontal Ledger Register Rows on Base -->
+    <line x1="228" y1="368" x2="340" y2="368" stroke="#10B981" stroke-width="2" stroke-dasharray="8 6" opacity="0.8" />
+  </g>
+
+  <!-- Central Verification Node: High-Tech Emerald Transaction Core -->
+  <g transform="translate(256, 256)">
+    <!-- Outer Reticle Ring -->
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6" />
+    <!-- Core Diamond (Transaction Node) -->
+    <polygon points="0,-18 16,0 0,18 -16,0" fill="url(#kl-emerald-grad)" />
+    <!-- Specular Highlight -->
+    <polygon points="0,-12 10,0 0,12 -10,0" fill="#E6FFFA" opacity="0.9" />
+  </g>
+
+  <!-- Subtle Precision Telemetry Markers -->
+  <circle cx="148" cy="132" r="3" fill="#9B4DFF" />
+  <circle cx="364" cy="172" r="3" fill="#34D399" />
+  <circle cx="364" cy="394" r="3" fill="#10B981" />
+  <circle cx="148" cy="394" r="3" fill="#7000FF" />
+</svg>

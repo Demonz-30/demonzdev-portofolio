@@ -93,12 +93,12 @@ export const projects: Project[] = [
     focus: ["Offline-First Systems", "Mobile Engineering", "Local Persistence", "Operational Utility"],
     stack: ["React 19", "Capacitor 8", "Filesystem API", "TypeScript", "Tailwind CSS"],
     media: {
-      cover: assetPath("/assets/projects/kitchen-ledger-hero.png"),
-      dashboardPreview: assetPath("/assets/projects/kitchen-ledger-hero.png"),
+      cover: assetPath("/assets/projects/kitchen-ledger-hero.svg"),
+      dashboardPreview: assetPath("/assets/projects/kitchen-ledger-hero.svg"),
       aspectRatio: "16/10",
       orientation: "landscape",
       desktopMockups: [
-        assetPath("/assets/projects/kitchen-ledger-hero.png")
+        assetPath("/assets/projects/kitchen-ledger-hero.svg")
       ]
     },
     caseStudy: {
@@ -147,10 +147,13 @@ export const projects: Project[] = [
     focus: ["Financial Intelligence", "AI Agents", "Next.js 15", "Quantitative Analysis"],
     stack: ["Next.js 15", "React 19", "TypeScript", "Sectors API", "OpenAI API", "Tailwind CSS"],
     media: {
-      cover: assetPath("/assets/projects/kitchen-ledger-hero.png"),
-      dashboardPreview: assetPath("/assets/projects/kitchen-ledger-hero.png"),
+      cover: assetPath("/assets/projects/signallens-hero.svg"),
+      dashboardPreview: assetPath("/assets/projects/signallens-hero.svg"),
       aspectRatio: "16/10",
-      orientation: "landscape"
+      orientation: "landscape",
+      desktopMockups: [
+        assetPath("/assets/projects/signallens-hero.svg")
+      ]
     },
     links: {
       github: "https://github.com/Demonz-30/signallens"
@@ -360,10 +363,10 @@ export const projects: Project[] = [
     focus: ["Brand Architecture", "Commercial Photography", "E-Commerce Integration", "Web Presence"],
     stack: ["HTML5 / CSS3", "JavaScript", "Brand Architecture", "Commercial Photography", "E-Commerce"],
     media: {
-      cover: assetPath("/assets/photography/demonz-coffee.webp"),
-      coverWebp: assetPath("/assets/photography/demonz-coffee.webp"),
-      aspectRatio: "16/10",
-      orientation: "landscape"
+      cover: assetPath("/assets/projects/demonz-coffee-logo.webp"),
+      coverWebp: assetPath("/assets/projects/demonz-coffee-logo.webp"),
+      aspectRatio: "1/1",
+      orientation: "square"
     },
     links: {
       live: "https://demonzcoffe.web.id"
@@ -414,10 +417,10 @@ export const projects: Project[] = [
     focus: ["Brand Identity", "Design System", "Editorial Design", "Typography"],
     stack: ["Brand Identity", "Design System", "Editorial Design", "Typography", "PMMI Collaboration"],
     media: {
-      cover: assetPath("/assets/photography/creative-multimedia.webp"),
-      coverWebp: assetPath("/assets/photography/creative-multimedia.webp"),
-      aspectRatio: "16/10",
-      orientation: "landscape"
+      cover: assetPath("/assets/projects/paskas-logo.webp"),
+      coverWebp: assetPath("/assets/projects/paskas-logo.webp"),
+      aspectRatio: "1/1",
+      orientation: "square"
     },
     caseStudy: {
       overview: "PASKAS Bahagia Brand Identity is a comprehensive 98-page brand guidelines manual and visual communication framework created collaboratively with the Pondok Multimedia Munzalan Indonesia (PMMI) media team.",
@@ -474,11 +477,11 @@ export const projects: Project[] = [
       overview: "Creative Multimedia is an ongoing production archive encompassing event documentary videography, cinematic color grading, editorial photography, and AI video restoration.",
       problem: "Capturing fast-paced institutional events while maintaining cinema-grade lighting, crisp audio, and high narrative coherence across multiple distribution formats.",
       solution: "A disciplined media production pipeline: structured shot lists, calibrated picture profiles, DaVinci Resolve color node trees, and AI frame upscaling.",
-      product: "A versatile visual portfolio spanning short-form educational reels, 1080p60 documentary masters, and commercial food photography.",
+      product: "A versatile visual portfolio spanning short-form educational reels, field documentary edits, and commercial food photography.",
       design: "Cinematic realism characterized by natural skin tones, intentional contrast curves, and balanced compositional framing.",
       development: "End-to-end post-production workflows spanning multi-cam editing, loudness normalization, and export optimization.",
       technology: "Commercial Photography, Cinematography, DaVinci Resolve, Color Science, AI Super-Resolution.",
-      architecture: "Structured asset pipeline for 4K raw acquisition downsampled and graded for multi-platform delivery.",
+      architecture: "Structured asset pipeline for multi-platform delivery, grading, and archival documentation.",
       keyFeatures: [
         "PMMI Event Video Documentaries",
         "DaVinci Resolve Cinematic Color Grading",
@@ -498,6 +501,114 @@ export const projects: Project[] = [
         backend: ["DaVinci Resolve", "Post-Production", "Color Science"]
       },
       status: "Shipped / Continuous Production"
+    }
+  }
+,
+  {
+    id: "dmz-bot",
+    title: "DMZ BOT // WHATSAPP AUTOMATION",
+    subtitle: "Modular Resilient WhatsApp Agent & Automation Platform",
+    tagline: "Production-Tested Node.js Autonomous WhatsApp Bot & Multi-Session Gateway",
+    description: "High-resilience, modular WhatsApp automation and multi-session bot platform engineered in Node.js 20 on top of the Baileys WebSocket protocol. Implements role-based access tiers (FREE, VIP, OWNER), strict non-eval parsing, multi-provider LLM routing, and an auditable submission engine validated by 103 automated tests.",
+    category: "ai-system",
+    featured: true,
+    year: "2026",
+    status: "Production Ready",
+    accentColor: "#06b6d4",
+    accent: "#06b6d4",
+    isApp: false,
+    focus: ["WhatsApp Gateway", "Baileys Protocol", "Role-Based Access", "Zero-Eval AST Security", "Automated Testing"],
+    stack: ["Node.js 20", "Baileys WebSocket", "Pino Logger", "Docker", "Node Native Test Runner"],
+    media: {
+      cover: assetPath("/assets/projects/dmz-bot-hero.svg"),
+      coverWebp: assetPath("/assets/projects/dmz-bot-hero.svg"),
+      aspectRatio: "16/10",
+      orientation: "landscape"
+    },
+    caseStudy: {
+      overview: "DMZ Bot is a hardened, production-tested WhatsApp automation gateway engineered for community operations, AI query routing, and deterministic user interaction.",
+      problem: "Traditional WhatsApp bot implementations often suffer from unhandled socket drops, credential leakage in public repositories, unsafe eval()-based command parsing, and unbounded memory consumption under group message bursts.",
+      solution: "Engineered with clean architectural boundaries: isolated session authentication directories, strict phone number JID normalization, a non-eval expression evaluator, role-based token quotas, and self-message loop mitigation with reserved outgoing IDs.",
+      architecture: "Event-driven WebSocket stream listening via @whiskeysockets/baileys, decoupled command dispatcher, pluggable multi-session gateway, and in-memory rate-limiter with periodic state persistence.",
+      keyFeatures: [
+        "Multi-Session & Isolated Auth: Independent directory sandboxing preventing cross-account session contamination",
+        "Three-Tier Access Control: Strict FREE, VIP, and OWNER permission hierarchies with dynamic rate limiting",
+        "Safe Parser & Typo Suggestions: Pure AST expression evaluation without eval(), coupled with Levenshtein-based typo corrections",
+        "Deterministic Content Moderation: Bank kata engine with bilingual seeding (ID & EN), state machine reviews, and tamper-resistant audit logs",
+        "Automated Test Verification: 103 test cases covering session recovery, pairing code lifecycle, and security boundaries"
+      ],
+      features: [
+        "Multi-Session & Isolated Auth: Independent directory sandboxing preventing cross-account session contamination",
+        "Three-Tier Access Control: Strict FREE, VIP, and OWNER permission hierarchies with dynamic rate limiting",
+        "Safe Parser & Typo Suggestions: Pure AST expression evaluation without eval(), coupled with Levenshtein-based typo corrections",
+        "Deterministic Content Moderation: Bank kata engine with bilingual seeding (ID & EN), state machine reviews, and tamper-resistant audit logs",
+        "Automated Test Verification: 103 test cases covering session recovery, pairing code lifecycle, and security boundaries"
+      ],
+      technologies: {
+        backend: ["Node.js 20", "Baileys (v6.7.18)", "Pino Logger", "Dotenv"],
+        infrastructure: ["Docker", "PM2 / ecosystem.config.cjs", "Linux Systemd"],
+        ai: ["Pluggable LLM Provider Abstraction", "Token Quota Governor"]
+      },
+      metrics: [
+        { label: "Automated Tests", value: "103 Passed (100%)" },
+        { label: "Engine Runtime", value: "Node.js 20+" },
+        { label: "Package Payload", value: "212 KB (Deploy Manifest)" },
+        { label: "Eval Vulnerabilities", value: "0 (Pure AST)" }
+      ],
+      status: "Production Ready (103/103 Tests Passed)"
+    }
+  },
+  {
+    id: "offgrid-messenger",
+    title: "OFFGRID MESSENGER",
+    subtitle: "Android Offline BLE Messaging & Framing Protocol MVP",
+    tagline: "Infrastructure-Free Encrypted Peer-to-Peer Android Communication Prototype",
+    description: "Native Android messaging engine engineered for infrastructure-free, off-grid communication in disconnected environments. Implements custom Bluetooth Low Energy (BLE) GATT framing, deterministic message delivery state machines, and local encrypted Room persistence.",
+    category: "mobile-app",
+    featured: true,
+    year: "2026",
+    status: "Functional Prototype",
+    accentColor: "#a855f7",
+    accent: "#a855f7",
+    isApp: true,
+    focus: ["Android Architecture", "Bluetooth Low Energy", "Protocol Framing", "Room Persistence", "Material 3 Compose"],
+    stack: ["Kotlin", "Jetpack Compose", "Android BLE GATT", "SQLite / Room DB", "SHA-256 Framing"],
+    media: {
+      cover: assetPath("/assets/projects/offgrid-hero.svg"),
+      coverWebp: assetPath("/assets/projects/offgrid-hero.svg"),
+      aspectRatio: "16/10",
+      orientation: "landscape"
+    },
+    caseStudy: {
+      overview: "A systems-level Android prototype designed to enable secure, asynchronous device-to-device communication without cellular networks or internet infrastructure.",
+      problem: "Disaster response, outdoor expeditions, and field operations require reliable text messaging when telecommunications infrastructure collapses. Standard messaging apps are completely inoperable without cloud servers or Wi-Fi routers.",
+      solution: "Developed an autonomous Android communication engine utilizing BLE advertisements, custom GATT protocol abstractions, monotonic sequence indexing, and an offline-first transactional message queue.",
+      architecture: "Android 14 (API 34) native stack with Jetpack Compose UI, Room SQLite database, Coroutines Flow-driven reactive state, and a decoupled BLE transport layer featuring packet chunking and deduplication.",
+      keyFeatures: [
+        "BLE GATT Discovery & Framing: Compact payload packaging (<128 bytes per chunk) with CRC checksum validation",
+        "Deterministic Delivery State Machine: Explicit pending -> delivered -> read states with optimistic local UI updates",
+        "Conversation Threading & Shadow Redesign: Material 3 dark-mode interface with custom elevated shadow precision",
+        "Local Cryptographic Integrity: SHA-256 packet hashing and recipient identity verification",
+        "Regression Test Suite: 269 lines of Kotlin unit tests verifying message framing, ordering, and state persistence"
+      ],
+      features: [
+        "BLE GATT Discovery & Framing: Compact payload packaging (<128 bytes per chunk) with CRC checksum validation",
+        "Deterministic Delivery State Machine: Explicit pending -> delivered -> read states with optimistic local UI updates",
+        "Conversation Threading & Shadow Redesign: Material 3 dark-mode interface with custom elevated shadow precision",
+        "Local Cryptographic Integrity: SHA-256 packet hashing and recipient identity verification",
+        "Regression Test Suite: 269 lines of Kotlin unit tests verifying message framing, ordering, and state persistence"
+      ],
+      technologies: {
+        mobile: ["Kotlin 1.9", "Jetpack Compose", "Android SDK 26-34", "Room Database", "Coroutines Flow"],
+        infrastructure: ["Gradle Kotlin DSL", "Android BLE GATT API"]
+      },
+      metrics: [
+        { label: "Git Milestone", value: "P0.11 (12 Commits)" },
+        { label: "APK Package Size", value: "9.42 MB Native" },
+        { label: "SDK Compatibility", value: "Android 8.0 - 14.0 (API 26-34)" },
+        { label: "Target State", value: "In Development Prototype" }
+      ],
+      status: "In Development — Milestone P0.11 (Local MVP Prototype)"
     }
   }
 ];

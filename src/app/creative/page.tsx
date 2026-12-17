@@ -5,6 +5,12 @@ import type { Metadata } from "next";
 
 import { assetPath } from "@/lib/paths";
 import { routeMetadata } from "@/lib/metadata";
+import {
+  getCreativeCodeWorks,
+  getGraphicDesignWorks,
+  getPhotographyWorks,
+  getVideographyWorks,
+} from "@/data/creative";
 
 export const metadata: Metadata = routeMetadata("/creative/", {
   title: "Creative Directory",
@@ -18,6 +24,11 @@ export const metadata: Metadata = routeMetadata("/creative/", {
 });
 
 export default function CreativeLandingPage() {
+  const photographyCount = getPhotographyWorks().length;
+  const videographyCount = getVideographyWorks().length;
+  const graphicDesignCount = getGraphicDesignWorks().length;
+  const creativeCodeCount = getCreativeCodeWorks().length;
+
   const disciplines = [
     {
       id: "photography",
@@ -25,8 +36,8 @@ export default function CreativeLandingPage() {
       title: "PHOTOGRAPHY",
       subtitle: "Still Imagery & Lens-Based Documentary",
       description:
-        "An 18-work editorial archive exploring commercial craft, environmental portraiture, behind-the-scenes POV documentation, and community events with preserved natural aspect ratios.",
-      count: "18 Works",
+        `A ${photographyCount}-work editorial archive exploring commercial craft, environmental portraiture, behind-the-scenes POV documentation, and community events with preserved natural aspect ratios.`,
+      count: `${photographyCount} Works`,
       tag: "Still Media",
       href: "/creative/photography",
       icon: Camera,
@@ -42,8 +53,8 @@ export default function CreativeLandingPage() {
       title: "VIDEOGRAPHY",
       subtitle: "Cinematic Motion & Observational Pacing",
       description:
-        "Continuous motion capture, field cinematography, and environmental pacing compiled into a focused 106-second documentary reel preserving native widescreen framing.",
-      count: "01 Motion Reel",
+        "Field documentary, vertical field production, and computational restoration studies across a growing motion archive preserving native framing.",
+      count: `${String(videographyCount).padStart(2, "0")} Motion Works`,
       tag: "Time-Based Media",
       href: "/creative/videography",
       icon: Film,
@@ -60,7 +71,7 @@ export default function CreativeLandingPage() {
       subtitle: "Publication Systems, Swiss Posters & Large-Format Print",
       description:
         "Curated visual communication deliverables spanning community event publication design, educational workshop posters, experimental Swiss geometric systems, and 1024×4128 print banners.",
-      count: "04 Works",
+      count: `${String(graphicDesignCount).padStart(2, "0")} Works`,
       tag: "Print & Publication",
       href: "/creative/graphic-design",
       icon: Palette,
@@ -77,7 +88,7 @@ export default function CreativeLandingPage() {
       subtitle: "Generative Systems & Interactive Visuals",
       description:
         "Screen-based visual experiments interrogating algorithmic motion, dynamic layout systems, and real-time computational interactions.",
-      count: "01 Visual System",
+      count: `${String(creativeCodeCount).padStart(2, "0")} Visual Systems`,
       tag: "Computational",
       href: "/creative/creative-code",
       icon: Terminal,

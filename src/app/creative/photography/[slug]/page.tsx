@@ -255,7 +255,7 @@ export default async function PhotographyDetailPage({
             href="/creative/photography"
             className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-white/60 hover:text-white transition-colors px-6 py-3 rounded-full border border-white/10 hover:border-white/30"
           >
-            All 18 Photos
+            All {allWorks.length} Photos
           </TransitionLink>
 
           <TransitionLink

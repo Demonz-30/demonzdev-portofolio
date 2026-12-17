@@ -8,6 +8,7 @@ const navLinks = [
   { label: "WORK", href: "/work" },
   { label: "ABOUT", href: "/about" },
   { label: "CREATIVE", href: "/creative" },
+  { label: "CV", href: "/cv" },
   { label: "CONTACT", href: "/contact" },
 ];
 

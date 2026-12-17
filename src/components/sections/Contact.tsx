@@ -96,6 +96,17 @@ export function Contact() {
   const supportRef = useRef<HTMLDivElement>(null);
 
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(content.contact.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      // Fallback: ignore if clipboard API is unavailable
+    }
+  };
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -310,6 +321,15 @@ export function Contact() {
 
         {/* Minimal Supporting Copy */}
         <div ref={supportRef} className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            aria-live="polite"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-zinc-900/70 hover:border-brand-purple/50 hover:bg-zinc-900 text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
+          >
+            <span className="text-brand-purple-light">MAIL:</span>
+            <span>{copiedEmail ? "Copied to clipboard!" : content.contact.email}</span>
+          </button>
           <p className="text-xs font-mono tracking-widest text-zinc-500 uppercase">
             Available for remote contracts &amp; technical advisory worldwide.
           </p>

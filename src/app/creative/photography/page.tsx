@@ -6,14 +6,14 @@ import type { Metadata } from "next";
 
 import { routeMetadata } from "@/lib/metadata";
 
+const photographyCount = getPhotographyWorks().length;
+
 export const metadata: Metadata = routeMetadata("/creative/photography/", {
   title: "Photography Archive",
-  description:
-    "An editorial archive of 18 photography works across commercial craft, documentary portraiture, and behind-the-scenes moments.",
+  description: `An editorial archive of ${photographyCount} photography works across commercial craft, documentary portraiture, and behind-the-scenes moments.`,
   openGraph: {
     title: "Photography Archive | DEMONZDEV",
-    description:
-      "An editorial archive of 18 photography works across commercial craft, documentary portraiture, and behind-the-scenes moments.",
+    description: `An editorial archive of ${photographyCount} photography works across commercial craft, documentary portraiture, and behind-the-scenes moments.`,
   },
 });
 
@@ -45,10 +45,10 @@ export default function PhotographyArchivePage() {
           </div>
           <div className="max-w-md space-y-3">
             <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
-              18 lens-based works preserved in their native aspect ratios. Exploring commercial packaging, traditional architecture, street documentary, and production POV.
+              {works.length} lens-based works preserved in their native aspect ratios. Exploring commercial packaging, traditional architecture, street documentary, and production POV.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>18 Curated Works</span>
+              <span>{works.length} Curated Works</span>
               <span>•</span>
               <span>Native Aspect Ratios</span>
             </div>

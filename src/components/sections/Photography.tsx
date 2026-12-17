@@ -33,7 +33,7 @@ export function Photography() {
               An editorial archive of commercial craft, documentary photography, and visual storytelling experiments.
             </p>
             <div className="flex items-center gap-4 text-xs font-mono text-zinc-500 uppercase">
-              <span>07 Selected Works</span>
+              <span>{creativeWorks.length} Selected Works</span>
               <span>•</span>
               <span>Vertical Archive</span>
             </div>
@@ -51,7 +51,7 @@ export function Photography() {
       {/* Archive Footer Continuity */}
       <div className="max-w-6xl mx-auto mt-40 pt-16 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
         <span className="text-zinc-500 uppercase tracking-wider">
-          End of Creative Archive // 07 Works
+          End of Creative Archive // {creativeWorks.length} Works
         </span>
         <TransitionLink
           href="/work"
@@ -73,7 +73,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
     return (
       <article data-creative-reveal className="w-full max-w-5xl mx-auto">
         <TransitionLink
-          href={`/creative/${work.slug}`}
+          href={`/creative/photography/${work.slug}`}
           data-cursor="project"
           className="group block"
         >
@@ -133,7 +133,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
     return (
       <article data-creative-reveal className="w-full max-w-xl mx-auto">
         <TransitionLink
-          href={`/creative/${work.slug}`}
+          href={`/creative/photography/${work.slug}`}
           data-cursor="project"
           className="group block flex flex-col items-center"
         >
@@ -185,7 +185,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
     return (
       <article data-creative-reveal className="w-full max-w-5xl mx-auto">
         <TransitionLink
-          href={`/creative/${work.slug}`}
+          href={`/creative/photography/${work.slug}`}
           data-cursor="project"
           className="group block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
         >
@@ -255,7 +255,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
   return (
     <article data-creative-reveal className="w-full max-w-5xl mx-auto">
       <TransitionLink
-        href={`/creative/${work.slug}`}
+        href={`/creative/photography/${work.slug}`}
         data-cursor="project"
         className="group block grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
       >

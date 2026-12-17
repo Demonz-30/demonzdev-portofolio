@@ -1,10 +1,9 @@
 # Brand Assets
 
-Place the official DEMONZ logo here.
+Official DEMONZ brand files present in this directory:
 
-Expected files:
-- `demonz-logo.svg`
-- `demonz-logo-white.png` (optional)
-- `demonz-logo-black.png` (optional)
+- `demonz-logo.jpg` — static logo fallback.
+- `demonz-logo-animated.webp` — animated logo used by Navigation.
+- `demonz-logo-poster.webp` — poster frame for the animated logo.
 
-Do not recreate or distort the logo. Use as provided by the brand guidelines.
+Do not recreate or distort the logo. Use the provided files as-is.

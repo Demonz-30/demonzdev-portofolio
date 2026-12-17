@@ -45,12 +45,12 @@ export default function VideographyArchivePage() {
           </div>
           <div className="max-w-md space-y-3">
             <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
-              Cinematic motion piece capturing environmental presence, documentary pacing, and field observation in native widescreen framing.
+              Motion captures, documentary pacing, and field observation preserving native framing and authentic visual flow.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>01 Motion Reel</span>
+              <span>{works.length.toString().padStart(2, "0")} Motion Works</span>
               <span>•</span>
-              <span>Native 848 × 480 Widescreen</span>
+              <span>Documentary &amp; Field Video</span>
             </div>
           </div>
         </div>
@@ -90,21 +90,24 @@ export default function VideographyArchivePage() {
             </div>
 
             {/* Native Aspect Ratio Video Player Container */}
-            <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-black/90 shadow-2xl mb-8 flex items-center justify-center">
+            <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 bg-black/90 shadow-2xl mb-8 flex items-center justify-center p-2 sm:p-4">
               <div
-                className="w-full max-w-[960px]"
+                className={`w-full ${work.width < work.height ? "max-w-[400px]" : "max-w-[960px]"}`}
                 style={{
-                  aspectRatio: "848 / 480",
+                  aspectRatio: `${work.width} / ${work.height}`,
                 }}
               >
                 <video
-                  src={work.video}
-                  poster={assetPath("/assets/photography/Creative/video%20grafi/videpgrafi-poster.webp")}
+                  poster={work.poster || assetPath("/assets/photography/Creative/video%20grafi/videpgrafi-poster.webp")}
                   controls
                   playsInline
                   preload="metadata"
                   className="w-full h-full object-contain rounded-xl"
-                />
+                >
+                  {work.webm && <source src={work.webm} type="video/webm" />}
+                  <source src={work.video} type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
             </div>
 

@@ -1,10 +1,9 @@
-import { getCreativeCodeWorks } from "@/data/creative";
+import { getCreativeCodeWorks, getCreativeCodePoster } from "@/data/creative";
 import { TransitionLink } from "@/components/layout/PageTransition";
 import { ArrowLeft, ArrowRight, Terminal, Clock, Monitor, Play } from "lucide-react";
 import type { Metadata } from "next";
 
 import { routeMetadata } from "@/lib/metadata";
-import { assetPath } from "@/lib/paths";
 
 export const metadata: Metadata = routeMetadata("/creative/creative-code/", {
   title: "Creative Code Archive",
@@ -48,9 +47,9 @@ export default function CreativeCodeArchivePage() {
               Screen-based experiments interrogating generative motion, real-time algorithmic layouts, and interactive digital artifacts.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>01 Visual System</span>
+              <span>{works.length} Computational Systems</span>
               <span>•</span>
-              <span>Native 480 × 864 Vertical</span>
+              <span>Interactive &amp; Runtime Demonstrations</span>
             </div>
           </div>
         </div>
@@ -64,18 +63,18 @@ export default function CreativeCodeArchivePage() {
             className="rounded-3xl border border-white/10 bg-surface/40 overflow-hidden shadow-2xl p-6 sm:p-10 md:p-14"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: Vertical Video Container */}
+              {/* Left Column: Video Container */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-[340px] sm:max-w-[380px] rounded-2xl border-4 border-surface bg-surface shadow-2xl overflow-hidden p-2 sm:p-3">
+                <div className={`w-full ${work.width < work.height ? "max-w-[340px] sm:max-w-[380px]" : "max-w-[480px]"} rounded-2xl border-4 border-surface bg-surface shadow-2xl overflow-hidden p-2 sm:p-3`}>
                   <div
                     className="relative w-full rounded-xl overflow-hidden bg-black flex items-center justify-center"
                     style={{
-                      aspectRatio: "480 / 864",
+                      aspectRatio: `${work.width} / ${work.height}`,
                     }}
                   >
                     <video
                       src={work.video}
-                      poster={assetPath("/assets/photography/Creative/creative%20code/creative-code-poster.webp")}
+                      poster={getCreativeCodePoster(work)}
                       controls
                       autoPlay
                       loop

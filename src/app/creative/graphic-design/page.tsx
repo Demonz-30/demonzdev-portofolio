@@ -48,7 +48,7 @@ export default function GraphicDesignArchivePage() {
               Curated visual deliverables spanning community publication design, commercial marketing artwork, Swiss geometric posters, and large-format outdoor banners.
             </p>
             <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
-              <span>04 Curated Deliverables</span>
+              <span>{String(works.length).padStart(2, "0")} Curated Deliverables</span>
               <span>•</span>
               <span>Vector &amp; High-Res Print</span>
             </div>

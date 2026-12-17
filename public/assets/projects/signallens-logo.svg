@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Brand Purple & Intelligence Cyan/Blue Gradients -->
+    <linearGradient id="sl-blue-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+    <linearGradient id="sl-purple-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#581C87" />
+      <stop offset="50%" stop-color="#7000FF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <linearGradient id="sl-cyan-laser" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <radialGradient id="sl-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#7000FF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="sl-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Optical Glow Behind Lens -->
+  <circle cx="256" cy="256" r="150" fill="url(#sl-core-glow)" />
+
+  <!-- Outer Precision Radar / Optical Telemetry Aperture -->
+  <g filter="url(#sl-shadow)">
+    <!-- Calibrated Outer Aperture Ring -->
+    <circle
+      cx="256"
+      cy="256"
+      r="176"
+      fill="none"
+      stroke="rgba(255,255,255,0.12)"
+      stroke-width="1.5"
+    />
+    <circle
+      cx="256"
+      cy="256"
+      r="164"
+      fill="none"
+      stroke="#7000FF"
+      stroke-width="1.5"
+      stroke-dasharray="6 8"
+      opacity="0.5"
+    />
+
+    <!-- Optical Angular Calibration Ticks -->
+    <line x1="256" y1="72" x2="256" y2="86" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="256" y1="426" x2="256" y2="440" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="72" y1="256" x2="86" y2="256" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="426" y1="256" x2="440" y2="256" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- 45-degree sub-ticks -->
+    <line x1="130" y1="130" x2="140" y2="140" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+    <line x1="382" y1="130" x2="372" y2="140" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+    <line x1="130" y1="382" x2="140" y2="372" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+    <line x1="382" y1="382" x2="372" y2="372" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+  </g>
+
+  <!-- The Signal Lens: Twin Curved Optical Aperture Blades (Suggesting "S" & Focal Aperture) -->
+  <g filter="url(#sl-shadow)">
+    <!-- Primary Upper-Right Crescent Blade (Intelligence Sweep) -->
+    <path
+      d="M256 104 C340 104 408 172 408 256 C408 304 386 346 352 374 C342 342 316 296 280 270 C244 244 220 220 220 180 C220 138 236 116 256 104 Z"
+      fill="url(#sl-blue-grad)"
+    />
+
+    <!-- Secondary Lower-Left Crescent Blade (Signal Detection Arch) -->
+    <path
+      d="M256 408 C172 408 104 340 104 256 C104 208 126 166 160 138 C170 170 196 216 232 242 C268 268 292 292 292 332 C292 374 276 396 256 408 Z"
+      fill="url(#sl-purple-grad)"
+    />
+
+    <!-- Concentric Market Frequency Waveform Arcs Cutting Through Axis -->
+    <!-- Signal Wave 1 (Upper Outer) -->
+    <path
+      d="M280 152 C324 168 356 208 356 256"
+      fill="none"
+      stroke="#38BDF8"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.9"
+    />
+    <!-- Signal Wave 2 (Lower Inner) -->
+    <path
+      d="M232 360 C188 344 156 304 156 256"
+      fill="none"
+      stroke="#A855F7"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity="0.9"
+    />
+
+    <!-- Analytical Crosshair Wave Vectors -->
+    <line x1="184" y1="256" x2="328" y2="256" stroke="url(#sl-cyan-laser)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+  </g>
+
+  <!-- Central Optical Prism Core: Converged Intelligence Node -->
+  <g transform="translate(256, 256)">
+    <!-- Lens Iris Outer Reticle -->
+    <circle cx="0" cy="0" r="32" fill="#0C0A1A" stroke="url(#sl-cyan-laser)" stroke-width="2" />
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8" />
+    
+    <!-- Focal Hexagonal Prism -->
+    <polygon points="0,-14 12,-7 12,7 0,14 -12,7 -12,-7" fill="url(#sl-blue-grad)" />
+    
+    <!-- Specular Core Laser Flare -->
+    <circle cx="0" cy="0" r="5" fill="#FFFFFF" />
+  </g>
+</svg>

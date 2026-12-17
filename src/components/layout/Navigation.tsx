@@ -1,17 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { TransitionLink } from "@/components/layout/PageTransition";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
 
 import { assetPath } from "@/lib/paths";
+
+function subscribeReducedMotion(callback: () => void) {
+  const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mediaQuery.addEventListener("change", callback);
+  return () => mediaQuery.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 const links = [
   { label: "HOME", href: "/" },
   { label: "WORK", href: "/work" },
   { label: "ABOUT", href: "/about" },
   { label: "CREATIVE", href: "/creative" },
+  { label: "CV", href: "/cv" },
   { label: "CONTACT", href: "/contact" },
 ];
 
@@ -23,17 +39,16 @@ export function Navigation() {
   const lastScroll = useRef(0);
   const isHiddenRef = useRef(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const logoVideoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerSnapshot
+  );
   const logoBoxRef = useRef<HTMLDivElement>(null);
   const logoTextRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion && logoVideoRef.current) {
-      logoVideoRef.current.pause();
-    }
-
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
       if (logoBoxRef.current) gsap.set(logoBoxRef.current, { opacity: 1, x: 0, scale: 1 });
       if (logoTextRef.current) gsap.set(logoTextRef.current, { opacity: 1, x: 0 });
       return;
@@ -59,7 +74,7 @@ export function Navigation() {
     return () => {
       tl.kill();
     };
-  }, []);
+  }, [reducedMotion]);
   
   useEffect(() => {
     const navElement = navRef.current;
@@ -116,6 +131,7 @@ export function Navigation() {
 
   useEffect(() => {
     const menuElement = menuRef.current;
+    if (!menuElement) return;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (menuOpen) {
       if (prefersReducedMotion) {
@@ -135,6 +151,21 @@ export function Navigation() {
 
     return () => gsap.killTweensOf(menuElement);
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
 
   const isLinkActive = (href: string) => {
     if (href === "/") {
@@ -165,21 +196,17 @@ export function Navigation() {
         >
           <div 
             ref={logoBoxRef}
-            className="w-10 h-10 relative flex items-center justify-center overflow-hidden rounded-md border border-white/10 shadow-lg bg-zinc-950/40 transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:border-brand-purple/50 group-hover:shadow-[0_0_16px_rgba(112,0,255,0.22)]"
+            className="w-10 h-10 relative flex items-center justify-center bg-transparent transition-all duration-500 ease-out group-hover:scale-[1.03]"
           >
-            <video
-              ref={logoVideoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls={false}
-              poster={assetPath("/assets/brand/demonz-logo-animated.webp")}
-              className="object-contain w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            >
-              <source src={assetPath("/assets/videos/demonz-logo.webm")} type="video/webm" />
-              <source src={assetPath("/assets/videos/demonz-logo.mp4")} type="video/mp4" />
-            </video>
+            <Image
+              src={assetPath(reducedMotion ? "/assets/brand/demonz-logo-poster.webp" : "/assets/brand/demonz-logo-animated.webp")}
+              alt="DEMONZDEV"
+              width={40}
+              height={40}
+              priority
+              unoptimized
+              className="object-contain w-full h-full bg-transparent transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
           </div>
           <span 
             ref={logoTextRef}
@@ -190,7 +217,7 @@ export function Navigation() {
           </span>
         </TransitionLink>
 
-        <div className="hidden md:flex gap-10 items-center">
+        <div className="hidden md:flex gap-7 lg:gap-10 items-center">
           {links.map((link) => {
             const active = isLinkActive(link.href);
             return (
@@ -227,7 +254,11 @@ export function Navigation() {
       <div 
         id="mobile-menu"
         ref={menuRef}
-        className="fixed inset-0 bg-background z-40 flex flex-col justify-center items-center gap-8 md:hidden"
+        aria-hidden={!menuOpen}
+        className={cn(
+          "fixed inset-0 bg-background z-40 flex flex-col justify-center items-center gap-8 md:hidden",
+          !menuOpen && "pointer-events-none"
+        )}
         style={{ clipPath: "circle(0% at right top)" }}
       >
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20 pointer-events-none"></div>
@@ -238,6 +269,7 @@ export function Navigation() {
               key={link.href} 
               href={link.href}
               onClick={() => setMenuOpen(false)}
+              tabIndex={menuOpen ? 0 : -1}
               className={cn(
                 "text-4xl font-black uppercase tracking-tighter transition-colors duration-300",
                 active ? "text-brand-purple" : "text-white hover:text-brand-purple"

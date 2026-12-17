@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     ],
     apple: assetPath("/assets/brand/demonz-logo.jpg"),
   },
-  manifest: "/manifest.webmanifest",
+  manifest: assetPath("/manifest.webmanifest"),
 };
 
 export default function RootLayout({

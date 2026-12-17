@@ -126,13 +126,22 @@ export function Hero() {
       let fallbackTimer: NodeJS.Timeout | null = null;
       let entranceTl: gsap.core.Timeline | null = null;
 
-      const revealHero = () => {
+      const revealHero = (delay = 0) => {
         if (hasRevealed) return;
         hasRevealed = true;
 
-        entranceTl = gsap.timeline();
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
 
-        // 1. Headline + Eyebrow: subtle opacity + upward movement
+        if (contentRef.current) {
+          contentRef.current.style.opacity = "1";
+        }
+
+        entranceTl = gsap.timeline({ delay });
+
+        // 1. Headline (DEMONZDEV wordmark) + Eyebrow: crisp typographical emergence
         entranceTl.fromTo(
           ".hero-eyebrow",
           { opacity: 0, y: 12 },
@@ -171,7 +180,7 @@ export function Hero() {
         );
 
         // Start typewriter loop synchronized with hero entrance
-        typewriterCall = gsap.delayedCall(0.5, typeStep);
+        typewriterCall = gsap.delayedCall(0.5 + delay, typeStep);
       };
 
       // Check if preloader is active in DOM and hasn't revealed yet
@@ -185,7 +194,7 @@ export function Hero() {
       };
 
       if (!isPreloaderActive) {
-        revealHero();
+        revealHero(0.1);
       } else {
         // Set initial state before boot reveal
         gsap.set(
@@ -193,7 +202,9 @@ export function Hero() {
           { opacity: 0, y: 16 }
         );
         window.addEventListener("demonz:boot-reveal", onBootReveal, { once: true });
-        fallbackTimer = setTimeout(revealHero, 15000);
+        window.addEventListener("demonz:boot-complete", onBootReveal, { once: true });
+        // Fail-safe timeout: preloader sequence completes in ~1.8s (or 0.6s repeat). Guarantee reveal by 2.0s!
+        fallbackTimer = setTimeout(() => revealHero(), 2000);
       }
 
       // Scroll Choreography — keep the Hero transition self-contained before Selected Work begins.
@@ -220,23 +231,20 @@ export function Hero() {
 
       return () => {
         window.removeEventListener("demonz:boot-reveal", onBootReveal);
+        window.removeEventListener("demonz:boot-complete", onBootReveal);
         if (fallbackTimer) clearTimeout(fallbackTimer);
         if (entranceTl) entranceTl.kill();
         if (typewriterCall) typewriterCall.kill();
         if (caretTween) caretTween.kill();
         if (roleTextRef.current) gsap.killTweensOf(roleTextRef.current);
         if (caretRef.current) gsap.killTweensOf(caretRef.current);
-        gsap.killTweensOf([
-          ".hero-eyebrow",
-          ".hero-headline",
-          ".hero-role",
-          ".hero-description",
-          ".hero-cta",
-        ]);
       };
     });
     
     mm.add("(prefers-reduced-motion: reduce)", () => {
+      if (contentRef.current) {
+        contentRef.current.style.opacity = "1";
+      }
       gsap.set(
         [".hero-eyebrow", ".hero-headline", ".hero-role", ".hero-description", ".hero-cta"],
         { opacity: 1, y: 0 }

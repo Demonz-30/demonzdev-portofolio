@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="klh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E0A18" />
+      <stop offset="50%" stop-color="#08070D" />
+      <stop offset="100%" stop-color="#050709" />
+    </linearGradient>
+
+    <!-- Ambient Gradients -->
+    <radialGradient id="klh-glow-purple" cx="25%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7000FF" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#7000FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="klh-glow-emerald" cx="75%" cy="65%" r="60%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="klh-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9B4DFF" />
+      <stop offset="100%" stop-color="#6B00F5" />
+    </linearGradient>
+    <linearGradient id="klh-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <filter id="klh-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="800" fill="url(#klh-bg)" />
+  <rect width="1280" height="800" fill="url(#klh-glow-purple)" />
+  <rect width="1280" height="800" fill="url(#klh-glow-emerald)" />
+
+  <!-- Subtle Blueprint Accounting Grid Lines -->
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="800" />
+    <line x1="200" y1="0" x2="200" y2="800" />
+    <line x1="560" y1="0" x2="560" y2="800" />
+    <line x1="1200" y1="0" x2="1200" y2="800" />
+    <line x1="0" y1="100" x2="1280" y2="100" />
+    <line x1="0" y1="700" x2="1280" y2="700" />
+  </g>
+
+  <!-- Left Column: Branding, Title, Meta -->
+  <g transform="translate(80, 100)">
+    <!-- Brand Icon -->
+    <g transform="translate(0, 0) scale(0.28)">
+      <!-- Mini Embed of the Isometric K-L Mark -->
+      <path d="M148 132 L208 98 L208 344 L148 378 Z" fill="url(#klh-purple)" />
+      <path d="M148 132 L208 98 L256 126 L196 160 Z" fill="#B778FF" opacity="0.85" />
+      <path d="M218 226 L312 142 L364 172 L270 256 Z" fill="url(#klh-emerald)" />
+      <path d="M312 142 L364 172 L320 198 L268 168 Z" fill="#6EE7B7" opacity="0.75" />
+      <path d="M208 344 L364 344 L364 394 L148 394 Z" fill="#1A1032" stroke="#7000FF" stroke-width="3" />
+      <path d="M256 264 L364 340 L318 368 L218 290 Z" fill="url(#klh-purple)" opacity="0.9" />
+      <polygon points="256,238 272,256 256,274 240,256" fill="#34D399" />
+    </g>
+
+    <!-- Sub-heading Tag -->
+    <text x="140" y="55" font-family="monospace" font-size="12" fill="#10B981" letter-spacing="3" text-transform="uppercase">
+      OFFLINE-FIRST ACCOUNTING &amp; POS
+    </text>
+
+    <!-- Project Title -->
+    <text x="0" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="52" fill="#FFFFFF" letter-spacing="-1">
+      KITCHEN LEDGER
+    </text>
+
+    <!-- Description -->
+    <text x="0" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#9CA3AF" font-weight="300">
+      Specialized dormitory kitchen accounting, inventory management,
+    </text>
+    <text x="0" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#9CA3AF" font-weight="300">
+      and point-of-sale system engineered for Pondok Multimedia Munzalan.
+    </text>
+
+    <!-- Feature Pill Badges -->
+    <g transform="translate(0, 310)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="130" height="32" rx="16" fill="#10B981" fill-opacity="0.12" stroke="#10B981" stroke-opacity="0.4" />
+      <text x="16" y="20" font-family="monospace" font-size="11" fill="#34D399" letter-spacing="1">LOCAL PERSIST</text>
+
+      <!-- Pill 2 -->
+      <rect x="142" y="0" width="120" height="32" rx="16" fill="#7000FF" fill-opacity="0.12" stroke="#7000FF" stroke-opacity="0.4" />
+      <text x="158" y="20" font-family="monospace" font-size="11" fill="#C084FC" letter-spacing="1">CAPACITOR 8</text>
+
+      <!-- Pill 3 -->
+      <rect x="274" y="0" width="110" height="32" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+      <text x="290" y="20" font-family="monospace" font-size="11" fill="#D1D5DB" letter-spacing="1">PDF INVOICE</text>
+    </g>
+
+    <!-- Key Metrics Panel -->
+    <g transform="translate(0, 390)">
+      <rect x="0" y="0" width="410" height="110" rx="12" fill="#0E0C17" stroke="rgba(255,255,255,0.08)" />
+      
+      <!-- Metric 1 -->
+      <text x="24" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">OFFLINE LATENCY</text>
+      <text x="24" y="80" font-family="monospace" font-size="32" font-weight="bold" fill="#10B981">0ms</text>
+
+      <line x1="160" y1="20" x2="160" y2="90" stroke="rgba(255,255,255,0.08)" />
+
+      <!-- Metric 2 -->
+      <text x="184" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">DAILY RECONCILIATION</text>
+      <text x="184" y="80" font-family="monospace" font-size="32" font-weight="bold" fill="#FFFFFF">100%</text>
+
+      <line x1="330" y1="20" x2="330" y2="90" stroke="rgba(255,255,255,0.08)" />
+
+      <!-- Metric 3 -->
+      <text x="348" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">EXPORT</text>
+      <text x="348" y="80" font-family="monospace" font-size="28" font-weight="bold" fill="#A855F7">PDF</text>
+    </g>
+  </g>
+
+  <!-- Right Column: High-Tech POS / Accounting Ledger Interface Card -->
+  <g transform="translate(560, 110)" filter="url(#klh-shadow)">
+    <!-- Container Shell -->
+    <rect x="0" y="0" width="640" height="580" rx="16" fill="#0C0A14" stroke="rgba(255,255,255,0.12)" />
+    
+    <!-- Window Bar -->
+    <rect x="0" y="0" width="640" height="48" rx="16" fill="#141022" />
+    <circle cx="28" cy="24" r="6" fill="#EF4444" />
+    <circle cx="48" cy="24" r="6" fill="#F59E0B" />
+    <circle cx="68" cy="24" r="6" fill="#10B981" />
+    <text x="100" y="29" font-family="monospace" font-size="12" fill="#9CA3AF" letter-spacing="1">
+      KITCHEN_TERMINAL // DORMITORY_PMMI // STATUS: ONLINE_LOCAL
+    </text>
+
+    <!-- Cashflow Summary Banner -->
+    <g transform="translate(24, 68)">
+      <rect x="0" y="0" width="286" height="84" rx="10" fill="#161226" stroke="#7000FF" stroke-opacity="0.3" />
+      <text x="16" y="28" font-family="monospace" font-size="10" fill="#9CA3AF">TOTAL EXPENDITURE</text>
+      <text x="16" y="62" font-family="monospace" font-size="24" font-weight="bold" fill="#FFFFFF">Rp 2.845.000</text>
+    </g>
+    <g transform="translate(330, 68)">
+      <rect x="0" y="0" width="286" height="84" rx="10" fill="#0D1F1A" stroke="#10B981" stroke-opacity="0.3" />
+      <text x="16" y="28" font-family="monospace" font-size="10" fill="#34D399">RECONCILED BALANCE</text>
+      <text x="16" y="62" font-family="monospace" font-size="24" font-weight="bold" fill="#10B981">Rp 4.155.000</text>
+    </g>
+
+    <!-- Transaction Table Header -->
+    <g transform="translate(24, 180)">
+      <rect x="0" y="0" width="592" height="34" rx="6" fill="#141122" />
+      <text x="16" y="22" font-family="monospace" font-size="11" fill="#6B7280">ITEM / COMMODITY</text>
+      <text x="240" y="22" font-family="monospace" font-size="11" fill="#6B7280">QTY</text>
+      <text x="340" y="22" font-family="monospace" font-size="11" fill="#6B7280">CATEGORY</text>
+      <text x="470" y="22" font-family="monospace" font-size="11" fill="#6B7280">AMOUNT</text>
+    </g>
+
+    <!-- Table Rows -->
+    <!-- Row 1 -->
+    <g transform="translate(24, 226)">
+      <rect x="0" y="0" width="592" height="44" rx="6" fill="#0F0C1B" stroke="rgba(255,255,255,0.04)" />
+      <text x="16" y="28" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Beras Rojolele Super</text>
+      <text x="240" y="28" font-family="monospace" font-size="12" fill="#D1D5DB">50 kg</text>
+      <text x="340" y="28" font-family="monospace" font-size="11" fill="#10B981">STAPLE</text>
+      <text x="470" y="28" font-family="monospace" font-size="13" font-weight="bold" fill="#FFFFFF">Rp 650.000</text>
+    </g>
+    <!-- Row 2 -->
+    <g transform="translate(24, 280)">
+      <rect x="0" y="0" width="592" height="44" rx="6" fill="#0F0C1B" stroke="rgba(255,255,255,0.04)" />
+      <text x="16" y="28" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Minyak Goreng Sawit</text>
+      <text x="240" y="28" font-family="monospace" font-size="12" fill="#D1D5DB">24 L</text>
+      <text x="340" y="28" font-family="monospace" font-size="11" fill="#10B981">GROCERY</text>
+      <text x="470" y="28" font-family="monospace" font-size="13" font-weight="bold" fill="#FFFFFF">Rp 384.000</text>
+    </g>
+    <!-- Row 3 -->
+    <g transform="translate(24, 334)">
+      <rect x="0" y="0" width="592" height="44" rx="6" fill="#0F0C1B" stroke="rgba(255,255,255,0.04)" />
+      <text x="16" y="28" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Ayam Broiler Segar</text>
+      <text x="240" y="28" font-family="monospace" font-size="12" fill="#D1D5DB">15 kg</text>
+      <text x="340" y="28" font-family="monospace" font-size="11" fill="#A855F7">PROTEIN</text>
+      <text x="470" y="28" font-family="monospace" font-size="13" font-weight="bold" fill="#FFFFFF">Rp 495.000</text>
+    </g>
+    <!-- Row 4 -->
+    <g transform="translate(24, 388)">
+      <rect x="0" y="0" width="592" height="44" rx="6" fill="#0F0C1B" stroke="rgba(255,255,255,0.04)" />
+      <text x="16" y="28" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Telur Ayam Negeri</text>
+      <text x="240" y="28" font-family="monospace" font-size="12" fill="#D1D5DB">10 tray</text>
+      <text x="340" y="28" font-family="monospace" font-size="11" fill="#A855F7">PROTEIN</text>
+      <text x="470" y="28" font-family="monospace" font-size="13" font-weight="bold" fill="#FFFFFF">Rp 480.000</text>
+    </g>
+
+    <!-- Bottom Action Bar / Storage Telemetry -->
+    <g transform="translate(24, 450)">
+      <rect x="0" y="0" width="592" height="100" rx="10" fill="#110E1D" stroke="rgba(16,185,129,0.2)" />
+      
+      <!-- Storage Status -->
+      <circle cx="28" cy="50" r="8" fill="#10B981" />
+      <text x="48" y="44" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">
+        STORAGE: CAPACITOR_FILESYSTEM (OFFLINE VERIFIED)
+      </text>
+      <text x="48" y="66" font-family="monospace" font-size="10" fill="#9CA3AF">
+        Local SQLite / LocalStorage cache synchronized · 0 pending conflicts
+      </text>
+
+      <!-- Simulated CTA button -->
+      <rect x="420" y="30" width="150" height="40" rx="8" fill="url(#klh-emerald)" />
+      <text x="450" y="55" font-family="monospace" font-size="11" font-weight="bold" fill="#052E16">
+        EXPORT PDF
+      </text>
+    </g>
+  </g>
+</svg>

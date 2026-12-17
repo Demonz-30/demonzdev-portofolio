@@ -80,21 +80,24 @@ export default async function VideographyDetailPage({
 
         {/* Video Player Display */}
         <div className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-center">
-          <div className="w-full max-w-[960px] rounded-2xl border-4 md:border-8 border-surface bg-surface shadow-2xl overflow-hidden p-2 sm:p-4">
+          <div className={`w-full ${work.width < work.height ? "max-w-[420px]" : "max-w-[960px]"} rounded-2xl border-4 md:border-8 border-surface bg-surface shadow-2xl overflow-hidden p-2 sm:p-4`}>
             <div
               className="relative w-full rounded-xl overflow-hidden bg-black flex items-center justify-center"
               style={{
-                aspectRatio: "848 / 480",
+                aspectRatio: `${work.width} / ${work.height}`,
               }}
             >
               <video
-                src={work.video}
-                poster={assetPath("/assets/photography/Creative/video%20grafi/videpgrafi-poster.webp")}
+                poster={work.poster || assetPath("/assets/photography/Creative/video%20grafi/videpgrafi-poster.webp")}
                 controls
                 playsInline
                 preload="metadata"
                 className="w-full h-full object-contain"
-              />
+              >
+                {work.webm && <source src={work.webm} type="video/webm" />}
+                <source src={work.video} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </div>

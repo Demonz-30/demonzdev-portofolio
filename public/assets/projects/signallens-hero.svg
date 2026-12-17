@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="slh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080916" />
+      <stop offset="50%" stop-color="#06070E" />
+      <stop offset="100%" stop-color="#04050A" />
+    </linearGradient>
+
+    <!-- Ambient Gradients -->
+    <radialGradient id="slh-glow-blue" cx="25%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="slh-glow-purple" cx="75%" cy="65%" r="60%">
+      <stop offset="0%" stop-color="#7000FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#7000FF" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="slh-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="slh-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#6B00F5" />
+    </linearGradient>
+
+    <filter id="slh-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000000" flood-opacity="0.7" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="800" fill="url(#slh-bg)" />
+  <rect width="1280" height="800" fill="url(#slh-glow-blue)" />
+  <rect width="1280" height="800" fill="url(#slh-glow-purple)" />
+
+  <!-- Subtle Analytical Grid Lines -->
+  <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="800" />
+    <line x1="200" y1="0" x2="200" y2="800" />
+    <line x1="560" y1="0" x2="560" y2="800" />
+    <line x1="1200" y1="0" x2="1200" y2="800" />
+    <line x1="0" y1="100" x2="1280" y2="100" />
+    <line x1="0" y1="700" x2="1280" y2="700" />
+  </g>
+
+  <!-- Left Column: Branding, Title, Meta -->
+  <g transform="translate(80, 100)">
+    <!-- Brand Icon -->
+    <g transform="translate(0, 0) scale(0.28)">
+      <!-- Mini Embed of the SignalLens Optical Aperture & Frequency Wave Mark -->
+      <circle cx="256" cy="256" r="160" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+      <circle cx="256" cy="256" r="140" fill="none" stroke="#7000FF" stroke-width="2" stroke-dasharray="6 8" />
+      <path d="M256 104 C340 104 408 172 408 256 C408 304 386 346 352 374 C342 342 316 296 280 270 C244 244 220 220 220 180 C220 138 236 116 256 104 Z" fill="url(#slh-blue)" />
+      <path d="M256 408 C172 408 104 340 104 256 C104 208 126 166 160 138 C170 170 196 216 232 242 C268 268 292 292 292 332 C292 374 276 396 256 408 Z" fill="url(#slh-purple)" />
+      <circle cx="256" cy="256" r="28" fill="#0C0A1A" stroke="#38BDF8" stroke-width="2.5" />
+      <polygon points="256,242 268,250 268,262 256,270 244,262 244,250" fill="url(#slh-blue)" />
+      <circle cx="256" cy="256" r="4" fill="#FFFFFF" />
+    </g>
+
+    <!-- Sub-heading Tag -->
+    <text x="140" y="55" font-family="monospace" font-size="12" fill="#38BDF8" letter-spacing="3" text-transform="uppercase">
+      FINANCIAL INTELLIGENCE &amp; SENTIMENT ENGINE
+    </text>
+
+    <!-- Project Title -->
+    <text x="0" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="52" fill="#FFFFFF" letter-spacing="-1">
+      SIGNALLENS
+    </text>
+
+    <!-- Description -->
+    <text x="0" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#9CA3AF" font-weight="300">
+      Indonesian market financial analysis and agentic investigation
+    </text>
+    <text x="0" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#9CA3AF" font-weight="300">
+      platform engineered for the Sectors AI Hackathon 2026.
+    </text>
+
+    <!-- Feature Pill Badges -->
+    <g transform="translate(0, 310)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="130" height="32" rx="16" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.4" />
+      <text x="16" y="20" font-family="monospace" font-size="11" fill="#60A5FA" letter-spacing="1">SECTORS API</text>
+
+      <!-- Pill 2 -->
+      <rect x="142" y="0" width="120" height="32" rx="16" fill="#7000FF" fill-opacity="0.12" stroke="#7000FF" stroke-opacity="0.4" />
+      <text x="158" y="20" font-family="monospace" font-size="11" fill="#C084FC" letter-spacing="1">AI AGENTS</text>
+
+      <!-- Pill 3 -->
+      <rect x="274" y="0" width="110" height="32" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" />
+      <text x="290" y="20" font-family="monospace" font-size="11" fill="#D1D5DB" letter-spacing="1">NEXT.JS 15</text>
+    </g>
+
+    <!-- Key Metrics Panel -->
+    <g transform="translate(0, 390)">
+      <rect x="0" y="0" width="410" height="110" rx="12" fill="#0C0E1A" stroke="rgba(255,255,255,0.08)" />
+      
+      <!-- Metric 1 -->
+      <text x="24" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">AI SENTIMENT</text>
+      <text x="24" y="80" font-family="monospace" font-size="32" font-weight="bold" fill="#38BDF8">94.2%</text>
+
+      <line x1="160" y1="20" x2="160" y2="90" stroke="rgba(255,255,255,0.08)" />
+
+      <!-- Metric 2 -->
+      <text x="184" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">IDX EQUITIES</text>
+      <text x="184" y="80" font-family="monospace" font-size="32" font-weight="bold" fill="#FFFFFF">900+</text>
+
+      <line x1="310" y1="20" x2="310" y2="90" stroke="rgba(255,255,255,0.08)" />
+
+      <!-- Metric 3 -->
+      <text x="330" y="42" font-family="monospace" font-size="10" fill="#6B7280" letter-spacing="1">ANOMALY</text>
+      <text x="330" y="80" font-family="monospace" font-size="28" font-weight="bold" fill="#A855F7">LIVE</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Market Financial Intelligence Terminal Interface Card -->
+  <g transform="translate(560, 110)" filter="url(#slh-shadow)">
+    <!-- Container Shell -->
+    <rect x="0" y="0" width="640" height="580" rx="16" fill="#0A0C16" stroke="rgba(255,255,255,0.12)" />
+    
+    <!-- Window Bar -->
+    <rect x="0" y="0" width="640" height="48" rx="16" fill="#101424" />
+    <circle cx="28" cy="24" r="6" fill="#EF4444" />
+    <circle cx="48" cy="24" r="6" fill="#F59E0B" />
+    <circle cx="68" cy="24" r="6" fill="#10B981" />
+    <text x="100" y="29" font-family="monospace" font-size="12" fill="#9CA3AF" letter-spacing="1">
+      SIGNALLENS // IDX_INDEX: IHSG // AGENT_PIPELINE: ACTIVE
+    </text>
+
+    <!-- Market Overview Status Bar -->
+    <g transform="translate(24, 68)">
+      <rect x="0" y="0" width="188" height="76" rx="10" fill="#0D1629" stroke="#3B82F6" stroke-opacity="0.3" />
+      <text x="16" y="26" font-family="monospace" font-size="10" fill="#93C5FD">BBCA.JK // BANK</text>
+      <text x="16" y="56" font-family="monospace" font-size="20" font-weight="bold" fill="#FFFFFF">+2.45% <tspan font-size="12" fill="#10B981">BULLISH</tspan></text>
+    </g>
+    <g transform="translate(224, 68)">
+      <rect x="0" y="0" width="188" height="76" rx="10" fill="#161226" stroke="#7000FF" stroke-opacity="0.3" />
+      <text x="16" y="26" font-family="monospace" font-size="10" fill="#C084FC">TLKM.JK // TELCO</text>
+      <text x="16" y="56" font-family="monospace" font-size="20" font-weight="bold" fill="#FFFFFF">+0.82% <tspan font-size="12" fill="#60A5FA">ACCUM</tspan></text>
+    </g>
+    <g transform="translate(424, 68)">
+      <rect x="0" y="0" width="192" height="76" rx="10" fill="#1F151B" stroke="#EC4899" stroke-opacity="0.3" />
+      <text x="16" y="26" font-family="monospace" font-size="10" fill="#F472B6">ASII.JK // AUTO</text>
+      <text x="16" y="56" font-family="monospace" font-size="20" font-weight="bold" fill="#FFFFFF">-1.15% <tspan font-size="12" fill="#F87171">CAUTION</tspan></text>
+    </g>
+
+    <!-- Radar / Signal Vector Visual Center Stage -->
+    <g transform="translate(24, 164)">
+      <rect x="0" y="0" width="592" height="260" rx="10" fill="#0D101E" stroke="rgba(255,255,255,0.06)" />
+      
+      <!-- Grid Crosshairs -->
+      <line x1="296" y1="20" x2="296" y2="240" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+      <line x1="20" y1="130" x2="572" y2="130" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+
+      <!-- Concentric Radar Range Rings -->
+      <circle cx="296" cy="130" r="90" fill="none" stroke="#7000FF" stroke-opacity="0.25" stroke-width="1.5" />
+      <circle cx="296" cy="130" r="60" fill="none" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.5" />
+      <circle cx="296" cy="130" r="30" fill="none" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5" />
+
+      <!-- Vector Polygon (Sector Sentiment Footprint) -->
+      <polygon points="296,52 356,100 336,175 256,160 236,105" fill="#3B82F6" fill-opacity="0.2" stroke="#38BDF8" stroke-width="2.5" />
+      <circle cx="296" cy="52" r="4" fill="#60A5FA" />
+      <circle cx="356" cy="100" r="4" fill="#60A5FA" />
+      <circle cx="336" cy="175" r="4" fill="#A855F7" />
+      <circle cx="256" cy="160" r="4" fill="#A855F7" />
+      <circle cx="236" cy="105" r="4" fill="#60A5FA" />
+
+      <!-- Axis Labels -->
+      <text x="296" y="38" font-family="monospace" font-size="10" fill="#93C5FD" text-anchor="middle">REVENUE GROWTH</text>
+      <text x="440" y="105" font-family="monospace" font-size="10" fill="#93C5FD">PROFIT MARGIN</text>
+      <text x="370" y="215" font-family="monospace" font-size="10" fill="#C084FC">PRICE / BOOK</text>
+      <text x="180" y="215" font-family="monospace" font-size="10" fill="#C084FC">DEBT RATIO</text>
+      <text x="150" y="105" font-family="monospace" font-size="10" fill="#93C5FD">SENTIMENT</text>
+    </g>
+
+    <!-- Bottom Agent Investigation Stream -->
+    <g transform="translate(24, 442)">
+      <rect x="0" y="0" width="592" height="114" rx="10" fill="#0C0E1A" stroke="rgba(59,130,246,0.25)" />
+      
+      <circle cx="28" cy="32" r="8" fill="#3B82F6" />
+      <text x="48" y="36" font-family="monospace" font-size="11" font-weight="bold" fill="#FFFFFF">
+        LLM AGENT AUDIT // FALSIFICATION PASS
+      </text>
+      <text x="48" y="58" font-family="monospace" font-size="10" fill="#9CA3AF">
+        Cross-referencing 2026 Q3 report narrative against Sectors API cash flow ledger...
+      </text>
+      <text x="48" y="80" font-family="monospace" font-size="10" fill="#34D399">
+        ✓ No discrepancy found in operational cash margin vs stated forward guidance.
+      </text>
+      <text x="48" y="98" font-family="monospace" font-size="9" fill="#6B7280">
+        EVIDENCE SCORE: 9.6/10 · VERIFIED VIA SECTORS FINANCIAL INGESTION
+      </text>
+    </g>
+  </g>
+</svg>

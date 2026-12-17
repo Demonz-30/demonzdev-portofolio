@@ -3,9 +3,12 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
 
 import { assetPath } from "@/lib/paths";
+
+gsap.registerPlugin(ScrollTrigger);
 
 declare global {
   interface Window {
@@ -70,6 +73,9 @@ export function Preloader() {
     if (lenis && !isCompleteRef.current) {
       lenis.stop();
     }
+    return () => {
+      lenis?.start();
+    };
   }, [lenis]);
 
   // Unified, safe, idempotent dismissal handler
@@ -90,9 +96,8 @@ export function Preloader() {
     window.dispatchEvent(new CustomEvent("demonz:boot-reveal"));
     window.dispatchEvent(new CustomEvent("demonz:boot-complete"));
 
-    // Reliably unlock scrolling on both html and body
+    // Reliably unlock scrolling on body (preserving baseline behavior)
     if (typeof document !== "undefined") {
-      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     }
 
@@ -101,6 +106,16 @@ export function Preloader() {
 
     if (containerRef.current) {
       containerRef.current.style.display = "none";
+    }
+
+    // Recalculate dimensions and refresh scroll triggers cleanly after layout reflow
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        lenisRef.current?.resize();
+        window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+        });
+      });
     }
   }, []);
 
@@ -114,10 +129,12 @@ export function Preloader() {
 
     if (masterTlRef.current && masterTlRef.current.isActive()) {
       // Smoothly speed up timeline so user experiences an accelerated transition without sudden jumps
+      const currentScale = masterTlRef.current.timeScale();
+      const targetScale = Math.max(currentScale * 2.5, 18);
       gsap.to(masterTlRef.current, {
-        timeScale: 4.5,
+        timeScale: targetScale,
         ease: "power2.in",
-        duration: 0.4,
+        duration: 0.25,
       });
     } else {
       dismissPreloader();
@@ -125,9 +142,8 @@ export function Preloader() {
   }, [dismissPreloader]);
 
   useEffect(() => {
-    // 1. Reliable Viewport Scroll Lock on Android and desktop
+    // 1. Viewport Scroll Lock on body (matching baseline and Navigation.tsx)
     if (typeof document !== "undefined") {
-      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
     }
     if (lenisRef.current) {
@@ -268,6 +284,16 @@ export function Preloader() {
           );
         }
 
+        // Brand Wordmark DEMONZDEV emerges concurrently with the logo mark
+        if (wordmarkRef.current) {
+          tl.fromTo(
+            wordmarkRef.current,
+            { opacity: 0, y: 14 },
+            { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" },
+            0.8
+          );
+        }
+
         // Status container fades in
         const statusContainerEl = containerRef.current?.querySelector(".preloader-status-container");
         if (statusContainerEl) {
@@ -311,13 +337,14 @@ export function Preloader() {
           if (phaseSubRef.current) phaseSubRef.current.textContent = PHASES[1].sub;
         }, undefined, 2.3);
 
-        // Wordmark DEMONZDEV emerges with crisp typographical focus
-        tl.fromTo(
-          wordmarkRef.current,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" },
-          2.4
-        );
+        // Wordmark DEMONZDEV typographical focus settle
+        if (wordmarkRef.current) {
+          tl.to(
+            wordmarkRef.current,
+            { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+            2.4
+          );
+        }
 
         // Technical reticle ring begins subtle rotational animation
         if (reticleRef.current) {
@@ -577,8 +604,14 @@ export function Preloader() {
       window.removeEventListener("keydown", handleKeyDown);
       ctx.revert();
       if (typeof document !== "undefined") {
-        document.documentElement.style.overflow = "";
         document.body.style.overflow = "";
+      }
+      lenisRef.current?.start();
+      if (typeof window !== "undefined") {
+        window.requestAnimationFrame(() => {
+          lenisRef.current?.resize();
+          ScrollTrigger.refresh();
+        });
       }
     };
   }, [dismissPreloader, handleFastForward]);

@@ -2,6 +2,7 @@ import { About } from "@/components/sections/About";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { WhatIDo } from "@/components/sections/WhatIDo";
 import { Approach } from "@/components/sections/Approach";
+import { Certificates } from "@/components/sections/Certificates";
 import { TransitionLink } from "@/components/layout/PageTransition";
 import type { Metadata } from "next";
 
@@ -25,6 +26,7 @@ export default function AboutPage() {
       <Philosophy />
       <WhatIDo />
       <Approach />
+      <Certificates />
 
       {/* Closing CTA */}
       <section className="py-24 md:py-32 px-6 md:px-12 bg-background border-t border-white/10 relative z-10">

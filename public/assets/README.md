@@ -1,13 +1,35 @@
 # Media Assets
 
-Place real photography and project imagery here.
+This directory contains the local media used by the DEMONZDEV portfolio. All files are served statically from `public/` and referenced through `assetPath()` in `src/data/*` and page components.
 
-Expected structure:
-- `public/assets/projects/gizvana.jpg` (16:9)
-- `public/assets/projects/hyperassist.jpg` (16:9)
-- `public/assets/projects/demonz-coffee.jpg` (16:9)
-- `public/assets/media/portrait-main.jpg` (4:5 or 1:1, used in Hero/About slots)
+## Canonical Structure
 
-Important:
-- Optimize all images (WebP/AVIF preferred).
-- Do not use AI generated generic portraits as replacements. Use intentional empty slots until real photos are available.
+- `assets/photography/gallery/*.webp` — 15 curated editorial photographs used by `/creative/photography` works #01–#15.
+- `assets/photography/Creative/fotografi/*.webp` — 11 WebP files used by photography works #16–#33. Spaces in filenames must be written as `%20` in URL paths.
+- `assets/photography/Creative/videography/` — full MP4/WebM videos and posters for `/creative/videography` works #02–#04.
+- `assets/photography/Creative/video grafi/` — legacy folder name retained for the full `videpgrafi.mp4` reel and its poster. The 5-second `videpgrafi-teaser.*` files are preview-only and are not wired as the full reel source.
+- `assets/photography/Creative/creative code/` — Creative Code MP4 recordings and aspect-specific poster images.
+- `assets/photography/Creative/graphic-design/` — WebP exports used by `/creative/graphic-design`.
+- `assets/projects/` — project covers, logos, and UI previews referenced by `src/data/projects.ts` and `/cv`.
+- `assets/media/` — portrait imagery for About/Hero slots (`portrait-main.webp` is the referenced file).
+- `assets/brand/` — official DEMONZ brand assets (`demonz-logo.jpg`, `demonz-logo-animated.webp`, `demonz-logo-poster.webp`).
+- `assets/certificates/` — verified certificate images. Only `certificate-01.webp` exists and is rendered; unverified placeholder cards were removed from the Certificates UI until authentic assets are provided.
+- `cv/` — CV preview images and the exported `DEMONZDEV_CV_V4.pdf`.
+
+## Important Rules
+
+- Keep `assets/photography/Creative/fotografi/` and `public/` asset files intact; do not delete or rewrite original media as part of data fixes.
+- Preserve native aspect ratios: `width`, `height`, `aspectRatio`, and `technicalDetails` in `src/data/creative.ts` must match the actual file dimensions.
+- Do not use AI-generated generic portraits or substitute unrelated photos for missing originals.
+- Duplicate/orphan assets and blocked content-integrity pairs are documented in `_staging/fullstack_remediation_report.md`. Do not add project entries for unverified Gizvana or Jadwalku assets.
+
+## Known Orphan / Unused Assets (preserved, not deleted)
+
+- Alternative AVIF/JPG/JPEG variants in `assets/photography/Creative/fotografi/` (WebP is the referenced format).
+- Unused teasers: `ai-restoration-teaser.*`, `munzalan-teaser.*`, `oriflakes-teaser.*`, `videpgrafi-teaser.*`, `test-vp8.webm`, `creative-code-teaser.webm`, `videpgrafi-poster.jpg`.
+- Unused photography variants: `creative-code.avif/.webp`, `creative-multimedia.jpg/.avif`, `demonz-coffee.webp`, `assets/media/portrait-main.jpg`.
+- Unused graphic-design masters (`*.png`, `umbul-umbul-paskas-varian-d.jpg`, `paskas-brand-guide-spread-01..04.webp`).
+- Orphan project assets without project entries: `gizvana-1.jpg`, `gizvana-2.jpg`, `jadwalku-dashboard.jpeg`, `logo-jadwalku.jpeg`.
+- Unrendered project logos: `kitchen-ledger-logo.svg`, `signallens-logo.svg`, `demonz-coffee-logo.png`, `paskas-logo.png`.
+- `assets/videos/demonz-logo.mp4/.webm` (Navigation uses the animated WebP/poster instead).
+- `public/references/contact-dock-reference.png` (design reference only).
