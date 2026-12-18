@@ -261,13 +261,13 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
   );
 }
 
-export function DemonzLogo({ scrollProgress, active = true }: { scrollProgress: React.MutableRefObject<number>, active?: boolean }) {
+export function DemonzLogo({ scrollProgress, active = true, mobileFit = false }: { scrollProgress: React.MutableRefObject<number>, active?: boolean, mobileFit?: boolean }) {
   const { theme } = useTheme();
 
   return (
     <div className="w-full h-full absolute inset-0 z-0 pointer-events-auto">
       <Canvas
-        camera={{ position: [0, 0, 5], fov: 45 }}
+        camera={{ position: [0, 0, mobileFit ? 5.4 : 5], fov: 45 }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
         frameloop={active ? "always" : "demand"}

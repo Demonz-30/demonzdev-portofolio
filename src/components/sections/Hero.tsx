@@ -303,7 +303,7 @@ export function Hero() {
       {/* Animated Geometric Artifact (Mobile) */}
       <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center pointer-events-none overflow-hidden">
         {isMobile && (
-          <div className="relative w-[min(86vw,400px)] aspect-square hero-mobile-artifact">
+          <div className="relative w-[min(86vw,400px,51.4svh)] aspect-[454/512] hero-mobile-artifact">
             {prefersReducedMotion ? (
               <Image
                 src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
@@ -314,7 +314,7 @@ export function Hero() {
                 priority
               />
             ) : (
-              <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive} />
+              <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive} mobileFit />
             )}
           </div>
         )}
