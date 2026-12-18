@@ -123,6 +123,22 @@
     background-color: var(--scrim);
   }
 
+  .hero-mobile-artifact {
+    mix-blend-mode: screen;
+    opacity: 0.45;
+  }
+
+  .hero-mobile-artifact,
+  .hero-mobile-artifact * {
+    pointer-events: none !important;
+  }
+
+  html[data-theme="light"] .hero-mobile-artifact {
+    mix-blend-mode: multiply;
+    opacity: 0.52;
+    filter: saturate(1.15) drop-shadow(0 0 28px rgba(109, 40, 217, 0.32));
+  }
+
   /* Hero copy is visible by default; entrance motion must never gate readability. */
   .hero-ui-element {
     opacity: 1;

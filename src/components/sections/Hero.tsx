@@ -34,6 +34,7 @@ export function Hero() {
   const caretRef = useRef<HTMLSpanElement>(null);
   const scrollProgress = useRef(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [inView, setInView] = useState(true);
   const [webglActive, setWebglActive] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -44,10 +45,18 @@ export function Hero() {
   });
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.matchMedia("(max-width: 768px)").matches);
+    const checkMobile = () => setIsMobile(window.matchMedia("(max-width: 767px)").matches);
     checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
@@ -276,14 +285,39 @@ export function Hero() {
 
       {/* WebGL Canvas Background / Artifact (Desktop) */}
       <div className="hidden md:flex absolute inset-0 z-0 items-center justify-center opacity-40 artifact-blend pointer-events-auto">
-        <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive && !isMobile} />
+        {!isMobile &&
+          (prefersReducedMotion ? (
+            <Image
+              src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
+              alt="DEMONZ Logo"
+              fill
+              sizes="100vw"
+              className="object-contain brand-logo"
+              priority
+            />
+          ) : (
+            <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive && !isMobile} />
+          ))}
       </div>
 
-      {/* Static Fallback (Mobile) */}
-      <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center opacity-30 artifact-blend pointer-events-none overflow-hidden">
-        <div className="relative w-[min(68vw,260px)] aspect-square sm:w-[300px] hero-mobile-logo">
-          <Image src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 68vw, 300px" className="object-contain brand-logo" priority />
-        </div>
+      {/* Animated Geometric Artifact (Mobile) */}
+      <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center pointer-events-none overflow-hidden">
+        {isMobile && (
+          <div className="relative w-[min(86vw,400px)] aspect-square hero-mobile-artifact">
+            {prefersReducedMotion ? (
+              <Image
+                src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
+                alt="DEMONZ Logo"
+                fill
+                sizes="(max-width: 767px) 86vw, 400px"
+                className="object-contain brand-logo"
+                priority
+              />
+            ) : (
+              <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive} />
+            )}
+          </div>
+        )}
       </div>
 
       {/* Typography Overlay */}
@@ -352,8 +386,7 @@ export function Hero() {
           animation: ticker 20s linear infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-          .animate-ticker,
-          .hero-mobile-logo {
+          .animate-ticker {
             animation: none;
           }
         }
