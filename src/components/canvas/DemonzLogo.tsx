@@ -169,6 +169,8 @@ void main() {
   float chroma = max(texColor.r, texColor.b) - texColor.g;
   float signalValue = max(brightness, chroma * 1.35);
 
+  // Discard the opaque JPEG backdrop before blending so the plane stays transparent.
+  if (signalValue <= 0.015 || texColor.a <= 0.0) discard;
   float alpha = smoothstep(0.015, 0.11, signalValue);
 
   // Apply materialization fade
