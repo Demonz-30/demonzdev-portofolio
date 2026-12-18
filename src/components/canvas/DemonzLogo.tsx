@@ -154,27 +154,38 @@ const fragmentShader = `
 uniform sampler2D uTexture;
 uniform float uProgress;
 uniform float uScroll;
+uniform float uLight;
 
 varying vec2 vUv;
 varying vec3 vPos;
 
 void main() {
   vec4 texColor = texture2D(uTexture, vUv);
-  
-  // Isolate purple/brightness to remove black background softly
+
+  // Isolate the purple mark from the black JPEG backdrop.
+  // Dark violet areas are low-luminance but high-chroma, so include chroma
+  // in the alpha signal to keep the full logo silhouette in light mode.
   float brightness = dot(texColor.rgb, vec3(0.299, 0.587, 0.114));
-  
-  // If it's pure black, we discard or fade it
-  float alpha = smoothstep(0.01, 0.1, brightness);
-  
+  float chroma = max(texColor.r, texColor.b) - texColor.g;
+  float signalValue = max(brightness, chroma * 1.35);
+
+  float alpha = smoothstep(0.015, 0.11, signalValue);
+
   // Apply materialization fade
   alpha *= uProgress;
 
   // Apply scroll fade out when dispersing
   alpha *= (1.0 - uScroll);
-  
-  // Increase contrast/glow slightly
-  vec3 finalColor = texColor.rgb * 1.5;
+
+  // Dark mode keeps the additive neon glow; light mode deepens saturation
+  // so the purple mark stays vivid against the pale surface.
+  vec3 glowColor = texColor.rgb * 1.5;
+  vec3 deepPurple = clamp(
+    mix(vec3(brightness), texColor.rgb, 1.55) * 1.18 + vec3(0.03, 0.0, 0.09),
+    0.0,
+    1.0
+  );
+  vec3 finalColor = mix(glowColor, deepPurple, uLight);
 
   gl_FragColor = vec4(finalColor, alpha * texColor.a);
 }
@@ -190,8 +201,9 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
     uProgress: { value: 0 },
     uMouse: { value: new THREE.Vector2(0, 0) },
     uScroll: { value: 0 },
+    uLight: { value: light ? 1 : 0 },
     uTexture: { value: texture }
-  }), [texture]);
+  }), [texture, light]);
 
   // Target values for smooth lerping
   const targetMouse = useRef(new THREE.Vector2(0, 0));
@@ -206,6 +218,7 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
 
     materialRef.current.uniforms.uMouse.value.lerp(targetMouse.current, 0.1);
     materialRef.current.uniforms.uTime.value += delta;
+    materialRef.current.uniforms.uLight.value = light ? 1 : 0;
     
     // Entrance materialization animation
     materialRef.current.uniforms.uProgress.value = THREE.MathUtils.lerp(

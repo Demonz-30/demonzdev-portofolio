@@ -206,7 +206,7 @@ export function Navigation() {
               height={40}
               priority
               unoptimized
-              className="object-contain w-full h-full bg-transparent transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              className="brand-logo object-contain w-full h-full bg-transparent transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
           </div>
           <span 

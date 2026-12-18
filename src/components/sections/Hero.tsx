@@ -179,6 +179,12 @@ export function Hero() {
           0.45
         );
 
+        // Lock final state so hero copy can never remain mid-fade
+        entranceTl.set(
+          [".hero-eyebrow", ".hero-headline", ".hero-role", ".hero-description", ".hero-cta"],
+          { opacity: 1, y: 0, clearProps: "transform" }
+        );
+
         // Start typewriter loop synchronized with hero entrance
         typewriterCall = gsap.delayedCall(0.5 + delay, typeStep);
       };
@@ -196,14 +202,11 @@ export function Hero() {
       if (!isPreloaderActive) {
         revealHero(0.1);
       } else {
-        // Set initial state before boot reveal
-        gsap.set(
-          [".hero-eyebrow", ".hero-headline", ".hero-role", ".hero-description", ".hero-cta"],
-          { opacity: 0, y: 16 }
-        );
+        // Hero copy stays visible under the opaque preloader overlay.
+        // Entrance motion starts only when the boot reveal fires; a failsafe
+        // guarantees the animation still runs if the event is ever missed.
         window.addEventListener("demonz:boot-reveal", onBootReveal, { once: true });
         window.addEventListener("demonz:boot-complete", onBootReveal, { once: true });
-        // Fail-safe timeout: preloader sequence completes in ~1.8s (or 0.6s repeat). Guarantee reveal by 2.0s!
         fallbackTimer = setTimeout(() => revealHero(), 2000);
       }
 
@@ -216,14 +219,21 @@ export function Hero() {
           end: "bottom top",
           scrub: 0.1,
           onUpdate: (self) => {
-            scrollProgress.current = self.progress;
-            // Fade out UI content as we push through
+            const progress = Math.min(1, Math.max(0, self.progress));
+            scrollProgress.current = progress;
+            // Fade out UI content as we push through, but never leave the
+            // hero copy faded when scroll position is back at the top.
             if (contentRef.current) {
-              contentRef.current.style.opacity = Math.max(0, 1 - self.progress).toString();
-              contentRef.current.style.transform = `translateY(${self.progress * -48}px)`;
+              if (progress <= 0.001) {
+                contentRef.current.style.opacity = "1";
+                contentRef.current.style.transform = "translateY(0px)";
+              } else {
+                contentRef.current.style.opacity = Math.max(0, 1 - progress).toString();
+                contentRef.current.style.transform = `translateY(${progress * -48}px)`;
+              }
             }
             // Disable canvas when scrolled out of view
-            const isVisible = self.progress < 0.99;
+            const isVisible = progress < 0.99;
             setInView((prev) => (prev !== isVisible ? isVisible : prev));
           }
         });
@@ -261,7 +271,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative min-h-[100svh] md:h-screen w-full flex flex-col justify-center items-start px-5 sm:px-6 md:px-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-background">
+    <section ref={containerRef} className="relative min-h-[100svh] md:h-screen w-full flex flex-col justify-center items-center md:items-start px-5 sm:px-6 md:px-12 pt-[max(7.25rem,calc(env(safe-area-inset-top)+6.25rem))] pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] md:pt-[max(1rem,env(safe-area-inset-top))] md:pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-background">
       <HomepageVideoBackground />
 
       {/* WebGL Canvas Background / Artifact (Desktop) */}
@@ -271,25 +281,25 @@ export function Hero() {
 
       {/* Static Fallback (Mobile) */}
       <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center opacity-30 artifact-blend pointer-events-none overflow-hidden">
-        <div className="relative w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] hero-mobile-logo">
-          <Image src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 260px, 300px" className="object-contain" priority />
+        <div className="relative w-[min(68vw,260px)] aspect-square sm:w-[300px] hero-mobile-logo">
+          <Image src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 68vw, 300px" className="object-contain brand-logo" priority />
         </div>
       </div>
 
       {/* Typography Overlay */}
-      <div ref={contentRef} className="max-w-7xl w-full relative z-10 pointer-events-none mt-[4vh] sm:mt-[8vh] md:mt-[16vh] flex flex-col items-start text-left">
-        <div className="w-full text-left overflow-hidden mb-2.5 sm:mb-3">
+      <div ref={contentRef} className="max-w-7xl w-full relative z-10 pointer-events-none mt-0 sm:mt-[4vh] md:mt-[16vh] flex flex-col items-center text-center md:items-start md:text-left">
+        <div className="w-full text-center md:text-left overflow-hidden mb-2.5 sm:mb-3">
           <span className="hero-ui-element hero-eyebrow inline-block text-[11px] sm:text-xs font-mono tracking-widest text-brand-purple-light uppercase border border-brand-purple/40 px-3 py-1 sm:px-3.5 sm:py-1 rounded-full bg-surface/80 backdrop-blur-md">
             Creative Technologist
           </span>
         </div>
-        <div className="w-full text-left overflow-hidden">
-          <h1 className="hero-ui-element hero-headline text-[clamp(2.25rem,12.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-foreground uppercase mb-2 text-left notranslate break-words" translate="no">
+        <div className="w-full text-center md:text-left overflow-hidden">
+          <h1 className="hero-ui-element hero-headline text-[clamp(2.25rem,12.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-foreground uppercase mb-2 text-center md:text-left notranslate break-words" translate="no">
             DEMONZDEV
           </h1>
         </div>
-        <div className="w-full max-w-full text-left overflow-hidden min-h-8 md:h-8 flex items-center justify-start">
-          <h2 className="hero-ui-element hero-role text-sm sm:text-lg md:text-2xl text-foreground/80 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-left max-w-full">
+        <div className="w-full max-w-full text-center md:text-left overflow-hidden min-h-8 md:h-8 flex items-center justify-center md:justify-start">
+          <h2 className="hero-ui-element hero-role text-sm sm:text-lg md:text-2xl text-foreground/80 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-center md:text-left max-w-full">
             <span ref={roleTextRef} className="inline-block notranslate" translate="no" suppressHydrationWarning>
               {ROTATING_ROLES[0]}
             </span>
@@ -300,12 +310,12 @@ export function Hero() {
             />
           </h2>
         </div>
-        <div className="w-full text-left max-w-xl">
-          <p className="hero-ui-element hero-description text-sm md:text-base text-foreground-muted font-light leading-relaxed mt-2.5 sm:mt-4 mb-5 sm:mb-8 text-left">
+        <div className="w-full text-center md:text-left max-w-xl">
+          <p className="hero-ui-element hero-description text-sm md:text-base text-foreground-muted font-light leading-relaxed mt-2.5 sm:mt-4 mb-5 sm:mb-8 text-center md:text-left">
             Building digital products, mobile platforms, and interactive systems where engineering depth meets creative execution.
           </p>
         </div>
-        <div className="w-full text-left hero-ui-element hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pointer-events-auto justify-start">
+        <div className="w-full text-center md:text-left hero-ui-element hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pointer-events-auto justify-center md:justify-start">
           <TransitionLink
             href="/work"
             className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-brand-purple hover:bg-brand-purple-light text-on-brand text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2"
@@ -323,7 +333,7 @@ export function Hero() {
       </div>
 
       {/* Kinetic Disciplines Ticker */}
-      <div className="absolute bottom-6 sm:bottom-10 left-0 w-full overflow-hidden pointer-events-none z-10 opacity-25">
+      <div className="absolute bottom-5 sm:bottom-10 left-0 w-full overflow-hidden pointer-events-none z-[5] opacity-25">
         <div className="flex whitespace-nowrap animate-ticker">
           {[...content.footer.categories, ...content.footer.categories, ...content.footer.categories].map((discipline, i) => (
             <span key={i} className="text-xl sm:text-2xl md:text-4xl font-black uppercase tracking-tighter mx-6 sm:mx-8 text-foreground/30" style={{ WebkitTextStroke: "1px color-mix(in srgb, var(--foreground) 16%, transparent)" }}>

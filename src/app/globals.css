@@ -107,15 +107,26 @@
 
   html[data-theme="light"] .artifact-blend {
     mix-blend-mode: multiply;
-    opacity: 0.22;
+    opacity: 0.85;
   }
 
   html[data-theme="light"] .hero-video {
     opacity: 0.08;
   }
 
+  html[data-theme="light"] .brand-logo {
+    opacity: 1;
+    filter: saturate(1.35) contrast(1.12) drop-shadow(0 0 10px rgba(109, 40, 217, 0.35));
+  }
+
   .hero-scrim {
     background-color: var(--scrim);
+  }
+
+  /* Hero copy is visible by default; entrance motion must never gate readability. */
+  .hero-ui-element {
+    opacity: 1;
+    visibility: visible;
   }
 
   .page-grid-overlay {
