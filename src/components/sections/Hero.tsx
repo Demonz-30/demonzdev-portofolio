@@ -18,6 +18,12 @@ const DemonzLogo = dynamic(
 );
 
 import { assetPath } from "@/lib/paths";
+
+const DemonzEffectField = dynamic(
+  () => import("@/components/canvas/DemonzLogo").then((mod) => mod.DemonzEffectField),
+  { ssr: false, loading: () => null }
+);
+
 gsap.registerPlugin(ScrollTrigger);
 
 const ROTATING_ROLES = [
@@ -302,8 +308,15 @@ export function Hero() {
 
       {/* Animated Geometric Artifact (Mobile) */}
       <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center pointer-events-none overflow-hidden">
+        {isMobile && !prefersReducedMotion && (
+          <DemonzEffectField
+            scrollProgress={scrollProgress}
+            active={inView && webglActive}
+          />
+        )}
+
         {isMobile && (
-          <div className="relative w-[min(86vw,400px,51.4svh)] aspect-[454/512] hero-mobile-artifact">
+          <div className="relative w-[min(86vw,400px,51.4svh)] aspect-[454/512] hero-mobile-artifact z-[1]">
             {prefersReducedMotion ? (
               <Image
                 src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}

@@ -261,6 +261,176 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
   );
 }
 
+
+// Full-Hero procedural effect. Independent from the logo texture and geometry.
+const effectVertexShader = `
+varying vec2 vUv;
+
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const effectFragmentShader = `
+uniform float uTime;
+uniform float uProgress;
+uniform float uScroll;
+uniform float uLight;
+uniform float uAspect;
+
+varying vec2 vUv;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+    f.y
+  );
+}
+
+float fbm(vec2 p) {
+  float value = 0.0;
+  float amplitude = 0.5;
+  for (int i = 0; i < 4; i++) {
+    value += noise(p) * amplitude;
+    p *= 2.0;
+    amplitude *= 0.5;
+  }
+  return value;
+}
+
+void main() {
+  vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+  float t = uTime * 0.12;
+  float expansion = smoothstep(0.0, 1.0, uScroll);
+
+  p *= 1.0 + expansion * 0.8;
+
+  float n1 = fbm(p * 3.0 + vec2(t, -t * 0.6));
+  float n2 = fbm(p * 5.0 + vec2(-t * 0.7, t));
+
+  float wave1 = sin((p.y * 5.0 + p.x * 1.8 + n1 * 1.7 + t) * 6.0);
+  float wave2 = sin((p.x * 3.0 - p.y * 4.0 + n2 * 2.0 - t) * 5.0);
+
+  float strands =
+    pow(max(wave1 * 0.5 + 0.5, 0.0), 12.0) * 0.55 +
+    pow(max(wave2 * 0.5 + 0.5, 0.0), 14.0) * 0.35;
+
+  float cloud = smoothstep(0.25, 0.9, n1) * 0.28;
+  float field = clamp(strands * (0.2 + cloud) + cloud * 0.2, 0.0, 0.5);
+
+  float entrance = smoothstep(0.0, 0.8, uProgress);
+  float scrollFade = 1.0 - smoothstep(0.7, 1.0, uScroll);
+  float alpha = field * 0.24 * entrance * scrollFade;
+
+  vec3 darkColor = mix(
+    vec3(0.20, 0.055, 0.55),
+    vec3(0.48, 0.22, 0.95),
+    n2
+  );
+  vec3 lightColor = mix(
+    vec3(0.24, 0.10, 0.55),
+    vec3(0.40, 0.20, 0.80),
+    n2
+  );
+
+  gl_FragColor = vec4(mix(darkColor, lightColor, uLight), alpha);
+}
+`;
+
+function EffectMesh({
+  scrollProgress,
+  active,
+  light,
+}: {
+  scrollProgress: React.MutableRefObject<number>;
+  active: boolean;
+  light: boolean;
+}) {
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const lightRef = useRef(light);
+  const { viewport } = useThree();
+
+  useEffect(() => {
+    lightRef.current = light;
+  }, [light]);
+
+  const uniforms = useMemo(() => ({
+    uTime: { value: 0 },
+    uProgress: { value: 0 },
+    uScroll: { value: 0 },
+    uLight: { value: light ? 1 : 0 },
+    uAspect: { value: 1 },
+  }), []);
+
+  useFrame((_, delta) => {
+    if (!active || !materialRef.current) return;
+
+    const u = materialRef.current.uniforms;
+    u.uTime.value += delta;
+    u.uProgress.value = THREE.MathUtils.lerp(u.uProgress.value, 1, 1 - Math.exp(-delta * 2.5));
+    u.uScroll.value = scrollProgress.current;
+    u.uLight.value = THREE.MathUtils.lerp(
+      u.uLight.value,
+      lightRef.current ? 1 : 0,
+      1 - Math.exp(-delta * 10)
+    );
+    u.uAspect.value = viewport.width / Math.max(viewport.height, 0.001);
+  });
+
+  return (
+    <mesh position={[0, 0, 0]}>
+      <planeGeometry args={[viewport.width, viewport.height, 1, 1]} />
+      <shaderMaterial
+        ref={materialRef}
+        vertexShader={effectVertexShader}
+        fragmentShader={effectFragmentShader}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+        blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
+      />
+    </mesh>
+  );
+}
+
+export function DemonzEffectField({
+  scrollProgress,
+  active = true,
+}: {
+  scrollProgress: React.MutableRefObject<number>;
+  active?: boolean;
+}) {
+  const { theme } = useTheme();
+
+  return (
+    <div className="absolute inset-0 z-0 pointer-events-none">
+      <Canvas
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        dpr={[1, 1]}
+        gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+        frameloop={active ? "always" : "demand"}
+      >
+        <EffectMesh
+          scrollProgress={scrollProgress}
+          active={active}
+          light={theme === "light"}
+        />
+      </Canvas>
+    </div>
+  );
+}
+
 export function DemonzLogo({ scrollProgress, active = true, mobileFit = false }: { scrollProgress: React.MutableRefObject<number>, active?: boolean, mobileFit?: boolean }) {
   const { theme } = useTheme();
 
