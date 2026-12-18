@@ -63,7 +63,7 @@ export function Philosophy() {
             
             return (
               <div key={i} className="overflow-hidden">
-                <h2 className="phil-line text-4xl md:text-6xl lg:text-8xl font-light tracking-tighter text-white origin-bottom">
+                <h2 className="phil-line text-4xl md:text-6xl lg:text-8xl font-light tracking-tighter text-foreground origin-bottom">
                   <span className="opacity-60">{rest} </span>
                   <span className="font-black text-brand-purple">{lastWord}</span>
                 </h2>

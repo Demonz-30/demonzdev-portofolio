@@ -28,7 +28,7 @@ export function Certificates() {
     <section
       id="certificates"
       aria-labelledby="certificates-heading"
-      className="py-20 md:py-28 px-6 md:px-12 bg-background border-t border-white/10 relative z-10"
+      className="py-20 md:py-28 px-6 md:px-12 bg-background border-t border-foreground/10 relative z-10"
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -38,7 +38,7 @@ export function Certificates() {
             </span>
             <h2
               id="certificates-heading"
-              className="text-3xl md:text-5xl font-black tracking-tighter text-white uppercase"
+              className="text-3xl md:text-5xl font-black tracking-tighter text-foreground uppercase"
             >
               CERTIFICATES
             </h2>
@@ -52,9 +52,9 @@ export function Certificates() {
           {VERIFIED_CERTIFICATES.map((cert) => (
             <article
               key={cert.id}
-              className="group rounded-2xl border border-white/10 bg-white/[0.02] p-5 flex flex-col gap-4 transition-colors duration-300 hover:border-brand-purple/40"
+              className="group rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-4 transition-colors duration-300 hover:border-brand-purple/40"
             >
-              <div className="aspect-[4/3] w-full rounded-xl overflow-hidden border border-white/10 bg-black/40 relative">
+              <div className="aspect-[4/3] w-full rounded-xl overflow-hidden border border-foreground/10 bg-surface relative">
                 <Image
                   src={assetPath(cert.imageSlot)}
                   alt={`${cert.title} — ${cert.issuer}`}
@@ -65,16 +65,16 @@ export function Certificates() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-foreground-muted">
                   <span className="uppercase tracking-wider text-brand-purple-light">
                     {cert.category}
                   </span>
                   <span>{cert.date}</span>
                 </div>
-                <h3 className="text-base md:text-lg font-bold tracking-tight text-white">
+                <h3 className="text-base md:text-lg font-bold tracking-tight text-foreground">
                   {cert.title}
                 </h3>
-                <p className="text-xs md:text-sm text-zinc-400 font-light">
+                <p className="text-xs md:text-sm text-foreground-muted font-light">
                   {cert.issuer}
                 </p>
               </div>

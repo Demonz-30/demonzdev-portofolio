@@ -20,11 +20,11 @@ export const metadata: Metadata = routeMetadata("/creative/vibe-coding/", {
 export default function VibeCodingArchivePage() {
   return (
     <div className="bg-background min-h-screen text-foreground pt-32 md:pt-40 pb-32 px-6 md:px-12 selection:bg-brand-purple selection:text-white">
-      <div className="max-w-7xl mx-auto mb-16 md:mb-24 border-b border-white/10 pb-12">
+      <div className="max-w-7xl mx-auto mb-16 md:mb-24 border-b border-foreground/10 pb-12">
         <div className="mb-8">
           <TransitionLink
             href="/creative"
-            className="inline-flex items-center gap-2.5 text-xs font-mono tracking-widest text-zinc-400 hover:text-white transition-colors uppercase"
+            className="inline-flex items-center gap-2.5 text-xs font-mono tracking-widest text-foreground-muted hover:text-foreground transition-colors uppercase"
           >
             <ArrowLeft size={16} />
             <span>BACK TO CREATIVE</span>
@@ -36,15 +36,15 @@ export default function VibeCodingArchivePage() {
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
               04 // AI-ASSISTED ENGINEERING PROCESS
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white uppercase">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground uppercase">
               VIBE CODING
             </h1>
           </div>
           <div className="max-w-md space-y-3">
-            <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+            <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed">
               Authentic behind-the-scenes documentation from the Google Drive Vibe Coding folder: workstation photographs and screen recordings captured during AI-assisted coding sessions.
             </p>
-            <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
+            <div className="flex items-center gap-3 text-xs font-mono text-foreground-muted/80 uppercase">
               <span>{String(vibeCodingPhotos.length).padStart(2, "0")} Field Photographs</span>
               <span>•</span>
               <span>{String(vibeCodingClips.length).padStart(2, "0")} Screen Clips</span>
@@ -60,9 +60,9 @@ export default function VibeCodingArchivePage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {vibeCodingClips.map((clip) => (
-            <article key={clip.id} className="rounded-2xl border border-white/10 bg-surface/50 overflow-hidden">
+            <article key={clip.id} className="rounded-2xl border border-foreground/10 bg-surface/50 overflow-hidden">
               <div
-                className="relative w-full bg-black"
+                className="relative w-full bg-surface"
                 style={{ aspectRatio: clip.orientation === "portrait" ? "9 / 16" : "16 / 9" }}
               >
                 <video
@@ -73,16 +73,16 @@ export default function VibeCodingArchivePage() {
                   src={assetPath(clip.src)}
                   width={clip.width}
                   height={clip.height}
-                  className="w-full h-full object-contain bg-black"
+                  className="w-full h-full object-contain bg-background"
                 />
               </div>
               <div className="p-5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase mb-2">
+                <div className="flex items-center justify-between text-[10px] font-mono text-foreground-muted/80 uppercase mb-2">
                   <span>[{clip.number}] Screen Clip</span>
                   <span>{clip.duration}</span>
                 </div>
-                <h3 className="text-sm font-bold text-white uppercase tracking-tight mb-2">{clip.title}</h3>
-                <p className="text-xs text-zinc-400 font-light leading-relaxed">{clip.description}</p>
+                <h3 className="text-sm font-bold text-foreground uppercase tracking-tight mb-2">{clip.title}</h3>
+                <p className="text-xs text-foreground-muted font-light leading-relaxed">{clip.description}</p>
               </div>
             </article>
           ))}
@@ -98,8 +98,8 @@ export default function VibeCodingArchivePage() {
         </div>
         <div className="max-w-7xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {vibeCodingPhotos.map((photo) => (
-            <article key={photo.id} className="break-inside-avoid rounded-2xl border border-white/10 bg-surface/50 overflow-hidden">
-              <div className="relative w-full bg-black/60" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+            <article key={photo.id} className="break-inside-avoid rounded-2xl border border-foreground/10 bg-surface/50 overflow-hidden">
+              <div className="relative w-full bg-surface" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
                 <Image
                   src={assetPath(photo.image)}
                   alt={`${photo.title} — Vibe Coding workstation archive`}
@@ -109,27 +109,27 @@ export default function VibeCodingArchivePage() {
                 />
               </div>
               <div className="p-5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 uppercase mb-2">
+                <div className="flex items-center justify-between text-[10px] font-mono text-foreground-muted/80 uppercase mb-2">
                   <span>[{photo.number}] Field Photograph</span>
                   <span>{photo.date}</span>
                 </div>
-                <h3 className="text-sm font-bold text-white uppercase tracking-tight mb-2">{photo.title}</h3>
-                <p className="text-xs text-zinc-400 font-light leading-relaxed">{photo.description}</p>
+                <h3 className="text-sm font-bold text-foreground uppercase tracking-tight mb-2">{photo.title}</h3>
+                <p className="text-xs text-foreground-muted font-light leading-relaxed">{photo.description}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto mt-28 pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
+      <div className="max-w-7xl mx-auto mt-28 pt-12 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
         <TransitionLink
           href="/creative"
-          className="text-zinc-400 hover:text-white transition-colors uppercase tracking-widest flex items-center gap-2"
+          className="text-foreground-muted hover:text-foreground transition-colors uppercase tracking-widest flex items-center gap-2"
         >
           <ArrowLeft size={14} />
           <span>Return to Creative Directory</span>
         </TransitionLink>
-        <span className="text-zinc-500 uppercase tracking-wider">
+        <span className="text-foreground-muted/80 uppercase tracking-wider">
           Source // Google Drive FOTOGRAFI / Vibe Coding
         </span>
       </div>

@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       {/* Hero Case Study */}
       <section className="relative min-h-[80vh] flex flex-col items-center justify-center pt-32 pb-12 overflow-hidden" style={{ backgroundColor: project.accent + "10" }}>
         <div className="absolute top-24 left-6 md:left-12 z-30">
-          <TransitionLink href="/work" className="inline-flex items-center gap-2 text-white/70 hover:text-brand-purple transition-colors font-bold tracking-widest text-xs uppercase group bg-surface/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+          <TransitionLink href="/work" className="inline-flex items-center gap-2 text-foreground/70 hover:text-brand-purple transition-colors font-bold tracking-widest text-xs uppercase group bg-surface/50 backdrop-blur-md px-4 py-2 rounded-full border border-foreground/10">
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
             BACK TO WORK
           </TransitionLink>
@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <CaseStudyHeroMotion>
           <div className="relative z-20 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
             <div className="flex flex-wrap items-center justify-center gap-4 cs-reveal mb-8">
-              <span className="px-4 py-2 border border-white/20 rounded-full text-xs font-mono tracking-widest uppercase" style={{ color: project.accent, borderColor: project.accent }}>
+              <span className="px-4 py-2 border border-foreground/20 rounded-full text-xs font-mono tracking-widest uppercase" style={{ color: project.accent, borderColor: project.accent }}>
                 {project.category === "brand-business"
                   ? "Brand & Business Case Study"
                   : project.category === "creative-direction"
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                   href={project.links.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 hover:border-white/40 bg-surface/80 hover:bg-surface rounded-full text-xs font-mono tracking-widest uppercase text-white transition-all duration-300 group shadow-lg"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-foreground/20 hover:border-foreground/40 bg-surface/80 hover:bg-surface rounded-full text-xs font-mono tracking-widest uppercase text-foreground transition-all duration-300 group shadow-lg"
                   data-cursor="pointer"
                 >
                   <span>Visit Website</span>
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                   href={project.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 border border-white/20 hover:border-white/40 bg-surface/80 hover:bg-surface rounded-full text-xs font-mono tracking-widest uppercase text-white transition-all duration-300 group shadow-lg"
+                  className="inline-flex items-center gap-2 px-4 py-2 border border-foreground/20 hover:border-foreground/40 bg-surface/80 hover:bg-surface rounded-full text-xs font-mono tracking-widest uppercase text-foreground transition-all duration-300 group shadow-lg"
                   data-cursor="pointer"
                 >
                   <span>View Repository</span>
@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           {isLandscape ? (
             <div className="cs-reveal relative z-20 w-full max-w-5xl mx-auto mt-12 px-6 flex items-center justify-center perspective-1000">
               <div className="relative w-full max-w-[640px] md:max-w-[760px] aspect-[16/10] rounded-2xl border-4 md:border-8 border-surface bg-surface shadow-2xl overflow-hidden transform rotate-x-6 hover:rotate-x-0 transition-transform duration-700 ease-out z-20 p-2 sm:p-4">
-                <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#050505]">
+                <div className="relative w-full h-full rounded-xl overflow-hidden bg-background">
                   <Image 
                     src={image1} 
                     alt={`${project.title} Preview`}
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           ) : (
             <div className="cs-reveal relative z-20 w-full max-w-5xl mx-auto mt-12 px-6 h-[40vh] md:h-[60vh] perspective-1000">
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[280px] md:w-[350px] aspect-[9/19.5] rounded-[3rem] border-8 border-surface bg-surface shadow-2xl overflow-hidden transform rotate-y-12 rotate-x-6 hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-700 ease-out z-20">
-                <Image src={image1} alt={`${project.title} Screen 1`} fill sizes="(max-width: 768px) 280px, 350px" className="object-contain p-4 bg-[#050505]" priority />
+                <Image src={image1} alt={`${project.title} Screen 1`} fill sizes="(max-width: 768px) 280px, 350px" className="object-contain p-4 bg-background" priority />
               </div>
               {image2 && (
                 <div className="absolute top-12 left-1/2 translate-x-12 md:translate-x-32 w-[240px] md:w-[300px] aspect-[9/19.5] rounded-[3rem] border-8 border-surface/50 bg-surface shadow-xl overflow-hidden transform rotate-y-12 rotate-x-6 z-10 blur-[2px] opacity-60">
@@ -178,7 +178,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                     href={project.links.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-widest uppercase text-white bg-surface hover:bg-white/10 border border-white/20 hover:border-white/40 px-6 py-3.5 rounded-full transition-all duration-300 group shadow-lg"
+                    className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-widest uppercase text-foreground bg-surface hover:bg-foreground/10 border border-foreground/20 hover:border-foreground/40 px-6 py-3.5 rounded-full transition-all duration-300 group shadow-lg"
                     data-cursor="pointer"
                   >
                     <span>Visit Website</span>
@@ -192,7 +192,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                     href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-widest uppercase text-white bg-surface hover:bg-white/10 border border-white/20 hover:border-white/40 px-6 py-3.5 rounded-full transition-all duration-300 group shadow-lg"
+                    className="inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-widest uppercase text-foreground bg-surface hover:bg-foreground/10 border border-foreground/20 hover:border-foreground/40 px-6 py-3.5 rounded-full transition-all duration-300 group shadow-lg"
                     data-cursor="pointer"
                   >
                     <span>View Repository</span>
@@ -224,9 +224,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               <h2 className="text-sm font-bold tracking-widest text-brand-purple mb-6 uppercase">05 &mdash; Development</h2>
               <p className="text-xl text-foreground-muted leading-relaxed mb-12">{caseStudy.development}</p>
               
-              <div className="bg-surface border border-white/5 p-8 rounded-3xl">
+              <div className="bg-surface border border-foreground/5 p-8 rounded-3xl">
                 <h2 className="text-sm font-bold tracking-widest text-brand-purple mb-6 uppercase">06 &mdash; Technology</h2>
-                <p className="text-lg font-mono text-white/80">{caseStudy.technology}</p>
+                <p className="text-lg font-mono text-foreground/80">{caseStudy.technology}</p>
               </div>
             </div>
 
@@ -247,17 +247,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </section>
 
       {/* Next Project & Continuity Navigation */}
-      <section className="py-24 md:py-32 px-6 md:px-12 bg-surface/40 border-t border-white/10 relative z-30">
+      <section className="py-24 md:py-32 px-6 md:px-12 bg-surface/40 border-t border-foreground/10 relative z-30">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col text-center md:text-left">
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-2">Next Case Study</span>
-            <h3 className="text-3xl md:text-5xl font-black tracking-tighter text-white uppercase">{nextProject.title}</h3>
+            <h3 className="text-3xl md:text-5xl font-black tracking-tighter text-foreground uppercase">{nextProject.title}</h3>
             <p className="text-sm font-mono mt-1" style={{ color: nextProject.accent }}>{nextProject.subtitle}</p>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <TransitionLink
               href={`/work/${nextProject.id}`}
-              className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-white bg-surface hover:bg-white/10 border border-white/20 hover:border-white/40 px-8 py-4 rounded-full transition-all duration-300 shadow-xl group"
+              className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-foreground bg-surface hover:bg-foreground/10 border border-foreground/20 hover:border-foreground/40 px-8 py-4 rounded-full transition-all duration-300 shadow-xl group"
               data-cursor="project"
             >
               <span>Explore Next Project</span>
@@ -265,7 +265,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             </TransitionLink>
             <TransitionLink
               href="/work"
-              className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-white/50 hover:text-white transition-colors px-4 py-2"
+              className="inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-foreground/50 hover:text-foreground transition-colors px-4 py-2"
             >
               ← Back to Work
             </TransitionLink>

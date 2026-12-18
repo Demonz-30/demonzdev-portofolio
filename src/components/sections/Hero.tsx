@@ -261,16 +261,16 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative min-h-[100svh] md:h-screen w-full flex flex-col justify-center items-start px-5 sm:px-6 md:px-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-black">
+    <section ref={containerRef} className="relative min-h-[100svh] md:h-screen w-full flex flex-col justify-center items-start px-5 sm:px-6 md:px-12 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] md:pb-[max(1rem,env(safe-area-inset-bottom))] overflow-hidden bg-background">
       <HomepageVideoBackground />
 
       {/* WebGL Canvas Background / Artifact (Desktop) */}
-      <div className="hidden md:flex absolute inset-0 z-0 items-center justify-center opacity-40 mix-blend-screen pointer-events-auto">
+      <div className="hidden md:flex absolute inset-0 z-0 items-center justify-center opacity-40 artifact-blend pointer-events-auto">
         <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive && !isMobile} />
       </div>
 
       {/* Static Fallback (Mobile) */}
-      <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center opacity-30 mix-blend-screen pointer-events-none overflow-hidden">
+      <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center opacity-30 artifact-blend pointer-events-none overflow-hidden">
         <div className="relative w-[260px] h-[260px] sm:w-[300px] sm:h-[300px] hero-mobile-logo">
           <Image src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")} alt="DEMONZ Logo" fill sizes="(max-width: 640px) 260px, 300px" className="object-contain" priority />
         </div>
@@ -284,12 +284,12 @@ export function Hero() {
           </span>
         </div>
         <div className="w-full text-left overflow-hidden">
-          <h1 className="hero-ui-element hero-headline text-[clamp(2.25rem,12.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-white uppercase mb-2 text-left notranslate break-words" translate="no">
+          <h1 className="hero-ui-element hero-headline text-[clamp(2.25rem,12.5vw,4.75rem)] md:text-[9.5vw] font-black leading-none tracking-tighter text-foreground uppercase mb-2 text-left notranslate break-words" translate="no">
             DEMONZDEV
           </h1>
         </div>
         <div className="w-full max-w-full text-left overflow-hidden min-h-8 md:h-8 flex items-center justify-start">
-          <h2 className="hero-ui-element hero-role text-sm sm:text-lg md:text-2xl text-zinc-300 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-left max-w-full">
+          <h2 className="hero-ui-element hero-role text-sm sm:text-lg md:text-2xl text-foreground/80 font-medium tracking-wide uppercase whitespace-nowrap inline-flex items-center text-left max-w-full">
             <span ref={roleTextRef} className="inline-block notranslate" translate="no" suppressHydrationWarning>
               {ROTATING_ROLES[0]}
             </span>
@@ -301,21 +301,21 @@ export function Hero() {
           </h2>
         </div>
         <div className="w-full text-left max-w-xl">
-          <p className="hero-ui-element hero-description text-sm md:text-base text-zinc-400 font-light leading-relaxed mt-2.5 sm:mt-4 mb-5 sm:mb-8 text-left">
+          <p className="hero-ui-element hero-description text-sm md:text-base text-foreground-muted font-light leading-relaxed mt-2.5 sm:mt-4 mb-5 sm:mb-8 text-left">
             Building digital products, mobile platforms, and interactive systems where engineering depth meets creative execution.
           </p>
         </div>
         <div className="w-full text-left hero-ui-element hero-cta flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pointer-events-auto justify-start">
           <TransitionLink
             href="/work"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-brand-purple hover:bg-brand-purple-light text-white text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-brand-purple hover:bg-brand-purple-light text-on-brand text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2"
           >
             <span>View Selected Work</span>
             <span>→</span>
           </TransitionLink>
           <TransitionLink
             href="/contact"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 text-white text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5 text-foreground text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center"
           >
             Contact
           </TransitionLink>
@@ -326,7 +326,7 @@ export function Hero() {
       <div className="absolute bottom-6 sm:bottom-10 left-0 w-full overflow-hidden pointer-events-none z-10 opacity-25">
         <div className="flex whitespace-nowrap animate-ticker">
           {[...content.footer.categories, ...content.footer.categories, ...content.footer.categories].map((discipline, i) => (
-            <span key={i} className="text-xl sm:text-2xl md:text-4xl font-black uppercase tracking-tighter mx-6 sm:mx-8 text-white/30" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.15)" }}>
+            <span key={i} className="text-xl sm:text-2xl md:text-4xl font-black uppercase tracking-tighter mx-6 sm:mx-8 text-foreground/30" style={{ WebkitTextStroke: "1px color-mix(in srgb, var(--foreground) 16%, transparent)" }}>
               {discipline}
             </span>
           ))}

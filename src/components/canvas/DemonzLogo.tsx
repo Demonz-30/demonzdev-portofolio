@@ -6,6 +6,7 @@ import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 import { assetPath } from "@/lib/paths";
+import { useTheme } from "@/components/theme/ThemeProvider";
 // Modernize THREE.Clock deprecation by providing a THREE.Timer-backed implementation
 if (typeof window !== "undefined") {
   const originalWarn = console.warn;
@@ -179,7 +180,7 @@ void main() {
 }
 `;
 
-function LogoMesh({ scrollProgress, active }: { scrollProgress: React.MutableRefObject<number>, active: boolean }) {
+function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.MutableRefObject<number>, active: boolean, light: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const texture = useTexture(assetPath("/assets/brand/demonz-logo.jpg"));
@@ -226,7 +227,7 @@ function LogoMesh({ scrollProgress, active }: { scrollProgress: React.MutableRef
         fragmentShader={fragmentShader}
         uniforms={uniforms}
         transparent={true}
-        blending={THREE.AdditiveBlending}
+        blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
         depthWrite={false}
       />
     </mesh>
@@ -234,6 +235,8 @@ function LogoMesh({ scrollProgress, active }: { scrollProgress: React.MutableRef
 }
 
 export function DemonzLogo({ scrollProgress, active = true }: { scrollProgress: React.MutableRefObject<number>, active?: boolean }) {
+  const { theme } = useTheme();
+
   return (
     <div className="w-full h-full absolute inset-0 z-0 pointer-events-auto">
       <Canvas
@@ -242,7 +245,7 @@ export function DemonzLogo({ scrollProgress, active = true }: { scrollProgress: 
         gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
         frameloop={active ? "always" : "demand"}
       >
-        <LogoMesh scrollProgress={scrollProgress} active={active} />
+        <LogoMesh scrollProgress={scrollProgress} active={active} light={theme === "light"} />
       </Canvas>
     </div>
   );

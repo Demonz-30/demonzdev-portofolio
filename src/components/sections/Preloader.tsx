@@ -323,7 +323,6 @@ export function Preloader() {
           {
             borderColor: "rgba(112, 0, 255, 0.8)",
             backgroundColor: "rgba(112, 0, 255, 0.15)",
-            color: "#ffffff",
             duration: 0.4,
           },
           1.6
@@ -368,7 +367,6 @@ export function Preloader() {
           {
             borderColor: "rgba(112, 0, 255, 0.8)",
             backgroundColor: "rgba(112, 0, 255, 0.15)",
-            color: "#ffffff",
             duration: 0.4,
           },
           3.8
@@ -439,7 +437,6 @@ export function Preloader() {
           {
             borderColor: "rgba(112, 0, 255, 0.8)",
             backgroundColor: "rgba(112, 0, 255, 0.15)",
-            color: "#ffffff",
             duration: 0.4,
           },
           6.8
@@ -481,7 +478,6 @@ export function Preloader() {
           {
             borderColor: "rgba(112, 0, 255, 0.9)",
             backgroundColor: "rgba(112, 0, 255, 0.25)",
-            color: "#ffffff",
             duration: 0.4,
           },
           10.4
@@ -628,16 +624,11 @@ export function Preloader() {
       {/* Background Dissolve Overlay */}
       <div
         ref={overlayRef}
-        className="absolute inset-0 w-full h-full bg-black"
+        className="absolute inset-0 w-full h-full bg-background"
       >
         {/* Subtle Editorial Background Grid Watermark */}
         <div
-          className="absolute inset-0 opacity-[0.025] pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
+          className="absolute inset-0 opacity-[0.025] page-grid-overlay pointer-events-none"
         />
         {/* Soft Ambient Center Purple Halo */}
         <div
@@ -650,28 +641,28 @@ export function Preloader() {
       </div>
 
       {/* Corner Technical Crosshairs (Desktop only to prevent mobile clutter) */}
-      <div className="hidden md:block absolute top-4 left-4 font-mono text-[9px] text-white/30 pointer-events-none preloader-meta">
+      <div className="hidden md:block absolute top-4 left-4 font-mono text-[9px] text-foreground/30 pointer-events-none preloader-meta">
         + [001 // TL]
       </div>
-      <div className="hidden md:block absolute top-4 right-4 font-mono text-[9px] text-white/30 pointer-events-none preloader-meta text-right">
+      <div className="hidden md:block absolute top-4 right-4 font-mono text-[9px] text-foreground/30 pointer-events-none preloader-meta text-right">
         + [002 // TR]
       </div>
-      <div className="hidden md:block absolute bottom-4 left-4 font-mono text-[9px] text-white/30 pointer-events-none preloader-meta">
+      <div className="hidden md:block absolute bottom-4 left-4 font-mono text-[9px] text-foreground/30 pointer-events-none preloader-meta">
         + [003 // BL]
       </div>
-      <div className="hidden md:block absolute bottom-4 right-4 font-mono text-[9px] text-white/30 pointer-events-none preloader-meta text-right">
+      <div className="hidden md:block absolute bottom-4 right-4 font-mono text-[9px] text-foreground/30 pointer-events-none preloader-meta text-right">
         + [004 // BR]
       </div>
 
       {/* Header Telemetry Bar */}
-      <div className="relative z-10 w-full flex items-center justify-between text-[10px] md:text-xs font-mono tracking-widest text-zinc-500 uppercase pointer-events-none preloader-meta">
+      <div className="relative z-10 w-full flex items-center justify-between text-[10px] md:text-xs font-mono tracking-widest text-foreground-muted/80 uppercase pointer-events-none preloader-meta">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-brand-purple animate-pulse" />
           <span className="text-[10px] sm:text-xs">SYS.BOOT // DEMONZDEV v2.0</span>
         </div>
-        <div className="hidden sm:flex items-center gap-4 text-zinc-400">
+        <div className="hidden sm:flex items-center gap-4 text-foreground-muted">
           <span>KERNEL // ONLINE</span>
-          <span className="text-zinc-600">|</span>
+          <span className="text-foreground-muted/70">|</span>
           <span>LATENCY // 0.12MS</span>
         </div>
       </div>
@@ -704,7 +695,7 @@ export function Preloader() {
               cy="80"
               r="76"
               fill="none"
-              stroke="rgba(255,255,255,0.15)"
+              stroke="var(--foreground)" strokeOpacity="0.15"
               strokeWidth="0.5"
             />
             {/* 4 Cardinal tick marks */}
@@ -717,7 +708,7 @@ export function Preloader() {
           {/* Logo Mark Container with Scanline */}
           <div
             ref={logoWrapperRef}
-            className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full overflow-hidden border border-brand-purple/40 shadow-[0_0_30px_rgba(112,0,255,0.25)] md:shadow-[0_0_40px_rgba(112,0,255,0.25)] flex items-center justify-center bg-black"
+            className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-full overflow-hidden border border-brand-purple/40 shadow-[0_0_30px_rgba(112,0,255,0.25)] md:shadow-[0_0_40px_rgba(112,0,255,0.25)] flex items-center justify-center bg-background"
           >
             <Image
               src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
@@ -747,7 +738,7 @@ export function Preloader() {
         {/* Brand Wordmark DEMONZDEV */}
         <h1
           ref={wordmarkRef}
-          className="text-[2.1rem] sm:text-5xl md:text-7xl font-black tracking-tighter text-white uppercase mb-3 md:mb-4 notranslate leading-none"
+          className="text-[2.1rem] sm:text-5xl md:text-7xl font-black tracking-tighter text-foreground uppercase mb-3 md:mb-4 notranslate leading-none"
           translate="no"
         >
           DEMONZDEV
@@ -757,7 +748,7 @@ export function Preloader() {
         <div className="preloader-status-container h-6 flex items-center justify-center mb-4 md:mb-6">
           <div
             ref={phaseTextRef}
-            className="text-[11px] sm:text-xs md:text-sm font-mono tracking-wider sm:tracking-widest text-zinc-300 uppercase inline-flex items-center gap-1.5 sm:gap-2 px-2"
+            className="text-[11px] sm:text-xs md:text-sm font-mono tracking-wider sm:tracking-widest text-foreground/80 uppercase inline-flex items-center gap-1.5 sm:gap-2 px-2"
           >
             <span>{PHASES[0].text}</span>
             <span className="w-1.5 h-3 sm:h-3.5 bg-brand-purple-light animate-pulse inline-block" />
@@ -765,22 +756,22 @@ export function Preloader() {
         </div>
 
         {/* Editorial Telemetry Cluster: Numeric Counter + Quadrants */}
-        <div className="preloader-telemetry-cluster flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-8 border border-white/10 bg-[#0a0a0f]/90 px-4 py-2 sm:px-5 sm:py-3 rounded-xl max-w-[320px] sm:max-w-none w-full sm:w-auto">
+        <div className="preloader-telemetry-cluster flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-8 border border-foreground/10 bg-surface/90 px-4 py-2 sm:px-5 sm:py-3 rounded-xl max-w-[320px] sm:max-w-none w-full sm:w-auto">
           {/* Mobile Top Row / Desktop In-line: Numeric Counter + 4 Quadrants */}
           <div className="flex items-center gap-3 sm:gap-8">
             {/* Numeric Percentage */}
             <div className="flex items-baseline gap-1 font-mono">
-              <span className="text-[9px] sm:text-[10px] text-zinc-500 uppercase">SYS.PRG //</span>
+              <span className="text-[9px] sm:text-[10px] text-foreground-muted/80 uppercase">SYS.PRG //</span>
               <span
                 ref={counterRef}
-                className="text-base sm:text-lg md:text-xl font-bold text-white tracking-wider notranslate"
+                className="text-base sm:text-lg md:text-xl font-bold text-foreground tracking-wider notranslate"
                 translate="no"
               >
                 00%
               </span>
             </div>
 
-            <div className="w-[1px] h-4 sm:h-6 bg-white/10" />
+            <div className="w-[1px] h-4 sm:h-6 bg-foreground/10" />
 
             {/* 4 Quadrant Milestones */}
             <div className="flex items-center gap-1 sm:gap-2">
@@ -790,7 +781,7 @@ export function Preloader() {
                   ref={(el) => {
                     quadRefs.current[idx] = el;
                   }}
-                  className="w-6 h-6 sm:w-7 sm:h-7 rounded border border-white/10 flex items-center justify-center font-mono text-[9px] sm:text-[10px] text-zinc-600 transition-all duration-300 notranslate"
+                  className="w-6 h-6 sm:w-7 sm:h-7 rounded border border-foreground/10 flex items-center justify-center font-mono text-[9px] sm:text-[10px] text-foreground-muted/70 transition-all duration-300 notranslate"
                   translate="no"
                 >
                   {q}
@@ -799,12 +790,12 @@ export function Preloader() {
             </div>
           </div>
 
-          <div className="hidden sm:block w-[1px] h-6 bg-white/10" />
+          <div className="hidden sm:block w-[1px] h-6 bg-foreground/10" />
 
           {/* Sub Readout */}
           <div
             ref={phaseSubRef}
-            className="text-[9px] sm:text-[10px] font-mono text-zinc-400 tracking-wider uppercase text-center sm:text-left"
+            className="text-[9px] sm:text-[10px] font-mono text-foreground-muted tracking-wider uppercase text-center sm:text-left"
           >
             {PHASES[0].sub}
           </div>
@@ -812,7 +803,7 @@ export function Preloader() {
       </div>
 
       {/* Footer Telemetry Bar & Fast-Forward Trigger */}
-      <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] md:text-xs font-mono tracking-widest text-zinc-500 uppercase preloader-meta">
+      <div className="relative z-10 w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] md:text-xs font-mono tracking-widest text-foreground-muted/80 uppercase preloader-meta">
         <div className="pointer-events-none text-center sm:text-left text-[9px] sm:text-[10px] md:text-xs">
           ENGINEERING · AI · CREATIVE TECHNOLOGY
         </div>
@@ -825,9 +816,9 @@ export function Preloader() {
             e.stopPropagation();
             handleFastForward();
           }}
-          className="opacity-0 hover:opacity-100 text-zinc-400 hover:text-white transition-all duration-300 pointer-events-auto cursor-pointer flex items-center gap-2 border border-white/10 px-3.5 py-1.5 rounded-full bg-white/5 active:bg-white/15 touch-manipulation min-h-[38px]"
+          className="opacity-0 hover:opacity-100 text-foreground-muted hover:text-foreground transition-all duration-300 pointer-events-auto cursor-pointer flex items-center gap-2 border border-foreground/10 px-3.5 py-1.5 rounded-full bg-foreground/5 active:bg-foreground/15 touch-manipulation min-h-[38px]"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-foreground/50" />
           <span className="hidden sm:inline">[SPACE / CLICK TO SKIP]</span>
           <span className="inline sm:hidden">[TAP TO ACCELERATE]</span>
         </button>

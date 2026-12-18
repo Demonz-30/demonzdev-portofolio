@@ -85,20 +85,20 @@ export function Approach() {
     <section
       ref={sectionRef}
       id="approach"
-      className="py-24 md:py-36 px-6 md:px-12 bg-surface/10 relative overflow-hidden border-t border-white/5"
+      className="py-24 md:py-36 px-6 md:px-12 bg-surface/10 relative overflow-hidden border-t border-foreground/5"
     >
       <div className="max-w-[92rem] mx-auto">
         {/* Header */}
-        <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-foreground/10 pb-8">
           <div>
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-3 block">
               03 // METHODOLOGY &amp; PROCESS
             </span>
-            <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-white uppercase">
+            <h2 className="text-3xl md:text-5xl font-black tracking-tighter text-foreground uppercase">
               {content.approach.heading}
             </h2>
           </div>
-          <p className="text-xs md:text-sm font-mono text-zinc-400 max-w-md uppercase tracking-wider">
+          <p className="text-xs md:text-sm font-mono text-foreground-muted max-w-md uppercase tracking-wider">
             {content.approach.tagline}
           </p>
         </div>
@@ -109,7 +109,7 @@ export function Approach() {
             <div
               key={phase.step}
               ref={(el) => { cardsRef.current[index] = el; }}
-              className="group relative p-6 md:p-8 bg-zinc-950/60 border border-white/10 rounded-sm hover:border-brand-purple/40 transition-colors duration-300 flex flex-col justify-between"
+              className="group relative p-6 md:p-8 bg-surface/60 border border-foreground/10 rounded-sm hover:border-brand-purple/40 transition-colors duration-300 flex flex-col justify-between"
             >
               {/* Top Meta */}
               <div>
@@ -117,31 +117,31 @@ export function Approach() {
                   <span className="text-xs font-mono px-2.5 py-1 rounded bg-brand-purple/10 text-brand-purple-light border border-brand-purple/20">
                     PHASE {phase.step}
                   </span>
-                  <span className="text-xs font-mono text-zinc-600">[{index + 1}/4]</span>
+                  <span className="text-xs font-mono text-foreground-muted/70">[{index + 1}/4]</span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-black tracking-tighter text-white uppercase mb-2 group-hover:text-brand-purple-light transition-colors">
+                <h3 className="text-2xl md:text-3xl font-black tracking-tighter text-foreground uppercase mb-2 group-hover:text-brand-purple-light transition-colors">
                   {phase.title}
                 </h3>
                 <p className="text-xs font-mono text-brand-purple-light/90 uppercase tracking-wider mb-4">
                   {phase.role}
                 </p>
 
-                <p className="text-xs md:text-sm text-zinc-400 font-light leading-relaxed mb-6">
+                <p className="text-xs md:text-sm text-foreground-muted font-light leading-relaxed mb-6">
                   {phase.description}
                 </p>
               </div>
 
               {/* Deliverables / Tags */}
-              <div className="pt-4 border-t border-white/5">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block mb-2">
+              <div className="pt-4 border-t border-foreground/5">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-foreground-muted/80 block mb-2">
                   Key Focus:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {phase.deliverables.map((item) => (
                     <span
                       key={item}
-                      className="text-[11px] font-mono text-zinc-400 bg-white/[0.03] border border-white/5 px-2 py-0.5 rounded"
+                      className="text-[11px] font-mono text-foreground-muted bg-foreground/[0.03] border border-foreground/5 px-2 py-0.5 rounded"
                     >
                       {item}
                     </span>

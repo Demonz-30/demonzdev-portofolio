@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { assetPath } from "@/lib/paths";
 import { institutionalCollaborations } from "@/data/testimonials";
-
-type CvTheme = "dark" | "light";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const PROJECTS = [
   {
@@ -128,31 +127,7 @@ function Sheet({ page, children }: { page: number; children: React.ReactNode }) 
 }
 
 export function CvDocument() {
-  const [theme, setTheme] = useState<CvTheme>("dark");
-
-  useEffect(() => {
-    const restore = window.setTimeout(() => {
-      try {
-        const stored = window.localStorage.getItem("cv-theme");
-        if (stored === "light" || stored === "dark") {
-          setTheme(stored);
-        }
-      } catch {
-        // localStorage may be unavailable in private mode; dark default still works.
-      }
-    }, 0);
-    return () => window.clearTimeout(restore);
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((current) => {
-      const next: CvTheme = current === "dark" ? "light" : "dark";
-      try {
-        window.localStorage.setItem("cv-theme", next);
-      } catch {}
-      return next;
-    });
-  };
+  const { theme } = useTheme();
 
   return (
     <div
@@ -172,22 +147,11 @@ export function CvDocument() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 print:hidden">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-pressed={theme === "light"}
-            className="inline-flex items-center gap-2 rounded-full border border-[color:var(--cv-border)] bg-[var(--cv-panel)] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[color:var(--cv-text)] transition-colors hover:border-[color:var(--cv-accent)]"
-          >
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[color:var(--cv-accent)]"
-            />
-            {theme === "dark" ? "Light Mode" : "Dark Mode"}
-          </button>
+          <ThemeToggle />
           <a
             href={assetPath("/cv/DEMONZDEV_CV_V4.pdf")}
             download="DEMONZDEV_CV_V4.pdf"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-purple px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white shadow-lg shadow-brand-purple/25 transition-colors hover:bg-brand-purple-light"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-purple px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-on-brand shadow-lg shadow-brand-purple/25 transition-colors hover:bg-brand-purple-light"
           >
             Download PDF (V4)
           </a>
@@ -197,7 +161,7 @@ export function CvDocument() {
       <div className="mx-auto flex w-full max-w-[860px] flex-col gap-10 md:gap-14">
         {/* PAGE 01 — Profile, Competencies, Certification */}
         <Sheet page={1}>
-          <header className="cv-header relative mb-8 overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(135deg,#0d0618_0%,#1a0b33_55%,#2a1052_100%)] p-5 text-white sm:p-7">
+          <header className="cv-header relative mb-8 overflow-hidden rounded-xl border border-foreground/10 bg-[linear-gradient(135deg,#0d0618_0%,#1a0b33_55%,#2a1052_100%)] p-5 text-white sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand-purple/30 blur-3xl"
@@ -339,7 +303,7 @@ export function CvDocument() {
                 key={project.title}
                 className="break-inside-avoid overflow-hidden rounded-xl border border-[color:var(--cv-border)] bg-[var(--cv-panel)]"
               >
-                <div className="relative aspect-[16/9] w-full border-b border-[color:var(--cv-border)] bg-black/40">
+                <div className="relative aspect-[16/9] w-full border-b border-[color:var(--cv-border)] bg-[var(--cv-panel)]">
                   <Image
                     src={assetPath(project.image)}
                     alt={project.imageAlt}

@@ -6,6 +6,7 @@ import { TransitionLink } from "@/components/layout/PageTransition";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 import { assetPath } from "@/lib/paths";
 
@@ -184,7 +185,7 @@ export function Navigation() {
         className={cn(
           "fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-12 py-6 transition-all duration-300 transform-gpu",
           isScrolled 
-            ? "bg-black/80 backdrop-blur-md border-b border-white/5 shadow-lg"
+            ? "bg-background/80 backdrop-blur-md border-b border-foreground/10 shadow-lg"
             : "bg-transparent backdrop-blur-none border-b border-transparent"
         )}
       >
@@ -210,7 +211,7 @@ export function Navigation() {
           </div>
           <span 
             ref={logoTextRef}
-            className="font-bold tracking-widest text-sm hidden md:block text-white transition-all duration-500 ease-out group-hover:text-brand-purple-light group-hover:tracking-[0.16em] notranslate"
+            className="font-bold tracking-widest text-sm hidden md:block text-foreground transition-all duration-500 ease-out group-hover:text-brand-purple-light group-hover:tracking-[0.16em] notranslate"
             translate="no"
           >
             DEMONZDEV
@@ -227,27 +228,31 @@ export function Navigation() {
                 className={cn(
                   "text-xs font-bold tracking-widest transition-colors duration-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[1px] after:bg-brand-purple after:transition-transform after:origin-left after:duration-300",
                   active 
-                    ? "text-white after:scale-x-100" 
-                    : "text-white/60 hover:text-brand-purple after:scale-x-0 hover:after:scale-x-100"
+                    ? "text-foreground after:scale-x-100" 
+                    : "text-foreground/60 hover:text-brand-purple-light after:scale-x-0 hover:after:scale-x-100"
                 )}
               >
                 {link.label}
               </TransitionLink>
             );
           })}
+          <ThemeToggle className="ml-1" />
         </div>
 
-        <button 
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden relative z-[60] w-12 h-12 flex flex-col justify-center items-center gap-2 focus:outline-none bg-surface/50 rounded-full border border-white/5 backdrop-blur-md"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-        >
-          <span className={cn("w-5 h-[1px] bg-white transition-transform origin-center duration-500", menuOpen && "rotate-45 translate-y-[9px]")} />
-          <span className={cn("w-5 h-[1px] bg-white transition-opacity duration-500", menuOpen && "opacity-0")} />
-          <span className={cn("w-5 h-[1px] bg-white transition-transform origin-center duration-500", menuOpen && "-rotate-45 -translate-y-[9px]")} />
-        </button>
+        <div className="md:hidden relative z-[60] flex items-center gap-2">
+          <ThemeToggle compact />
+          <button 
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="w-12 h-12 flex flex-col justify-center items-center gap-2 focus:outline-none bg-surface/60 rounded-full border border-foreground/10 backdrop-blur-md"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            <span className={cn("w-5 h-[1px] bg-foreground transition-transform origin-center duration-500", menuOpen && "rotate-45 translate-y-[9px]")} />
+            <span className={cn("w-5 h-[1px] bg-foreground transition-opacity duration-500", menuOpen && "opacity-0")} />
+            <span className={cn("w-5 h-[1px] bg-foreground transition-transform origin-center duration-500", menuOpen && "-rotate-45 -translate-y-[9px]")} />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Menu Overlay */}
@@ -261,7 +266,7 @@ export function Navigation() {
         )}
         style={{ clipPath: "circle(0% at right top)" }}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20 pointer-events-none"></div>
+        <div className="absolute inset-0 page-grid-overlay bg-[size:40px_40px] opacity-20 pointer-events-none"></div>
         {links.map((link) => {
           const active = isLinkActive(link.href);
           return (
@@ -272,7 +277,7 @@ export function Navigation() {
               tabIndex={menuOpen ? 0 : -1}
               className={cn(
                 "text-4xl font-black uppercase tracking-tighter transition-colors duration-300",
-                active ? "text-brand-purple" : "text-white hover:text-brand-purple"
+                active ? "text-brand-purple-light" : "text-foreground hover:text-brand-purple-light"
               )}
             >
               {link.label}

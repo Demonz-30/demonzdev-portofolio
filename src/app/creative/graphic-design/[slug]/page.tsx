@@ -58,7 +58,7 @@ export default async function GraphicDesignDetailPage({
         <div className="absolute top-24 left-6 md:left-12 z-30">
           <TransitionLink
             href="/creative/graphic-design"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-brand-purple transition-colors font-bold tracking-widest text-xs uppercase group bg-surface/50 backdrop-blur-md px-4 py-2 rounded-full border border-white/10"
+            className="inline-flex items-center gap-2 text-foreground/70 hover:text-brand-purple transition-colors font-bold tracking-widest text-xs uppercase group bg-surface/50 backdrop-blur-md px-4 py-2 rounded-full border border-foreground/10"
           >
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
             BACK TO GRAPHIC DESIGN
@@ -71,18 +71,18 @@ export default async function GraphicDesignDetailPage({
             <span className="px-3.5 py-1.5 border border-brand-purple/40 bg-brand-purple/10 rounded-full text-xs font-mono tracking-widest uppercase text-brand-purple-light">
               {work.category}
             </span>
-            <span className="px-3 py-1 border border-white/10 rounded-full text-xs font-mono text-white/50 uppercase">
+            <span className="px-3 py-1 border border-foreground/10 rounded-full text-xs font-mono text-foreground/50 uppercase">
               {work.year}
             </span>
-            <span className="px-3 py-1 border border-white/10 rounded-full text-xs font-mono text-zinc-400 uppercase">
+            <span className="px-3 py-1 border border-foreground/10 rounded-full text-xs font-mono text-foreground-muted uppercase">
               Scale: {work.aspectRatio}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter uppercase mb-4 text-balance text-white">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter uppercase mb-4 text-balance text-foreground">
             {work.title}
           </h1>
-          <p className="text-sm sm:text-lg md:text-xl text-zinc-400 font-light text-balance mb-10 font-mono">
+          <p className="text-sm sm:text-lg md:text-xl text-foreground-muted font-light text-balance mb-10 font-mono">
             {work.tagline}
           </p>
         </div>
@@ -99,7 +99,7 @@ export default async function GraphicDesignDetailPage({
             }`}
           >
             <div
-              className="relative w-full rounded-xl overflow-hidden bg-[#050505]"
+              className="relative w-full rounded-xl overflow-hidden bg-background"
               style={{
                 aspectRatio: `${work.width} / ${work.height}`,
               }}
@@ -126,13 +126,13 @@ export default async function GraphicDesignDetailPage({
               <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-3 block">
                 01 // DESIGN NARRATIVE
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white mb-6">
+              <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground mb-6">
                 Deliverable Overview
               </h2>
-              <p className="text-base sm:text-lg text-zinc-300 font-light leading-relaxed mb-6">
+              <p className="text-base sm:text-lg text-foreground/80 font-light leading-relaxed mb-6">
                 {work.description}
               </p>
-              <p className="text-sm sm:text-base text-zinc-400 font-light leading-relaxed">
+              <p className="text-sm sm:text-base text-foreground-muted font-light leading-relaxed">
                 {work.shortIntro}
               </p>
             </div>
@@ -142,31 +142,31 @@ export default async function GraphicDesignDetailPage({
               <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-3 block">
                 02 // VISUAL ATTRIBUTES
               </span>
-              <h3 className="text-xl font-bold uppercase tracking-tight text-white mb-6">
+              <h3 className="text-xl font-bold uppercase tracking-tight text-foreground mb-6">
                 Composition &amp; Layout System
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div className="p-5 rounded-2xl border border-white/10 bg-surface/40">
+                <div className="p-5 rounded-2xl border border-foreground/10 bg-surface/40">
                   <span className="text-xs font-mono text-brand-purple-light uppercase block mb-2">
                     Composition
                   </span>
-                  <p className="text-xs text-zinc-300 leading-relaxed font-light">
+                  <p className="text-xs text-foreground/80 leading-relaxed font-light">
                     {work.visualDetails.composition}
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl border border-white/10 bg-surface/40">
+                <div className="p-5 rounded-2xl border border-foreground/10 bg-surface/40">
                   <span className="text-xs font-mono text-brand-purple-light uppercase block mb-2">
                     Typography
                   </span>
-                  <p className="text-xs text-zinc-300 leading-relaxed font-light">
+                  <p className="text-xs text-foreground/80 leading-relaxed font-light">
                     {work.visualDetails.typography}
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl border border-white/10 bg-surface/40">
+                <div className="p-5 rounded-2xl border border-foreground/10 bg-surface/40">
                   <span className="text-xs font-mono text-brand-purple-light uppercase block mb-2">
                     Color Palette
                   </span>
-                  <p className="text-xs text-zinc-300 leading-relaxed font-light">
+                  <p className="text-xs text-foreground/80 leading-relaxed font-light">
                     {work.visualDetails.colorPalette}
                   </p>
                 </div>
@@ -176,53 +176,53 @@ export default async function GraphicDesignDetailPage({
 
           {/* Technical Metadata Sidebar */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="p-8 rounded-3xl border border-white/10 bg-surface/40 backdrop-blur-sm space-y-6">
-              <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <div className="p-8 rounded-3xl border border-foreground/10 bg-surface/40 backdrop-blur-sm space-y-6">
+              <div className="flex items-center gap-3 border-b border-foreground/10 pb-4">
                 <Palette size={18} className="text-brand-purple-light" />
-                <span className="text-xs font-mono tracking-widest uppercase text-white font-bold">
+                <span className="text-xs font-mono tracking-widest uppercase text-foreground font-bold">
                   Technical Specifications
                 </span>
               </div>
 
               <div className="space-y-4 text-xs font-mono">
-                <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-zinc-500 uppercase">Year</span>
-                  <span className="text-white">{work.year}</span>
+                <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                  <span className="text-foreground-muted/80 uppercase">Year</span>
+                  <span className="text-foreground">{work.year}</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-zinc-500 uppercase">Role</span>
-                  <span className="text-white text-right max-w-[200px]">{work.role}</span>
+                <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                  <span className="text-foreground-muted/80 uppercase">Role</span>
+                  <span className="text-foreground text-right max-w-[200px]">{work.role}</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-zinc-500 uppercase">Dimensions</span>
-                  <span className="text-white">{work.technicalDetails.dimensions}</span>
+                <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                  <span className="text-foreground-muted/80 uppercase">Dimensions</span>
+                  <span className="text-foreground">{work.technicalDetails.dimensions}</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-zinc-500 uppercase">Output Format</span>
-                  <span className="text-white">{work.technicalDetails.format}</span>
+                <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                  <span className="text-foreground-muted/80 uppercase">Output Format</span>
+                  <span className="text-foreground">{work.technicalDetails.format}</span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-zinc-500 uppercase">Medium</span>
-                  <span className="text-white">{work.technicalDetails.medium}</span>
+                <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                  <span className="text-foreground-muted/80 uppercase">Medium</span>
+                  <span className="text-foreground">{work.technicalDetails.medium}</span>
                 </div>
                 {work.technicalDetails.provenance && (
-                  <div className="flex justify-between items-center py-2 border-b border-white/5">
-                    <span className="text-zinc-500 uppercase">Provenance</span>
+                  <div className="flex justify-between items-center py-2 border-b border-foreground/5">
+                    <span className="text-foreground-muted/80 uppercase">Provenance</span>
                     <span className="text-brand-purple-light">{work.technicalDetails.provenance}</span>
                   </div>
                 )}
               </div>
 
               {/* Tools Used */}
-              <div className="pt-4 border-t border-white/10">
-                <span className="text-[11px] font-mono uppercase text-zinc-500 block mb-3">
+              <div className="pt-4 border-t border-foreground/10">
+                <span className="text-[11px] font-mono uppercase text-foreground-muted/80 block mb-3">
                   Production Software
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {work.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="px-3 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-mono text-zinc-300"
+                      className="px-3 py-1 rounded-md bg-foreground/5 border border-foreground/10 text-[11px] font-mono text-foreground/80"
                     >
                       {tool}
                     </span>
@@ -235,20 +235,20 @@ export default async function GraphicDesignDetailPage({
       </section>
 
       {/* Adjacent Work Navigation */}
-      <section className="border-t border-white/10 py-16 px-6 md:px-12 max-w-6xl mx-auto">
+      <section className="border-t border-foreground/10 py-16 px-6 md:px-12 max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
           <TransitionLink
             href={`/creative/graphic-design/${prevWork.slug}`}
             className="flex items-center gap-4 text-left group"
           >
-            <span className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-all">
+            <span className="w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground-muted group-hover:border-brand-purple group-hover:text-brand-purple transition-all">
               <ArrowLeft size={16} />
             </span>
             <div>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase block">
+              <span className="text-[10px] font-mono text-foreground-muted/80 uppercase block">
                 Previous Deliverable
               </span>
-              <span className="text-sm font-bold uppercase text-white group-hover:text-brand-purple-light transition-colors">
+              <span className="text-sm font-bold uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
                 {prevWork.title}
               </span>
             </div>
@@ -256,7 +256,7 @@ export default async function GraphicDesignDetailPage({
 
           <TransitionLink
             href="/creative/graphic-design"
-            className="text-xs font-mono uppercase tracking-widest text-zinc-500 hover:text-white transition-colors"
+            className="text-xs font-mono uppercase tracking-widest text-foreground-muted/80 hover:text-foreground transition-colors"
           >
             Archive Index
           </TransitionLink>
@@ -266,14 +266,14 @@ export default async function GraphicDesignDetailPage({
             className="flex items-center gap-4 text-right group"
           >
             <div>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase block">
+              <span className="text-[10px] font-mono text-foreground-muted/80 uppercase block">
                 Next Deliverable
               </span>
-              <span className="text-sm font-bold uppercase text-white group-hover:text-brand-purple-light transition-colors">
+              <span className="text-sm font-bold uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
                 {nextWork.title}
               </span>
             </div>
-            <span className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 group-hover:border-brand-purple group-hover:text-brand-purple transition-all">
+            <span className="w-10 h-10 rounded-full border border-foreground/10 flex items-center justify-center text-foreground-muted group-hover:border-brand-purple group-hover:text-brand-purple transition-all">
               <ArrowRight size={16} />
             </span>
           </TransitionLink>

@@ -137,9 +137,9 @@ export function About() {
             {/* Outer precision frame */}
             <div
               ref={frameRef}
-              className="w-full h-full p-2.5 sm:p-3 border border-white/10 bg-zinc-950/40 rounded-sm relative will-change-transform"
+              className="w-full h-full p-2.5 sm:p-3 border border-foreground/10 bg-surface/40 rounded-sm relative will-change-transform"
             >
-              <div className="w-full h-full relative overflow-hidden bg-zinc-900 rounded-[2px]">
+              <div className="w-full h-full relative overflow-hidden bg-surface rounded-[2px]">
                 <Image
                   ref={imgElementRef}
                   src={assetPath("/assets/media/portrait-main.webp")}
@@ -153,7 +153,7 @@ export function About() {
                 <div
                   ref={curtainRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 origin-bottom bg-gradient-to-t from-brand-purple/40 via-zinc-950 to-black will-change-transform"
+                  className="pointer-events-none absolute inset-0 z-10 origin-bottom bg-gradient-to-t from-brand-purple/40 via-background to-background will-change-transform"
                 />
               </div>
 
@@ -168,11 +168,11 @@ export function About() {
               />
               <div
                 ref={(el) => { cornersRef.current[2] = el; }}
-                className="absolute -top-2.5 -right-2.5 w-3 h-3 border-t border-r border-white/30"
+                className="absolute -top-2.5 -right-2.5 w-3 h-3 border-t border-r border-foreground/30"
               />
               <div
                 ref={(el) => { cornersRef.current[3] = el; }}
-                className="absolute -bottom-2.5 -left-2.5 w-3 h-3 border-b border-l border-white/30"
+                className="absolute -bottom-2.5 -left-2.5 w-3 h-3 border-b border-l border-foreground/30"
               />
             </div>
           </div>
@@ -184,7 +184,7 @@ export function About() {
             01 // ABOUT &amp; PHILOSOPHY
           </span>
 
-          <h1 className="about-text text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-balance mb-6 uppercase leading-[0.95] text-white">
+          <h1 className="about-text text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter text-balance mb-6 uppercase leading-[0.95] text-foreground">
             THE BUILDER MINDSET
           </h1>
 
@@ -192,7 +192,7 @@ export function About() {
             {content.about.heading}
           </p>
 
-          <div className="flex flex-col gap-5 text-sm md:text-base text-zinc-400 font-light leading-relaxed max-w-2xl border-l-2 border-white/10 pl-6 mb-8">
+          <div className="flex flex-col gap-5 text-sm md:text-base text-foreground-muted font-light leading-relaxed max-w-2xl border-l-2 border-foreground/10 pl-6 mb-8">
             {content.about.paragraphs.map((p, i) => (
               <p key={i} className="about-text text-balance">
                 {p}
@@ -203,7 +203,7 @@ export function About() {
           {/* Core Philosophy Principles */}
           <div className="about-text space-y-3.5 my-4 border-l-2 border-brand-purple/40 pl-6">
             {content.philosophy.map((line, i) => (
-              <p key={i} className="text-xs md:text-sm font-mono text-zinc-300">
+              <p key={i} className="text-xs md:text-sm font-mono text-foreground/80">
                 <span className="text-brand-purple-light mr-3">0{i + 1}.</span>
                 {line}
               </p>
@@ -211,21 +211,21 @@ export function About() {
           </div>
 
           {/* Metric Badges */}
-          <div className="about-text mt-8 pt-8 border-t border-white/10 flex flex-wrap gap-8 md:gap-12">
+          <div className="about-text mt-8 pt-8 border-t border-foreground/10 flex flex-wrap gap-8 md:gap-12">
             <div className="flex flex-col">
-              <span className="text-3xl md:text-5xl font-black text-white font-mono">04</span>
+              <span className="text-3xl md:text-5xl font-black text-foreground font-mono">04</span>
               <span className="text-xs tracking-widest uppercase text-brand-purple-light mt-1 font-mono">
                 Core Disciplines
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-3xl md:text-5xl font-black text-white font-mono">06</span>
+              <span className="text-3xl md:text-5xl font-black text-foreground font-mono">06</span>
               <span className="text-xs tracking-widest uppercase text-brand-purple-light mt-1 font-mono">
                 Total Domains
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-3xl md:text-5xl font-black text-white font-mono">100%</span>
+              <span className="text-3xl md:text-5xl font-black text-foreground font-mono">100%</span>
               <span className="text-xs tracking-widest uppercase text-brand-purple-light mt-1 font-mono">
                 Hands-on Builder
               </span>

@@ -15,15 +15,10 @@ export const metadata: Metadata = routeMetadata("/", {
 
 export default function NotFound() {
   return (
-    <div className="relative min-h-[90vh] flex flex-col justify-center items-start px-6 md:px-12 bg-black overflow-hidden selection:bg-brand-purple/30 selection:text-white">
+    <div className="relative min-h-[90vh] flex flex-col justify-center items-start px-6 md:px-12 bg-background overflow-hidden selection:bg-brand-purple/30 selection:text-white">
       {/* Background Grid Accent */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
+        className="absolute inset-0 opacity-[0.03] page-grid-overlay pointer-events-none"
       />
 
       {/* Subtle Center Glow */}
@@ -45,17 +40,17 @@ export default function NotFound() {
         </div>
 
         {/* Primary Monospaced Glitch Header */}
-        <h1 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tighter text-white leading-none mb-3 notranslate" translate="no">
+        <h1 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tighter text-foreground leading-none mb-3 notranslate" translate="no">
           404 // SIGNAL LOST
         </h1>
 
         {/* Technical Sub-heading */}
-        <div className="font-mono text-sm md:text-base text-zinc-400 tracking-wider uppercase mb-5">
+        <div className="font-mono text-sm md:text-base text-foreground-muted tracking-wider uppercase mb-5">
           COORDINATE NOT FOUND IN SYSTEM RUNTIME
         </div>
 
         {/* Editorial Body Description */}
-        <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed max-w-xl mb-8">
+        <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed max-w-xl mb-8">
           The requested path does not exist, has been relocated, or is unavailable in the current production export. The rest of the platform remains online.
         </p>
 
@@ -63,14 +58,14 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
           <TransitionLink
             href="/"
-            className="px-8 py-3.5 rounded-full bg-brand-purple hover:bg-brand-purple-light text-white text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2"
+            className="px-8 py-3.5 rounded-full bg-brand-purple hover:bg-brand-purple-light text-on-brand text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 shadow-lg shadow-brand-purple/25 flex items-center justify-center gap-2"
           >
             <ArrowLeft size={16} />
             <span>Return to Headquarters</span>
           </TransitionLink>
           <TransitionLink
             href="/work"
-            className="px-8 py-3.5 rounded-full border border-white/20 hover:border-white/40 hover:bg-white/5 text-white text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2"
+            className="px-8 py-3.5 rounded-full border border-foreground/20 hover:border-foreground/40 hover:bg-foreground/5 text-foreground text-xs md:text-sm font-bold tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2"
           >
             <span>View Selected Work</span>
             <ArrowUpRight size={16} />
@@ -78,7 +73,7 @@ export default function NotFound() {
         </div>
 
         {/* Technical Diagnostics Cluster */}
-        <div className="mt-12 pt-6 border-t border-white/10 w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+        <div className="mt-12 pt-6 border-t border-foreground/10 w-full flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[10px] font-mono text-foreground-muted/80 uppercase tracking-widest">
           <div>LATENCY: 0.12MS // MEMORY: NOMINAL</div>
           <div>DEMONZDEV v2.0 // DEPLOYED RUNTIME</div>
         </div>

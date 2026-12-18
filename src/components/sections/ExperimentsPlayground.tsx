@@ -86,21 +86,21 @@ function ExperimentCard({ data }: { data: ExperimentItem }) {
     <div className="perspective-1000 w-full mb-10 last:mb-0">
       <div
         ref={cardRef}
-        className="w-full h-[320px] sm:h-[360px] md:h-[420px] lg:h-[450px] relative border border-white/10 bg-surface/50 rounded-2xl flex items-center justify-center cursor-pointer transform-style-3d group overflow-hidden shadow-2xl transition-all duration-300 group-hover:border-brand-purple/40"
+        className="w-full h-[320px] sm:h-[360px] md:h-[420px] lg:h-[450px] relative border border-foreground/10 bg-surface/50 rounded-2xl flex items-center justify-center cursor-pointer transform-style-3d group overflow-hidden shadow-2xl transition-all duration-300 group-hover:border-brand-purple/40"
         data-cursor="project"
       >
         {/* Default State: Displayed only on desktop when not hovered */}
         <div className="hidden lg:flex absolute inset-0 flex-col items-center justify-center text-center p-8 z-10 transition-opacity duration-500 group-hover:opacity-0 pointer-events-none">
           <div className="flex items-center gap-3 mb-4">
             <span className="text-brand-purple-light font-mono text-xl font-bold">[{data.id}]</span>
-            <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest border border-white/10 px-2.5 py-1 rounded bg-black/30 backdrop-blur-sm">
+            <span className="text-xs font-mono text-foreground-muted uppercase tracking-widest border border-foreground/10 px-2.5 py-1 rounded bg-surface/70 backdrop-blur-sm">
               {data.tag}
             </span>
           </div>
-          <h3 className="text-3xl lg:text-5xl font-black uppercase tracking-tighter text-white/60 group-hover:text-white transition-colors">
+          <h3 className="text-3xl lg:text-5xl font-black uppercase tracking-tighter text-foreground/60 group-hover:text-foreground transition-colors">
             {data.title}
           </h3>
-          <div className="mt-4 flex items-center gap-2 text-xs font-mono text-zinc-500 uppercase tracking-widest">
+          <div className="mt-4 flex items-center gap-2 text-xs font-mono text-foreground-muted/80 uppercase tracking-widest">
             <span>Hover To Reveal</span>
           </div>
         </div>
@@ -108,7 +108,7 @@ function ExperimentCard({ data }: { data: ExperimentItem }) {
         {/* Reveal State: Active on hover (desktop) & permanently clean (mobile/tablet) */}
         <div
           ref={revealRef}
-          className="absolute inset-0 z-20 overflow-hidden rounded-2xl bg-[#080808] border border-white/10 group-hover:border-brand-purple/40 transition-colors"
+          className="absolute inset-0 z-20 overflow-hidden rounded-2xl bg-surface border border-foreground/10 group-hover:border-brand-purple/40 transition-colors"
         >
           {/* Visual Backdrop */}
           <div className="absolute inset-0 opacity-40">
@@ -121,34 +121,34 @@ function ExperimentCard({ data }: { data: ExperimentItem }) {
                 className="object-cover scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out"
               />
             ) : (
-              <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(112,0,255,0.3)_0%,rgba(5,5,5,1)_100%)]" />
+              <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(112,0,255,0.3)_0%,var(--background)_100%)]" />
             )}
           </div>
 
           {/* Unified Content Overlay */}
           <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8 md:p-12 z-30">
             <div className="flex justify-between items-start">
-              <span className="text-white font-mono text-xl sm:text-2xl font-bold drop-shadow-xl">
+              <span className="text-foreground font-mono text-xl sm:text-2xl font-bold drop-shadow-xl">
                 [{data.id}]
               </span>
-              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-brand-purple-light border border-brand-purple/40 px-3 py-1.5 rounded-full backdrop-blur-md bg-black/40">
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-brand-purple-light border border-brand-purple/40 px-3 py-1.5 rounded-full backdrop-blur-md bg-surface/70">
                 {data.tag}
               </span>
             </div>
 
             <div>
               <div className="flex items-baseline justify-between gap-4 mb-2 sm:mb-3">
-                <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tighter text-white drop-shadow-2xl">
+                <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tighter text-foreground drop-shadow-2xl">
                   {data.title}
                 </h3>
                 <span className="text-brand-purple-light transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0">
                   <ArrowUpRight size={20} />
                 </span>
               </div>
-              <p className="text-xs sm:text-sm md:text-base text-zinc-300 font-light max-w-md drop-shadow-xl leading-relaxed">
+              <p className="text-xs sm:text-sm md:text-base text-foreground/80 font-light max-w-md drop-shadow-xl leading-relaxed">
                 {data.desc}
               </p>
-              <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <div className="mt-4 pt-3 border-t border-foreground/10 flex items-center justify-between text-[11px] font-mono text-foreground-muted">
                 <span className="uppercase text-brand-purple-light">Concept Study</span>
                 <span>→</span>
               </div>
@@ -218,7 +218,7 @@ export function ExperimentsPlayground() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full bg-black min-h-screen pt-28 sm:pt-32 pb-28 sm:pb-32 overflow-hidden">
+    <section ref={containerRef} className="relative w-full bg-background min-h-screen pt-28 sm:pt-32 pb-28 sm:pb-32 overflow-hidden">
       {/* 3D Visual Centerpiece / Artifact on desktop */}
       {isDesktop && (
         <div className="fixed inset-0 z-0 flex items-center justify-center opacity-40 mix-blend-screen pointer-events-none">
@@ -234,17 +234,17 @@ export function ExperimentsPlayground() {
             className="lg:col-span-5 h-auto lg:h-[80vh] flex flex-col justify-start lg:pt-12 pointer-events-none"
           >
             <div className="mb-2 sm:mb-4">
-              <h1 className="split-text-target text-[clamp(2.25rem,10vw,4.5rem)] lg:text-[5.5vw] xl:text-[6.5vw] font-black tracking-tighter leading-[0.88] text-white uppercase origin-bottom">
+              <h1 className="split-text-target text-[clamp(2.25rem,10vw,4.5rem)] lg:text-[5.5vw] xl:text-[6.5vw] font-black tracking-tighter leading-[0.88] text-foreground uppercase origin-bottom">
                 EXPERIMENTS
               </h1>
             </div>
             <div>
               <h1 className="split-text-target text-[clamp(2.25rem,10vw,4.5rem)] lg:text-[5.5vw] xl:text-[6.5vw] font-black tracking-tighter leading-[0.88] text-brand-purple-light uppercase origin-bottom flex items-center gap-3 sm:gap-4">
-                <span className="text-white/20 font-light">/</span>
+                <span className="text-foreground/20 font-light">/</span>
                 PLAYGROUND
               </h1>
             </div>
-            <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl font-light text-zinc-400 max-w-sm">
+            <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl font-light text-foreground-muted max-w-sm">
               Experiments where code becomes motion, interaction, and visual systems.
             </p>
 
@@ -262,13 +262,13 @@ export function ExperimentsPlayground() {
       </div>
 
       {/* Continuity Footer */}
-      <div className="max-w-[90rem] mx-auto mt-20 pt-10 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono relative z-10 px-6 md:px-12">
-        <span className="text-zinc-500 uppercase tracking-wider">
+      <div className="max-w-[90rem] mx-auto mt-20 pt-10 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono relative z-10 px-6 md:px-12">
+        <span className="text-foreground-muted/80 uppercase tracking-wider">
           04 Computational Experiments Active
         </span>
         <TransitionLink
           href="/creative"
-          className="text-brand-purple-light hover:text-white transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
+          className="text-brand-purple-light hover:text-foreground transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
         >
           <span>Explore Creative Directory</span>
           <span>→</span>

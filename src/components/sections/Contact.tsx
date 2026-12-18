@@ -226,11 +226,11 @@ export function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-32 md:py-48 px-4 sm:px-6 md:px-12 bg-black relative overflow-hidden min-h-screen flex flex-col justify-center items-center"
+      className="py-32 md:py-48 px-4 sm:px-6 md:px-12 bg-background relative overflow-hidden min-h-screen flex flex-col justify-center items-center"
     >
       {/* Restrained Atmospheric Purple Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] max-w-[800px] max-h-[800px] bg-brand-purple/10 rounded-full blur-[140px] pointer-events-none z-0" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.85)_80%)] pointer-events-none z-0" />
+      <div className="absolute inset-0 contact-vignette pointer-events-none z-0" />
 
       <div className="max-w-5xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
         {/* Eyebrow & Heading */}
@@ -238,10 +238,10 @@ export function Contact() {
           <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
             01 // COLLABORATION &amp; INQUIRY
           </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase text-white leading-[0.9] max-w-4xl text-balance mb-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter uppercase text-foreground leading-[0.9] max-w-4xl text-balance mb-6">
             LET&apos;S BUILD SOMETHING.
           </h1>
-          <p className="text-sm sm:text-base md:text-lg text-zinc-400 font-light max-w-xl text-balance">
+          <p className="text-sm sm:text-base md:text-lg text-foreground-muted font-light max-w-xl text-balance">
             Select an operational channel to discuss engineering initiatives, creative collaborations, or product development.
           </p>
         </div>
@@ -250,10 +250,10 @@ export function Contact() {
         <div className="w-full max-w-3xl mx-auto mb-14 perspective-1000">
           <div
             ref={dockRef}
-            className="p-2 sm:p-4 rounded-2xl md:rounded-3xl bg-zinc-950/80 border border-white/10 shadow-[0_24px_50px_rgba(0,0,0,0.9),inset_0_1px_1px_rgba(255,255,255,0.1)] backdrop-blur-md transition-shadow duration-300"
+            className="p-2 sm:p-4 rounded-2xl md:rounded-3xl contact-dock backdrop-blur-md transition-shadow duration-300"
           >
             {/* Recessed Key Tray */}
-            <ul className="grid grid-cols-5 gap-1.5 sm:gap-3 md:gap-4 p-2 sm:p-3.5 rounded-xl md:rounded-2xl bg-black/80 border border-white/5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.9)] list-none m-0">
+            <ul className="grid grid-cols-5 gap-1.5 sm:gap-3 md:gap-4 p-2 sm:p-3.5 rounded-xl md:rounded-2xl contact-tray list-none m-0">
               {contactKeys.map((item, index) => {
                 const IconComponent = item.icon;
                 const isEmail = item.isEmail;
@@ -274,12 +274,12 @@ export function Contact() {
                         activeTooltip === item.id
                           ? "opacity-100 translate-y-0"
                           : "opacity-0 translate-y-2"
-                      } hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-900/95 border border-white/15 text-[11px] font-mono text-white shadow-xl`}
+                      } hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/95 border border-foreground/15 text-[11px] font-mono text-foreground shadow-xl`}
                     >
                       <span className="text-brand-purple-light font-semibold">{item.name}</span>
-                      <span className="text-zinc-500">/</span>
-                      <span className="text-zinc-300">{item.handle}</span>
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-zinc-900 border-b border-r border-white/15 rotate-45" />
+                      <span className="text-foreground-muted/80">/</span>
+                      <span className="text-foreground/80">{item.handle}</span>
+                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-surface border-b border-r border-foreground/15 rotate-45" />
                     </div>
 
                     {/* Semantic Accessible Link */}
@@ -294,22 +294,22 @@ export function Contact() {
                       onBlur={() => setActiveTooltip(null)}
                     >
                       {/* Physical Keycap */}
-                      <div className="relative h-[72px] sm:h-24 md:h-28 rounded-lg md:rounded-xl bg-gradient-to-b from-zinc-800/90 to-zinc-900/95 border border-white/10 flex flex-col items-center justify-between p-2 sm:p-3 shadow-[0_4px_0_#09090b,0_6px_10px_rgba(0,0,0,0.6)] sm:shadow-[0_5px_0_#09090b,0_8px_14px_rgba(0,0,0,0.6)] group-hover/key:-translate-y-2 md:group-hover/key:-translate-y-3 group-focus-visible/key:-translate-y-2 md:group-focus-visible/key:-translate-y-3 group-hover/key:border-brand-purple/50 group-focus-visible/key:border-brand-purple/50 group-hover/key:shadow-[0_8px_0_#09090b,0_14px_20px_rgba(112,0,255,0.22)] sm:group-hover/key:shadow-[0_10px_0_#09090b,0_18px_24px_rgba(112,0,255,0.22)] group-focus-visible/key:shadow-[0_8px_0_#09090b,0_14px_20px_rgba(112,0,255,0.22)] sm:group-focus-visible/key:shadow-[0_10px_0_#09090b,0_18px_24px_rgba(112,0,255,0.22)] group-active/key:translate-y-0.5 group-active/key:shadow-[0_2px_0_#09090b,0_4px_8px_rgba(0,0,0,0.7)] transition-all duration-300 ease-out cursor-pointer overflow-hidden">
+                      <div className="contact-key relative h-[72px] sm:h-24 md:h-28 rounded-lg md:rounded-xl flex flex-col items-center justify-between p-2 sm:p-3 transition-all duration-300 ease-out cursor-pointer overflow-hidden">
                         {/* Top Bevel Highlight */}
-                        <div className="absolute top-0 inset-x-1.5 sm:inset-x-2 h-[1px] bg-white/20 rounded-full pointer-events-none" />
+                        <div className="absolute top-0 inset-x-1.5 sm:inset-x-2 h-[1px] bg-foreground/20 rounded-full pointer-events-none" />
 
                         {/* Top Monogram Label */}
-                        <span className="text-[9px] sm:text-xs font-mono font-bold tracking-wider sm:tracking-widest text-zinc-500 group-hover/key:text-brand-purple-light group-focus-visible/key:text-brand-purple-light transition-colors notranslate" translate="no">
+                        <span className="text-[9px] sm:text-xs font-mono font-bold tracking-wider sm:tracking-widest text-foreground-muted/80 group-hover/key:text-brand-purple-light group-focus-visible/key:text-brand-purple-light transition-colors notranslate" translate="no">
                           {item.keyLabel}
                         </span>
 
                         {/* Center Platform Icon */}
-                        <div className="my-auto text-zinc-400 group-hover/key:text-white group-focus-visible/key:text-white group-hover/key:drop-shadow-[0_0_8px_rgba(112,0,255,0.6)] group-focus-visible/key:drop-shadow-[0_0_8px_rgba(112,0,255,0.6)] transition-all duration-300">
+                        <div className="my-auto text-foreground-muted group-hover/key:text-foreground group-focus-visible/key:text-foreground group-hover/key:drop-shadow-[0_0_8px_rgba(112,0,255,0.6)] group-focus-visible/key:drop-shadow-[0_0_8px_rgba(112,0,255,0.6)] transition-all duration-300">
                           <IconComponent className="w-4 h-4 sm:w-6 sm:h-6 md:w-7 md:h-7" />
                         </div>
 
                         {/* Bottom Status Dot */}
-                        <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-zinc-700 group-hover/key:bg-brand-purple-light group-focus-visible/key:bg-brand-purple-light transition-colors duration-300" />
+                        <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-foreground/30 group-hover/key:bg-brand-purple-light group-focus-visible/key:bg-brand-purple-light transition-colors duration-300" />
                       </div>
                     </a>
                   </li>
@@ -325,15 +325,15 @@ export function Contact() {
             type="button"
             onClick={handleCopyEmail}
             aria-live="polite"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-zinc-900/70 hover:border-brand-purple/50 hover:bg-zinc-900 text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-foreground/10 bg-surface/70 hover:border-brand-purple/50 hover:bg-surface text-xs font-mono text-foreground/80 transition-colors cursor-pointer"
           >
             <span className="text-brand-purple-light">MAIL:</span>
             <span>{copiedEmail ? "Copied to clipboard!" : content.contact.email}</span>
           </button>
-          <p className="text-xs font-mono tracking-widest text-zinc-500 uppercase">
+          <p className="text-xs font-mono tracking-widest text-foreground-muted/80 uppercase">
             Available for remote contracts &amp; technical advisory worldwide.
           </p>
-          <span className="text-[11px] font-mono text-zinc-600">
+          <span className="text-[11px] font-mono text-foreground-muted/70">
             Based in Indonesia (GMT+7) — Direct responses within 24 hours.
           </span>
         </div>

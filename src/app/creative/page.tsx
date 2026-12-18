@@ -103,21 +103,21 @@ export default function CreativeLandingPage() {
   return (
     <div className="bg-background min-h-screen text-foreground pt-32 md:pt-40 pb-32 px-6 md:px-12 selection:bg-brand-purple selection:text-white">
       {/* Editorial Header */}
-      <div className="max-w-6xl mx-auto mb-20 md:mb-28 border-b border-white/10 pb-12">
+      <div className="max-w-6xl mx-auto mb-20 md:mb-28 border-b border-foreground/10 pb-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
               DISCIPLINE DIRECTORY // DEMONZ CREATIVE
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white uppercase">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground uppercase">
               CREATIVE
             </h1>
           </div>
           <div className="max-w-md space-y-3">
-            <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+            <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed">
               A structured directory organized into four distinct creative disciplines: lens-based photography, motion videography, print &amp; publication design, and AI-assisted vibe coding.
             </p>
-            <div className="flex items-center gap-3 text-xs font-mono text-zinc-500 uppercase">
+            <div className="flex items-center gap-3 text-xs font-mono text-foreground-muted/80 uppercase">
               <span>04 Disciplines</span>
               <span>•</span>
               <span>Select Category To Explore</span>
@@ -133,7 +133,7 @@ export default function CreativeLandingPage() {
           return (
             <article
               key={item.id}
-              className="group relative rounded-3xl border border-white/10 bg-surface/40 hover:bg-surface/70 hover:border-brand-purple/50 transition-all duration-500 overflow-hidden shadow-2xl"
+              className="group relative rounded-3xl border border-foreground/10 bg-surface/40 hover:bg-surface/70 hover:border-brand-purple/50 transition-all duration-500 overflow-hidden shadow-2xl"
             >
               <TransitionLink
                 href={item.href}
@@ -152,17 +152,17 @@ export default function CreativeLandingPage() {
                         <span className="text-xs font-mono tracking-widest text-brand-purple-light font-bold">
                           [{item.number}]
                         </span>
-                        <span className="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[11px] font-mono text-zinc-300 uppercase">
+                        <span className="px-3 py-1 rounded-full border border-foreground/10 bg-foreground/5 text-[11px] font-mono text-foreground/80 uppercase">
                           {item.tag}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">
+                      <span className="text-xs font-mono text-foreground-muted/80 uppercase tracking-widest">
                         {item.count}
                       </span>
                     </div>
 
                     {/* Title & Subtitle */}
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white group-hover:text-brand-purple-light transition-colors mb-2">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground group-hover:text-brand-purple-light transition-colors mb-2">
                       {item.title}
                     </h2>
                     <p className="text-xs sm:text-sm font-mono text-brand-purple-light/80 uppercase tracking-wider mb-6">
@@ -170,14 +170,14 @@ export default function CreativeLandingPage() {
                     </p>
 
                     {/* Description */}
-                    <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed mb-8 max-w-xl">
+                    <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed mb-8 max-w-xl">
                       {item.description}
                     </p>
 
                     {/* CTA Button */}
-                    <div className="pt-4 flex items-center gap-3 text-xs font-mono font-bold tracking-widest uppercase text-white group-hover:text-brand-purple-light transition-colors">
+                    <div className="pt-4 flex items-center gap-3 text-xs font-mono font-bold tracking-widest uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
                       <span>Explore {item.title}</span>
-                      <span className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/70 group-hover:border-brand-purple-light group-hover:text-brand-purple-light transition-all group-hover:translate-x-1.5">
+                      <span className="w-8 h-8 rounded-full border border-foreground/20 flex items-center justify-center text-foreground/70 group-hover:border-brand-purple-light group-hover:text-brand-purple-light transition-all group-hover:translate-x-1.5">
                         <ArrowRight size={14} />
                       </span>
                     </div>
@@ -185,7 +185,7 @@ export default function CreativeLandingPage() {
 
                   {/* Right Column: Visual Teaser */}
                   <div className="lg:col-span-5">
-                    <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-black/60 shadow-inner group-hover:border-brand-purple/40 transition-colors">
+                    <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] rounded-2xl overflow-hidden border border-foreground/10 bg-surface shadow-inner group-hover:border-brand-purple/40 transition-colors">
                       {item.preview.type === "image" ? (
                         <Image
                           src={item.preview.src}
@@ -208,7 +208,7 @@ export default function CreativeLandingPage() {
                         />
                       )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-300 uppercase tracking-widest">
+                      <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-foreground/10 text-[10px] font-mono text-foreground/80 uppercase tracking-widest">
                         Preview
                       </div>
                     </div>
@@ -221,13 +221,13 @@ export default function CreativeLandingPage() {
       </div>
 
       {/* Continuity Footer */}
-      <div className="max-w-6xl mx-auto mt-32 pt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
-        <span className="text-zinc-500 uppercase tracking-wider">
+      <div className="max-w-6xl mx-auto mt-32 pt-12 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
+        <span className="text-foreground-muted/80 uppercase tracking-wider">
           DEMONZ Visual Architecture // 4 Categories Active &amp; Verified
         </span>
         <TransitionLink
           href="/work"
-          className="text-brand-purple-light hover:text-white transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
+          className="text-brand-purple-light hover:text-foreground transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
         >
           <span>View Engineering Projects</span>
           <span>→</span>

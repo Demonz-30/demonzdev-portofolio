@@ -10,20 +10,20 @@ export function SelectedWork() {
   const sectionRef = useScrollReveal<HTMLElement>({ selector: "[data-home-reveal]", stagger: 0.08 });
 
   return (
-    <section ref={sectionRef} id="selected-work" className="py-32 md:py-44 px-6 md:px-12 bg-background relative z-10 border-t border-white/5">
+    <section ref={sectionRef} id="selected-work" className="py-32 md:py-44 px-6 md:px-12 bg-background relative z-10 border-t border-foreground/5">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div data-home-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-24 md:mb-32 gap-6 border-b border-white/10 pb-8">
+        <div data-home-reveal className="flex flex-col md:flex-row md:items-end justify-between mb-24 md:mb-32 gap-6 border-b border-foreground/10 pb-8">
           <div>
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
               01 // SELECTED WORK
             </span>
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white uppercase">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-foreground uppercase">
               FLAGSHIP APPLICATIONS
             </h2>
           </div>
-          <p className="text-sm md:text-base text-zinc-400 max-w-md font-light">
+          <p className="text-sm md:text-base text-foreground-muted max-w-md font-light">
             Real products engineered from application architecture to interface design.
           </p>
         </div>
@@ -50,7 +50,7 @@ export function SelectedWork() {
                 <div className={`lg:col-span-5 flex flex-col justify-center ${isEven ? "lg:col-start-8" : ""}`}>
                   {/* Meta badges */}
                   <div className="flex flex-wrap items-center gap-3 mb-6">
-                    <span className="font-mono text-xs text-white/40 tracking-wider">
+                    <span className="font-mono text-xs text-foreground/40 tracking-wider">
                       [{String(index + 1).padStart(2, "0")}]
                     </span>
                     <span 
@@ -65,13 +65,13 @@ export function SelectedWork() {
                     >
                       {project.status}
                     </span>
-                    <span className="text-xs font-mono text-white/40 uppercase">
+                    <span className="text-xs font-mono text-foreground/40 uppercase">
                       {project.year}
                     </span>
                   </div>
 
                   {/* Project Titles */}
-                  <h3 className="text-3xl md:text-5xl font-black tracking-tighter text-white uppercase mb-3">
+                  <h3 className="text-3xl md:text-5xl font-black tracking-tighter text-foreground uppercase mb-3">
                     {project.title}
                   </h3>
                   <p 
@@ -82,7 +82,7 @@ export function SelectedWork() {
                   </p>
 
                   {/* Project Description */}
-                  <p className="text-base md:text-lg text-zinc-400 font-light leading-relaxed mb-8">
+                  <p className="text-base md:text-lg text-foreground-muted font-light leading-relaxed mb-8">
                     {project.description}
                   </p>
 
@@ -91,7 +91,7 @@ export function SelectedWork() {
                     {project.stack.map((tech) => (
                       <span 
                         key={tech}
-                        className="text-xs font-mono text-zinc-300 bg-surface border border-white/10 px-3 py-1.5 rounded-md"
+                        className="text-xs font-mono text-foreground/80 bg-surface border border-foreground/10 px-3 py-1.5 rounded-md"
                       >
                         {tech}
                       </span>
@@ -102,7 +102,7 @@ export function SelectedWork() {
                   <div>
                     <TransitionLink
                       href={`/work/${project.id}`}
-                      className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-white bg-surface hover:bg-white/10 border border-white/15 hover:border-white/30 active:scale-95 px-7 py-4 rounded-full transition-all duration-300 group/link shadow-lg"
+                      className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-foreground bg-surface hover:bg-foreground/10 border border-foreground/15 hover:border-foreground/30 active:scale-95 px-7 py-4 rounded-full transition-all duration-300 group/link shadow-lg"
                       data-cursor="project"
                     >
                       <span>Explore Case Study</span>
@@ -121,8 +121,8 @@ export function SelectedWork() {
                   <TransitionLink
                     href={`/work/${project.id}`}
                     data-cursor="project"
-                    className={`block relative w-full rounded-2xl border bg-[#0C0C0E] p-6 sm:p-8 md:p-12 min-h-[380px] sm:min-h-[460px] md:min-h-[500px] flex items-center justify-center shadow-2xl group transition-all duration-500 hover:border-white/25 cursor-pointer ${
-                      isFlagship ? "border-white/15 shadow-[0_0_60px_-20px_rgba(33,224,173,0.15)]" : "border-white/10"
+                    className={`block relative w-full rounded-2xl border bg-surface p-6 sm:p-8 md:p-12 min-h-[380px] sm:min-h-[460px] md:min-h-[500px] flex items-center justify-center shadow-2xl group transition-all duration-500 hover:border-foreground/25 cursor-pointer ${
+                      isFlagship ? "border-foreground/15 shadow-[0_0_60px_-20px_rgba(33,224,173,0.15)]" : "border-foreground/10"
                     }`}
                   >
                     {/* Ambient backlight */}
@@ -142,7 +142,7 @@ export function SelectedWork() {
                           project.media.aspectRatio === "4/5"
                             ? "max-w-[280px] sm:max-w-[320px] md:max-w-[340px] aspect-[4/5]"
                             : "max-w-[260px] sm:max-w-[300px] md:max-w-[320px] aspect-[9/20]"
-                        } rounded-2xl overflow-hidden border border-white/15 bg-black/80 shadow-2xl transition-transform duration-700 ease-out group-hover:scale-[1.03]`}>
+                        } rounded-2xl overflow-hidden border border-foreground/15 bg-surface shadow-2xl transition-transform duration-700 ease-out group-hover:scale-[1.03]`}>
                           <Image 
                             src={primaryVisual}
                             alt={`${project.title} Dashboard Screenshot`}
@@ -153,7 +153,7 @@ export function SelectedWork() {
                           />
                         </div>
                       ) : isSquare ? (
-                        <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] aspect-square rounded-2xl overflow-hidden bg-black/40 border border-white/5 p-4 sm:p-6 md:p-8 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                        <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] aspect-square rounded-2xl overflow-hidden bg-surface border border-foreground/5 p-4 sm:p-6 md:p-8 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                           <div className="relative w-full h-full flex items-center justify-center">
                             <Image
                               src={primaryVisual}
@@ -169,7 +169,7 @@ export function SelectedWork() {
                         <div 
                           className={`relative w-full ${
                             project.media.aspectRatio === "2/1" ? "max-w-[620px] aspect-[2/1]" : "max-w-[560px] aspect-[3/2]"
-                          } rounded-xl overflow-hidden bg-black/40 border border-white/5 p-4 sm:p-6 md:p-8 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+                          } rounded-xl overflow-hidden bg-surface border border-foreground/5 p-4 sm:p-6 md:p-8 flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
                         >
                           <div className="relative w-full h-full flex items-center justify-center">
                             <Image 
@@ -186,7 +186,7 @@ export function SelectedWork() {
                     </div>
 
                     {/* Subtle status caption indicator */}
-                    <div className="absolute bottom-4 right-6 hidden sm:flex items-center gap-2 text-[10px] font-mono text-white/30 uppercase tracking-widest">
+                    <div className="absolute bottom-4 right-6 hidden sm:flex items-center gap-2 text-[10px] font-mono text-foreground/30 uppercase tracking-widest">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
                       <span>{project.category}</span>
                     </div>
@@ -199,10 +199,10 @@ export function SelectedWork() {
         </div>
 
         {/* Bottom Archive Navigation */}
-        <div className="mt-32 pt-12 border-t border-white/10 flex justify-center">
+        <div className="mt-32 pt-12 border-t border-foreground/10 flex justify-center">
           <TransitionLink
             href="/work"
-            className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-white/70 hover:text-white transition-colors"
+            className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-foreground/70 hover:text-foreground transition-colors"
           >
             <span>View All Works &amp; Experiments ({projects.length})</span>
             <span className="text-brand-purple-light">→</span>

@@ -179,13 +179,13 @@ export function PageTransitionProvider({ children }: { children: React.ReactNode
       {/* Top minimal hairline progress indicator */}
       <div
         ref={hairlineRef}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-purple via-brand-purple-light to-white z-[9999] pointer-events-none origin-left transform-gpu"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-purple via-brand-purple-light to-foreground z-[9999] pointer-events-none origin-left transform-gpu"
         style={{ transform: "scaleX(0)", opacity: 0 }}
       />
       {/* Subtle editorial backdrop veil */}
       <div
         ref={veilRef}
-        className="fixed inset-0 z-[45] bg-black/40 backdrop-blur-[1px] pointer-events-none"
+        className="fixed inset-0 z-[45] bg-foreground/20 backdrop-blur-[1px] pointer-events-none"
         style={{ opacity: 0, display: "none" }}
       />
       {children}

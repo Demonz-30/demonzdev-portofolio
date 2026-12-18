@@ -41,17 +41,17 @@ export function CustomCursor() {
       const isImage = target.closest("[data-cursor='image']");
 
       if (isProject) {
-        gsap.to(cursorRef.current, { scale: 5, backgroundColor: "#7000FF", mixBlendMode: "normal", duration: 0.3 });
+        gsap.to(cursorRef.current, { scale: 5, backgroundColor: "var(--brand)", mixBlendMode: "normal", duration: 0.3 });
         gsap.to(textRef.current, { opacity: 1, scale: 0.2, duration: 0.2 });
         textRef.current!.innerText = "VIEW";
       } else if (isImage) {
         gsap.to(cursorRef.current, { scale: 3, backgroundColor: "rgba(112, 0, 255, 0.2)", backdropFilter: "blur(4px)", mixBlendMode: "normal", duration: 0.3 });
         gsap.to(textRef.current, { opacity: 0, duration: 0.2 });
       } else if (isLink) {
-        gsap.to(cursorRef.current, { scale: 2.5, backgroundColor: "transparent", border: "1px solid #7000FF", mixBlendMode: "difference", duration: 0.3 });
+        gsap.to(cursorRef.current, { scale: 2.5, backgroundColor: "transparent", border: "1px solid var(--brand)", mixBlendMode: "difference", duration: 0.3 });
         gsap.to(textRef.current, { opacity: 0, duration: 0.2 });
       } else {
-        gsap.to(cursorRef.current, { scale: 1, backgroundColor: "#7000FF", border: "0px solid transparent", backdropFilter: "blur(0px)", mixBlendMode: "difference", duration: 0.3 });
+        gsap.to(cursorRef.current, { scale: 1, backgroundColor: "var(--brand)", border: "0px solid transparent", backdropFilter: "blur(0px)", mixBlendMode: "difference", duration: 0.3 });
         gsap.to(textRef.current, { opacity: 0, duration: 0.2 });
       }
     };
@@ -75,7 +75,7 @@ export function CustomCursor() {
         "transition-colors -translate-x-1/2 -translate-y-1/2"
       )}
     >
-      <span ref={textRef} className="text-white font-bold tracking-widest opacity-0 text-[10px] pointer-events-none absolute text-center">
+      <span ref={textRef} className="text-foreground font-bold tracking-widest opacity-0 text-[10px] pointer-events-none absolute text-center">
         VIEW
       </span>
     </div>

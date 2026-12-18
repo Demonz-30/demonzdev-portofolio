@@ -22,31 +22,31 @@ export function WhatIDo() {
   }, []);
 
   return (
-    <section id="what-i-do" ref={sectionRef} className="py-32 md:py-44 px-6 md:px-12 bg-surface/20 relative overflow-hidden border-t border-white/5">
+    <section id="what-i-do" ref={sectionRef} className="py-32 md:py-44 px-6 md:px-12 bg-surface/20 relative overflow-hidden border-t border-foreground/5">
       <div className="max-w-[90rem] mx-auto">
         {/* Section Header */}
-        <div className="mb-20 border-b border-white/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="mb-20 border-b border-foreground/10 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
               02 // CAPABILITIES &amp; DISCIPLINES
             </span>
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-white uppercase">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-foreground uppercase">
               COMPREHENSIVE EXPERTISE
             </h2>
           </div>
-          <p className="text-sm md:text-base text-zinc-400 max-w-md font-light">
+          <p className="text-sm md:text-base text-foreground-muted max-w-md font-light">
             Multidisciplinary technical and creative capabilities engineered for modern products and digital experiences.
           </p>
         </div>
         
-        <div className="flex flex-col border-t border-white/10">
+        <div className="flex flex-col border-t border-foreground/10">
           {allCapabilitiesWhatIDo.map((item, index) => {
             const isActive = activeIndex === index;
             
             return (
               <div 
                 key={item.id}
-                className="group relative border-b border-white/10 cursor-pointer overflow-hidden transition-all duration-500"
+                className="group relative border-b border-foreground/10 cursor-pointer overflow-hidden transition-all duration-500"
                 onMouseEnter={() => !isMobile && setActiveIndex(index)}
                 onClick={() => isMobile && setActiveIndex(isActive ? null : index)}
                 data-cursor="hover"
@@ -61,26 +61,26 @@ export function WhatIDo() {
                   <div className="flex items-start md:items-center gap-6 md:gap-8 lg:w-5/12">
                     <span className={cn(
                       "text-sm md:text-base font-mono transition-colors duration-300",
-                      isActive ? "text-brand-purple-light font-bold" : "text-white/30"
+                      isActive ? "text-brand-purple-light font-bold" : "text-foreground/30"
                     )}>[{item.id}]</span>
                     <div>
                       <h3 className={cn(
                         "text-2xl md:text-4xl font-black tracking-tighter uppercase transition-colors duration-300",
-                        isActive ? "text-white" : "text-white/60 group-hover:text-white"
+                        isActive ? "text-foreground" : "text-foreground/60 group-hover:text-foreground"
                       )}>{item.title}</h3>
                       <p className="text-xs md:text-sm font-mono text-brand-purple-light mt-1 uppercase tracking-wider">{item.tagline}</p>
                     </div>
                   </div>
                   
                   <div className="lg:w-7/12 flex flex-col gap-4">
-                    <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+                    <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed">
                       {item.description}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {item.skills.map(skill => (
                         <span 
                           key={skill}
-                          className="text-xs font-mono border border-white/10 px-3 py-1 rounded-md text-zinc-300 bg-surface/50"
+                          className="text-xs font-mono border border-foreground/10 px-3 py-1 rounded-md text-foreground/80 bg-surface/50"
                         >
                           {skill}
                         </span>
@@ -103,7 +103,7 @@ export function WhatIDo() {
         <div className="mt-16 pt-8 flex justify-center">
           <TransitionLink
             href="/work"
-            className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-white/70 hover:text-white transition-colors"
+            className="inline-flex items-center gap-3 text-xs md:text-sm font-bold tracking-widest uppercase text-foreground/70 hover:text-foreground transition-colors"
           >
             <span>See Capabilities Applied in Work Archive</span>
             <span className="text-brand-purple-light">→</span>

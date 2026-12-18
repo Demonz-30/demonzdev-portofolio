@@ -18,21 +18,21 @@ export function Photography() {
       className="bg-background relative min-h-screen pt-32 md:pt-44 pb-32 px-6 md:px-12 text-foreground"
     >
       {/* Editorial Header */}
-      <div className="max-w-6xl mx-auto mb-28 md:mb-40 border-b border-white/10 pb-12">
+      <div className="max-w-6xl mx-auto mb-28 md:mb-40 border-b border-foreground/10 pb-12">
         <div data-creative-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
             <span className="text-xs font-mono tracking-widest text-brand-purple-light uppercase mb-4 block">
               03 // VISUAL ARCHIVE
             </span>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-white uppercase">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-foreground uppercase">
               CREATIVE WORKS
             </h1>
           </div>
           <div className="max-w-md space-y-3">
-            <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed">
+            <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed">
               An editorial archive of commercial craft, documentary photography, and visual storytelling experiments.
             </p>
-            <div className="flex items-center gap-4 text-xs font-mono text-zinc-500 uppercase">
+            <div className="flex items-center gap-4 text-xs font-mono text-foreground-muted/80 uppercase">
               <span>{creativeWorks.length} Selected Works</span>
               <span>•</span>
               <span>Vertical Archive</span>
@@ -49,13 +49,13 @@ export function Photography() {
       </div>
 
       {/* Archive Footer Continuity */}
-      <div className="max-w-6xl mx-auto mt-40 pt-16 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
-        <span className="text-zinc-500 uppercase tracking-wider">
+      <div className="max-w-6xl mx-auto mt-40 pt-16 border-t border-foreground/10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
+        <span className="text-foreground-muted/80 uppercase tracking-wider">
           End of Creative Archive // {creativeWorks.length} Works
         </span>
         <TransitionLink
           href="/work"
-          className="text-brand-purple-light hover:text-white transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
+          className="text-brand-purple-light hover:text-foreground transition-colors uppercase tracking-widest font-bold flex items-center gap-2"
         >
           <span>Explore Application Engineering</span>
           <span>→</span>
@@ -78,10 +78,10 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           className="group block"
         >
           {/* Top Metadata Bar */}
-          <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-white/50">
+          <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-foreground/50">
             <div className="flex items-center gap-3">
               <span className="text-brand-purple-light font-bold">[{work.number}]</span>
-              <span className="px-2.5 py-0.5 rounded-full border border-white/10 text-[11px] text-zinc-300 uppercase">
+              <span className="px-2.5 py-0.5 rounded-full border border-foreground/10 text-[11px] text-foreground/80 uppercase">
                 {work.category}
               </span>
             </div>
@@ -89,7 +89,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           </div>
 
           {/* Large Landscape Image */}
-          <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/25 bg-black/60 shadow-2xl transition-all duration-500`}>
+          <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-foreground/10 group-hover:border-foreground/25 bg-surface shadow-2xl transition-all duration-500`}>
             <Image
               src={work.image}
               alt={work.title}
@@ -104,18 +104,18 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           {/* Bottom Editorial Caption */}
           <div className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-xl">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-brand-purple-light transition-colors mb-2">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-foreground group-hover:text-brand-purple-light transition-colors mb-2">
                 {work.title}
               </h2>
-              <p className="text-sm text-zinc-400 font-light leading-relaxed">
+              <p className="text-sm text-foreground-muted font-light leading-relaxed">
                 {work.shortIntro}
               </p>
             </div>
             <div className="flex items-center gap-4 shrink-0">
-              <span className="text-xs font-mono text-zinc-500 hidden sm:inline uppercase">
+              <span className="text-xs font-mono text-foreground-muted/80 hidden sm:inline uppercase">
                 {work.role}
               </span>
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-white group-hover:text-brand-purple-light transition-colors">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
                 <span>Explore Work</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1.5 text-brand-purple-light">
                   →
@@ -138,10 +138,10 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           className="group block flex flex-col items-center"
         >
           {/* Top Metadata */}
-          <div className="w-full max-w-[440px] flex items-center justify-between gap-4 mb-4 text-xs font-mono text-white/50">
+          <div className="w-full max-w-[440px] flex items-center justify-between gap-4 mb-4 text-xs font-mono text-foreground/50">
             <div className="flex items-center gap-3">
               <span className="text-brand-purple-light font-bold">[{work.number}]</span>
-              <span className="px-2.5 py-0.5 rounded-full border border-white/10 text-[11px] text-zinc-300 uppercase">
+              <span className="px-2.5 py-0.5 rounded-full border border-foreground/10 text-[11px] text-foreground/80 uppercase">
                 {work.category}
               </span>
             </div>
@@ -149,7 +149,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           </div>
 
           {/* Centered Image */}
-          <div className={`relative w-full max-w-[440px] ${work.aspectRatio} rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/25 bg-black/60 shadow-2xl transition-all duration-500`}>
+          <div className={`relative w-full max-w-[440px] ${work.aspectRatio} rounded-2xl overflow-hidden border border-foreground/10 group-hover:border-foreground/25 bg-surface shadow-2xl transition-all duration-500`}>
             <Image
               src={work.image}
               alt={work.title}
@@ -162,13 +162,13 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
 
           {/* Centered Caption */}
           <div className="w-full max-w-[440px] mt-6 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white group-hover:text-brand-purple-light transition-colors mb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-foreground group-hover:text-brand-purple-light transition-colors mb-2">
               {work.title}
             </h2>
-            <p className="text-sm text-zinc-400 font-light leading-relaxed mb-4">
+            <p className="text-sm text-foreground-muted font-light leading-relaxed mb-4">
               {work.shortIntro}
             </p>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-white group-hover:text-brand-purple-light transition-colors">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
               <span>Explore Work</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1.5 text-brand-purple-light">
                 →
@@ -191,17 +191,17 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
         >
           {/* Portrait Image Column */}
           <div className="lg:col-span-6 w-full max-w-[480px]">
-            <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-white/50">
+            <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-foreground/50">
               <div className="flex items-center gap-3">
                 <span className="text-brand-purple-light font-bold">[{work.number}]</span>
-                <span className="px-2.5 py-0.5 rounded-full border border-white/10 text-[11px] text-zinc-300 uppercase">
+                <span className="px-2.5 py-0.5 rounded-full border border-foreground/10 text-[11px] text-foreground/80 uppercase">
                   {work.category}
                 </span>
               </div>
               <span>{work.year}</span>
             </div>
 
-            <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/25 bg-black/60 shadow-2xl transition-all duration-500`}>
+            <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-foreground/10 group-hover:border-foreground/25 bg-surface shadow-2xl transition-all duration-500`}>
               <Image
                 src={work.image}
                 alt={work.title}
@@ -219,10 +219,10 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
             <span className="text-xs font-mono text-brand-purple-light uppercase tracking-widest mb-3 block">
               {work.role}
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-brand-purple-light transition-colors mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-foreground group-hover:text-brand-purple-light transition-colors mb-4">
               {work.title}
             </h2>
-            <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed mb-8">
+            <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed mb-8">
               {work.description}
             </p>
 
@@ -230,7 +230,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
               {work.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="text-[11px] font-mono text-zinc-400 bg-surface/60 border border-white/5 px-3 py-1 rounded-full"
+                  className="text-[11px] font-mono text-foreground-muted bg-surface/60 border border-foreground/5 px-3 py-1 rounded-full"
                 >
                   {tool}
                 </span>
@@ -238,7 +238,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
             </div>
 
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-white group-hover:text-brand-purple-light transition-colors">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
                 <span>Explore Work</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1.5 text-brand-purple-light">
                   →
@@ -264,10 +264,10 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           <span className="text-xs font-mono text-brand-purple-light uppercase tracking-widest mb-3 block">
             {work.role}
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white group-hover:text-brand-purple-light transition-colors mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-foreground group-hover:text-brand-purple-light transition-colors mb-4">
             {work.title}
           </h2>
-          <p className="text-sm md:text-base text-zinc-400 font-light leading-relaxed mb-8">
+          <p className="text-sm md:text-base text-foreground-muted font-light leading-relaxed mb-8">
             {work.description}
           </p>
 
@@ -275,7 +275,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
             {work.tools.map((tool) => (
               <span
                 key={tool}
-                className="text-[11px] font-mono text-zinc-400 bg-surface/60 border border-white/5 px-3 py-1 rounded-full"
+                className="text-[11px] font-mono text-foreground-muted bg-surface/60 border border-foreground/5 px-3 py-1 rounded-full"
               >
                 {tool}
               </span>
@@ -283,7 +283,7 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-white group-hover:text-brand-purple-light transition-colors">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-foreground group-hover:text-brand-purple-light transition-colors">
               <span>Explore Work</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1.5 text-brand-purple-light">
                 →
@@ -294,17 +294,17 @@ function EditorialWorkCard({ work, index }: { work: CreativeWork; index: number 
 
         {/* Portrait Image Column */}
         <div className="lg:col-span-6 order-1 lg:order-2 w-full max-w-[480px] lg:ml-auto">
-          <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-white/50">
+          <div className="flex items-center justify-between gap-4 mb-4 text-xs font-mono text-foreground/50">
             <div className="flex items-center gap-3">
               <span className="text-brand-purple-light font-bold">[{work.number}]</span>
-              <span className="px-2.5 py-0.5 rounded-full border border-white/10 text-[11px] text-zinc-300 uppercase">
+              <span className="px-2.5 py-0.5 rounded-full border border-foreground/10 text-[11px] text-foreground/80 uppercase">
                 {work.category}
               </span>
             </div>
             <span>{work.year}</span>
           </div>
 
-          <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-white/10 group-hover:border-white/25 bg-black/60 shadow-2xl transition-all duration-500`}>
+          <div className={`relative w-full ${work.aspectRatio} rounded-2xl overflow-hidden border border-foreground/10 group-hover:border-foreground/25 bg-surface shadow-2xl transition-all duration-500`}>
             <Image
               src={work.image}
               alt={work.title}

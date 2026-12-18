@@ -6,6 +6,7 @@ import { PageTransitionProvider } from "@/components/layout/PageTransition";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 import { siteConfig } from "@/config/site";
 
@@ -98,20 +99,30 @@ export default function RootLayout({
     <html 
       lang="en" 
       className={`${geistSans.variable} ${geistMono.variable} antialiased`} 
+      data-theme="dark"
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k='demonz-theme';var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
+          }}
+        />
+      </head>
       <body 
         className="bg-background text-foreground min-h-screen selection:bg-brand-purple/30 selection:text-white overflow-x-hidden"
         suppressHydrationWarning
       >
-        <SmoothScrollProvider>
-          <PageTransitionProvider>
-            <CustomCursor />
-            <Navigation />
-            <main className="relative">{children}</main>
-            <Footer />
-          </PageTransitionProvider>
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <PageTransitionProvider>
+              <CustomCursor />
+              <Navigation />
+              <main className="relative">{children}</main>
+              <Footer />
+            </PageTransitionProvider>
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

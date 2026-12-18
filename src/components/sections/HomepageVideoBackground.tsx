@@ -73,7 +73,7 @@ export function HomepageVideoBackground() {
     <div ref={containerRef} className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
       <video
         ref={videoRef}
-        className="absolute inset-y-[-5%] left-0 h-[110%] w-full object-cover opacity-20 md:opacity-25"
+        className="hero-video absolute inset-y-[-5%] left-0 h-[110%] w-full object-cover opacity-20 md:opacity-25"
         autoPlay
         muted
         loop
@@ -84,7 +84,7 @@ export function HomepageVideoBackground() {
         <source src={assetPath("/assets/videos/demonz-bg.webm")} type="video/webm" />
         <source src={assetPath("/assets/videos/demonz-bg.mp4")} type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-black/75" />
+      <div className="absolute inset-0 hero-scrim" />
     </div>
   );
 }
