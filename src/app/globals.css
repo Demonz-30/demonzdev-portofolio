@@ -77,12 +77,30 @@
     @apply selection:bg-brand-purple selection:text-white;
   }
 
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
+  /* Theme transitions are limited to elements that consume theme tokens.
+     Do not override transform/opacity transitions on animated WebGL and GSAP nodes. */
+  html.theme-transition,
+  html.theme-transition body,
+  html.theme-transition [class*="bg-background"],
+  html.theme-transition [class*="bg-surface"],
+  html.theme-transition [class*="bg-foreground"],
+  html.theme-transition [class*="text-foreground"],
+  html.theme-transition [class*="text-brand-purple"],
+  html.theme-transition [class*="border-foreground"],
+  html.theme-transition [class*="border-surface"],
+  html.theme-transition .contact-dock,
+  html.theme-transition .contact-tray,
+  html.theme-transition .contact-key,
+  html.theme-transition .cv-doc,
+  html.theme-transition .cv-doc * {
     transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
     transition-duration: 300ms !important;
     transition-timing-function: ease !important;
+  }
+
+  html.theme-transition .artifact-blend,
+  html.theme-transition .hero-mobile-artifact {
+    transition: opacity 300ms ease, filter 300ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {

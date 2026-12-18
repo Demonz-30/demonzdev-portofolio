@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useEffect, useRef, useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
@@ -143,7 +143,9 @@ void main() {
   float yProg = smoothstep(0.0, 1.0, (pos.y + 1.0) / 2.0);
   float entrance = smoothstep(yProg - 0.5, yProg + 0.5, uProgress);
   pos.z += (1.0 - entrance) * (snoise(pos.xy * 4.0) * 2.0 + 1.0);
-  pos.xy += (1.0 - entrance) * snoise(pos.xy * 3.0) * 0.5;
+  // Keep the entrance breakup inside the logo's mobile frustum margin.
+  // The logo texture is transparent, so only the mark—not a square plane—renders.
+  pos.xy += (1.0 - entrance) * snoise(pos.xy * 3.0) * 0.12;
 
   vPos = pos;
   gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
@@ -162,16 +164,11 @@ varying vec3 vPos;
 void main() {
   vec4 texColor = texture2D(uTexture, vUv);
 
-  // Isolate the purple mark from the black JPEG backdrop.
-  // Dark violet areas are low-luminance but high-chroma, so include chroma
-  // in the alpha signal to keep the full logo silhouette in light mode.
+  // The supplied WebP has a real alpha channel. Use it directly so dark purple
+  // details remain intact and no luminance threshold can eat part of the mark.
   float brightness = dot(texColor.rgb, vec3(0.299, 0.587, 0.114));
-  float chroma = max(texColor.r, texColor.b) - texColor.g;
-  float signalValue = max(brightness, chroma * 1.35);
-
-  // Discard the opaque JPEG backdrop before blending so the plane stays transparent.
-  if (signalValue <= 0.015 || texColor.a <= 0.0) discard;
-  float alpha = smoothstep(0.015, 0.11, signalValue);
+  if (texColor.a <= 0.001) discard;
+  float alpha = texColor.a;
 
   // Apply materialization fade
   alpha *= uProgress;
@@ -189,23 +186,33 @@ void main() {
   );
   vec3 finalColor = mix(glowColor, deepPurple, uLight);
 
-  gl_FragColor = vec4(finalColor, alpha * texColor.a);
+  gl_FragColor = vec4(finalColor, alpha);
 }
 `;
+
+const LOGO_ASPECT = 454 / 512;
+const LOGO_PLANE_HEIGHT = 4;
 
 function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.MutableRefObject<number>, active: boolean, light: boolean }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const texture = useTexture(assetPath("/assets/brand/demonz-logo.jpg"));
+  const texture = useTexture(assetPath("/assets/brand/demonz-logo-purple-transparent.webp"));
+  const [initialLight] = useState(() => (light ? 1 : 0));
+  const lightRef = useRef(initialLight === 1);
+
+  useEffect(() => {
+    lightRef.current = light;
+  }, [light]);
   
+  // Keep uniforms stable across theme changes so uProgress and uTime do not reset.
   const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uProgress: { value: 0 },
     uMouse: { value: new THREE.Vector2(0, 0) },
     uScroll: { value: 0 },
-    uLight: { value: light ? 1 : 0 },
+    uLight: { value: initialLight },
     uTexture: { value: texture }
-  }), [texture, light]);
+  }), [texture, initialLight]);
 
   // Target values for smooth lerping
   const targetMouse = useRef(new THREE.Vector2(0, 0));
@@ -220,7 +227,12 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
 
     materialRef.current.uniforms.uMouse.value.lerp(targetMouse.current, 0.1);
     materialRef.current.uniforms.uTime.value += delta;
-    materialRef.current.uniforms.uLight.value = light ? 1 : 0;
+    const lightMix = 1 - Math.exp(-delta * 10);
+    materialRef.current.uniforms.uLight.value = THREE.MathUtils.lerp(
+      materialRef.current.uniforms.uLight.value,
+      lightRef.current ? 1 : 0,
+      lightMix
+    );
     
     // Entrance materialization animation
     materialRef.current.uniforms.uProgress.value = THREE.MathUtils.lerp(
@@ -235,7 +247,7 @@ function LogoMesh({ scrollProgress, active, light }: { scrollProgress: React.Mut
 
   return (
     <mesh ref={meshRef} position={[0, 0, 0]}>
-      <planeGeometry args={[5, 5, 64, 64]} />
+      <planeGeometry args={[LOGO_PLANE_HEIGHT * LOGO_ASPECT, LOGO_PLANE_HEIGHT, 64, 64]} />
       <shaderMaterial
         ref={materialRef}
         vertexShader={vertexShader}

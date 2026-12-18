@@ -13,6 +13,7 @@ export type Theme = "dark" | "light";
 
 const STORAGE_KEY = "demonz-theme";
 const listeners = new Set<() => void>();
+let themeTransitionTimer: number | null = null;
 
 interface ThemeContextValue {
   theme: Theme;
@@ -77,9 +78,21 @@ function subscribe(listener: () => void) {
 
 function animateThemeChange() {
   const root = document.documentElement;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (themeTransitionTimer !== null) {
+    window.clearTimeout(themeTransitionTimer);
+    themeTransitionTimer = null;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.remove("theme-transition");
+    return;
+  }
+
   root.classList.add("theme-transition");
-  window.setTimeout(() => root.classList.remove("theme-transition"), 420);
+  themeTransitionTimer = window.setTimeout(() => {
+    root.classList.remove("theme-transition");
+    themeTransitionTimer = null;
+  }, 320);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -90,6 +103,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setTheme = useCallback((next: Theme) => {
+    if (readThemeFromDom() === next) return;
     animateThemeChange();
     applyTheme(next, true);
   }, []);
