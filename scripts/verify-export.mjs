@@ -6,6 +6,11 @@ const out = new URL("../out/", import.meta.url);
 const requiredFiles = [
   "index.html",
   "404.html",
+  "_headers",
+  "_redirects",
+  "manifest.webmanifest",
+  "robots.txt",
+  "sitemap.xml",
   "work/index.html",
   "work/kitchen-ledger/index.html",
   "work/signallens/index.html",
@@ -25,10 +30,26 @@ for (const file of requiredFiles) {
 }
 
 const home = readFileSync(new URL("index.html", out), "utf8");
-for (const marker of ['rel="canonical"', "DEMONZDEV"]) {
+for (const marker of ['rel="canonical"', "DEMONZDEV", "<noscript>"]) {
   if (!home.includes(marker)) {
     throw new Error(`Homepage export is missing expected marker: ${marker}`);
   }
+}
+
+const headersText = readFileSync(new URL("_headers", out), "utf8");
+if (!headersText.includes("Content-Security-Policy:")) {
+  throw new Error("Static export _headers is missing Content-Security-Policy");
+}
+if (!/\/_next\/static\/\*[\s\S]*?immutable/.test(headersText)) {
+  throw new Error("Static export _headers must cache hashed _next/static files immutably");
+}
+if (/\/assets\/\*[\s\S]*?immutable/.test(headersText)) {
+  throw new Error("Static export _headers must not cache unhashed /assets files immutably");
+}
+
+const redirectsText = readFileSync(new URL("_redirects", out), "utf8");
+if (!redirectsText.includes("/creative/creative-code")) {
+  throw new Error("Static export _redirects is missing retired Creative Code redirects");
 }
 
 const cssDir = new URL("_next/static/chunks/", out);

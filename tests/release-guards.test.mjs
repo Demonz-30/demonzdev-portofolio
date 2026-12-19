@@ -8,6 +8,10 @@ const hero = read("src/components/sections/Hero.tsx");
 const logo = read("src/components/canvas/DemonzLogo.tsx");
 const guard = read("src/components/canvas/WebGLGuard.tsx");
 const css = read("src/app/globals.css");
+const layout = read("src/app/layout.tsx");
+const cursor = read("src/components/ui/CustomCursor.tsx");
+const videoBg = read("src/components/sections/HomepageVideoBackground.tsx");
+const headers = read("public/_headers");
 
 test("Hero uses hydration-safe media queries and explicit WebGL fallback boundaries", () => {
   assert.match(hero, /useMediaQuery\("\(max-width: 767px\)"\)/);
@@ -42,4 +46,29 @@ test("theme transition coverage includes brand and border tokens", () => {
   assert.match(css, /html\.theme-transition \[class\*="bg-brand-purple"\]/);
   assert.match(css, /html\.theme-transition \[class\*="text-on-brand"\]/);
   assert.match(css, /pointer-events: none !important/);
+});
+
+test("no-JS preloader fallback and custom cursor ownership stay safe", () => {
+  assert.match(layout, /<noscript>/);
+  assert.match(layout, /\.demonz-preloader\{display:none!important\}/);
+  assert.doesNotMatch(css, /body\s*\{\s*cursor:\s*none/);
+  assert.match(css, /html\.custom-cursor-enabled/);
+  assert.match(cursor, /classList\.toggle\("custom-cursor-enabled", nextEnabled\)/);
+  assert.match(cursor, /classList\.remove\("custom-cursor-enabled"\)/);
+});
+
+test("background video respects reduced motion after boot events", () => {
+  assert.doesNotMatch(videoBg, /autoPlay/);
+  assert.match(videoBg, /if \(prefersReducedMotion\(\)\) return;/);
+  assert.match(videoBg, /media\.add\("\(prefers-reduced-motion: no-preference\)"[\s\S]*onPlay\(\)/);
+  assert.match(videoBg, /media\.add\("\(prefers-reduced-motion: reduce\)"[\s\S]*video\.pause\(\)/);
+});
+
+test("unhashed public assets are revalidated instead of immutable", () => {
+  assert.match(headers, /\/_next\/static\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+  assert.doesNotMatch(headers, /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+  assert.match(
+    headers,
+    /\/assets\/\*\s+Cache-Control: public, max-age=86400, stale-while-revalidate=604800/
+  );
 });

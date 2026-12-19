@@ -10,17 +10,28 @@ export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+
     const checkSupport = () => {
       const isCoarse = window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
       const isMobile = window.innerWidth < 768;
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setEnabled(!isCoarse && !prefersReduced);
-      setEnabled(!isCoarse && !isMobile && !prefersReduced);
+      const nextEnabled =
+        !isCoarse && !isMobile && !reducedMotionQuery.matches && finePointerQuery.matches;
+      setEnabled(nextEnabled);
+      document.documentElement.classList.toggle("custom-cursor-enabled", nextEnabled);
     };
 
     checkSupport();
     window.addEventListener("resize", checkSupport);
-    return () => window.removeEventListener("resize", checkSupport);
+    reducedMotionQuery.addEventListener("change", checkSupport);
+    finePointerQuery.addEventListener("change", checkSupport);
+    return () => {
+      window.removeEventListener("resize", checkSupport);
+      reducedMotionQuery.removeEventListener("change", checkSupport);
+      finePointerQuery.removeEventListener("change", checkSupport);
+      document.documentElement.classList.remove("custom-cursor-enabled");
+    };
   }, []);
 
   useEffect(() => {

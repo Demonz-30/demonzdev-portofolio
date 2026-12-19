@@ -57,13 +57,18 @@
     background-color: var(--background);
   }
 
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    body {
-      cursor: none;
-    }
-    a, button, [role="button"], input, select, textarea {
-      cursor: none;
-    }
+  /* Native cursor stays visible by default. CustomCursor adds this class only
+     after it is actually mounted and eligible; this avoids losing the pointer
+     on narrow desktop windows, reduced-motion, or when JavaScript fails. */
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled body,
+  html.custom-cursor-enabled a,
+  html.custom-cursor-enabled button,
+  html.custom-cursor-enabled [role="button"],
+  html.custom-cursor-enabled input,
+  html.custom-cursor-enabled select,
+  html.custom-cursor-enabled textarea {
+    cursor: none;
   }
 
   body {

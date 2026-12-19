@@ -108,6 +108,9 @@ export default function RootLayout({
             __html: `(function(){try{var k='demonz-theme';var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
           }}
         />
+        <noscript>
+          <style>{`.demonz-preloader{display:none!important}`}</style>
+        </noscript>
       </head>
       <body 
         className="bg-background text-foreground min-h-screen selection:bg-brand-purple/30 selection:text-white overflow-x-hidden"

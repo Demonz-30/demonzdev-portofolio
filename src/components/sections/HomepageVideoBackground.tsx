@@ -16,10 +16,12 @@ export function HomepageVideoBackground() {
     const video = videoRef.current;
     if (!container || !video) return;
 
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const onPlay = () => {
-      if (video) {
-        video.play().catch(() => {});
-      }
+      if (prefersReducedMotion()) return;
+      video.play().catch(() => {});
     };
 
     const isPreloaderActive =
@@ -37,6 +39,8 @@ export function HomepageVideoBackground() {
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
+      onPlay();
+
       const context = gsap.context(() => {
         gsap.fromTo(video,
           { yPercent: -4 },
@@ -74,7 +78,6 @@ export function HomepageVideoBackground() {
       <video
         ref={videoRef}
         className="hero-video absolute inset-y-[-5%] left-0 h-[110%] w-full object-cover opacity-20 md:opacity-25"
-        autoPlay
         muted
         loop
         playsInline
