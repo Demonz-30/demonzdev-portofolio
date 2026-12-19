@@ -7,6 +7,8 @@ import * as THREE from "three";
 
 import { assetPath } from "@/lib/paths";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { WebGLContextGuard } from "@/components/canvas/WebGLGuard";
+import type { RenderQuality } from "@/lib/webglQuality";
 // Modernize THREE.Clock deprecation by providing a THREE.Timer-backed implementation
 if (typeof window !== "undefined") {
   const originalWarn = console.warn;
@@ -352,26 +354,44 @@ function EffectMesh({
   scrollProgress,
   active,
   light,
+  quality,
+  onSlowFrame,
+  onContextLost,
 }: {
   scrollProgress: React.MutableRefObject<number>;
   active: boolean;
   light: boolean;
+  quality: Exclude<RenderQuality, "static">;
+  onSlowFrame?: () => void;
+  onContextLost?: () => void;
 }) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const lightRef = useRef(light);
+  const onSlowFrameRef = useRef(onSlowFrame);
+  const perfRef = useRef({ elapsed: 0, frames: 0, slowWindows: 0 });
   const { viewport } = useThree();
 
   useEffect(() => {
     lightRef.current = light;
   }, [light]);
 
+  useEffect(() => {
+    onSlowFrameRef.current = onSlowFrame;
+  }, [onSlowFrame]);
+
+  useEffect(() => {
+    perfRef.current = { elapsed: 0, frames: 0, slowWindows: 0 };
+  }, [quality]);
+
+  const [initialLight] = useState(() => (light ? 1 : 0));
+
   const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uProgress: { value: 0 },
     uScroll: { value: 0 },
-    uLight: { value: light ? 1 : 0 },
+    uLight: { value: initialLight },
     uAspect: { value: 1 },
-  }), []);
+  }), [initialLight]);
 
   useFrame((_, delta) => {
     if (!active || !materialRef.current) return;
@@ -386,30 +406,58 @@ function EffectMesh({
       1 - Math.exp(-delta * 10)
     );
     u.uAspect.value = viewport.width / Math.max(viewport.height, 0.001);
+
+    // Monitor visible frame pacing only. Ignore long tab-resume deltas.
+    if (onSlowFrameRef.current && delta > 0 && delta < 0.25) {
+      const perf = perfRef.current;
+      perf.elapsed += delta;
+      perf.frames += 1;
+
+      if (perf.elapsed >= 2) {
+        const fps = perf.frames / perf.elapsed;
+        perf.slowWindows = fps < 28 ? perf.slowWindows + 1 : 0;
+        perf.elapsed = 0;
+        perf.frames = 0;
+
+        if (perf.slowWindows >= 2) {
+          perf.slowWindows = 0;
+          onSlowFrameRef.current();
+        }
+      }
+    }
   });
 
   return (
-    <mesh position={[0, 0, 0]}>
-      <planeGeometry args={[viewport.width, viewport.height, 1, 1]} />
-      <shaderMaterial
-        ref={materialRef}
-        vertexShader={effectVertexShader}
-        fragmentShader={effectFragmentShader}
-        uniforms={uniforms}
-        transparent
-        depthWrite={false}
-        blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
-      />
-    </mesh>
+    <>
+      <WebGLContextGuard onLost={onContextLost} />
+      <mesh position={[0, 0, 0]}>
+        <planeGeometry args={[viewport.width, viewport.height, 1, 1]} />
+        <shaderMaterial
+          ref={materialRef}
+          vertexShader={effectVertexShader}
+          fragmentShader={effectFragmentShader}
+          uniforms={uniforms}
+          transparent
+          depthWrite={false}
+          blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
+        />
+      </mesh>
+    </>
   );
 }
 
 export function DemonzEffectField({
   scrollProgress,
   active = true,
+  quality = "high",
+  onSlowFrame,
+  onContextLost,
 }: {
   scrollProgress: React.MutableRefObject<number>;
   active?: boolean;
+  quality?: Exclude<RenderQuality, "static">;
+  onSlowFrame?: () => void;
+  onContextLost?: () => void;
 }) {
   const { theme } = useTheme();
 
@@ -417,31 +465,55 @@ export function DemonzEffectField({
     <div className="absolute inset-0 z-0 pointer-events-none">
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
-        dpr={[1, 1]}
-        gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+        dpr={quality === "reduced" ? 0.75 : [1, 1]}
+        gl={{
+          alpha: true,
+          antialias: false,
+          powerPreference: quality === "reduced" ? "default" : "high-performance",
+        }}
         frameloop={active ? "always" : "demand"}
       >
         <EffectMesh
           scrollProgress={scrollProgress}
           active={active}
           light={theme === "light"}
+          quality={quality}
+          onSlowFrame={onSlowFrame}
+          onContextLost={onContextLost}
         />
       </Canvas>
     </div>
   );
 }
 
-export function DemonzLogo({ scrollProgress, active = true, mobileFit = false }: { scrollProgress: React.MutableRefObject<number>, active?: boolean, mobileFit?: boolean }) {
+export function DemonzLogo({
+  scrollProgress,
+  active = true,
+  mobileFit = false,
+  quality = "high",
+  onContextLost,
+}: {
+  scrollProgress: React.MutableRefObject<number>;
+  active?: boolean;
+  mobileFit?: boolean;
+  quality?: Exclude<RenderQuality, "static">;
+  onContextLost?: () => void;
+}) {
   const { theme } = useTheme();
 
   return (
     <div className="w-full h-full absolute inset-0 z-0 pointer-events-auto">
       <Canvas
         camera={{ position: [0, 0, mobileFit ? 5.4 : 5], fov: 45 }}
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+        dpr={quality === "reduced" ? 1 : [1, 1.5]}
+        gl={{
+          alpha: true,
+          antialias: false,
+          powerPreference: quality === "reduced" ? "default" : "high-performance",
+        }}
         frameloop={active ? "always" : "demand"}
       >
+        <WebGLContextGuard onLost={onContextLost} />
         <LogoMesh scrollProgress={scrollProgress} active={active} light={theme === "light"} />
       </Canvas>
     </div>

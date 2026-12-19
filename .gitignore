@@ -42,3 +42,8 @@ next-env.d.ts
 
 # local staging, downloads, and backups
 /_staging/
+# local release evidence and workspace artifacts (never commit)
+/.release-evidence/
+/backups/
+/buhuw
+/next.config.ts.disabled

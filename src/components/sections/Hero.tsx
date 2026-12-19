@@ -1,13 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/layout/PageTransition";
 import { content } from "@/data/content";
 import dynamic from "next/dynamic";
 import { HomepageVideoBackground } from "@/components/sections/HomepageVideoBackground";
+import { WebGLBoundary } from "@/components/canvas/WebGLGuard";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { useDeviceRenderQuality } from "@/lib/useDeviceRenderQuality";
+import {
+  degradeRenderQuality,
+  type RenderQuality,
+} from "@/lib/webglQuality";
 
 const DemonzLogo = dynamic(
   () => import("@/components/canvas/DemonzLogo").then((mod) => mod.DemonzLogo),
@@ -33,47 +40,131 @@ const ROTATING_ROLES = [
   "WEB ENGINEER",
 ];
 
+function StaticHeroLogo({ sizes }: { sizes: string }) {
+  return (
+    <Image
+      src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
+      alt="DEMONZ Logo"
+      fill
+      sizes={sizes}
+      className="object-contain brand-logo"
+      priority
+    />
+  );
+}
+
+const MOBILE_LOGO_SIZES = "(max-width: 767px) 86vw, 400px";
+
+let bootWarmupSignalled = false;
+
+function subscribeBoot(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const handleWarmup = () => {
+    bootWarmupSignalled = true;
+    onStoreChange();
+  };
+  window.addEventListener("demonz:boot-warmup", handleWarmup);
+  window.addEventListener("demonz:boot-reveal", handleWarmup);
+  return () => {
+    window.removeEventListener("demonz:boot-warmup", handleWarmup);
+    window.removeEventListener("demonz:boot-reveal", handleWarmup);
+  };
+}
+
+function getBootSnapshot(): boolean {
+  if (typeof window === "undefined") return false;
+  if (bootWarmupSignalled || window.__demonz_boot_revealed) return true;
+  return !(
+    Boolean(document.querySelector(".demonz-preloader")) &&
+    !window.__demonz_boot_revealed
+  );
+}
+
+const getBootServerSnapshot = (): boolean => false;
+
+function useWebGLBootReady(): boolean {
+  return useSyncExternalStore(subscribeBoot, getBootSnapshot, getBootServerSnapshot);
+}
+
+interface QualityAdjustment {
+  key: string;
+  quality: RenderQuality;
+}
+
+interface WebGLFailureState {
+  key: string;
+  effectFailed: boolean;
+  logoFailed: boolean;
+}
+
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const roleTextRef = useRef<HTMLSpanElement>(null);
   const caretRef = useRef<HTMLSpanElement>(null);
   const scrollProgress = useRef(0);
-  const [isMobile, setIsMobile] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const detectedQuality = useDeviceRenderQuality(isMobile, prefersReducedMotion);
+  const [qualityAdjustment, setQualityAdjustment] = useState<QualityAdjustment | null>(null);
+  const [failureState, setFailureState] = useState<WebGLFailureState | null>(null);
   const [inView, setInView] = useState(true);
-  const [webglActive, setWebglActive] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const isPreloaderActive =
-      Boolean(document.querySelector(".demonz-preloader")) &&
-      !window.__demonz_boot_revealed;
-    return !isPreloaderActive;
-  });
+  const webglActive = useWebGLBootReady();
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.matchMedia("(max-width: 767px)").matches);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const contextKey = `${isMobile ?? "unknown"}:${prefersReducedMotion ?? "unknown"}`;
+  const quality =
+    qualityAdjustment?.key === contextKey
+      ? qualityAdjustment.quality
+      : detectedQuality;
+  const currentFailures =
+    failureState?.key === contextKey
+      ? failureState
+      : { key: contextKey, effectFailed: false, logoFailed: false };
+  const effectFailed = currentFailures.effectFailed;
+  const logoFailed = currentFailures.logoFailed;
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPrefersReducedMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const handleSlowFrame = useCallback(() => {
+    setQualityAdjustment((current) => {
+      const base =
+        current?.key === contextKey ? current.quality : detectedQuality;
+      if (!base || base === "static") return current;
+      return { key: contextKey, quality: degradeRenderQuality(base) };
+    });
+  }, [contextKey, detectedQuality]);
 
-  useEffect(() => {
-    const onWarmup = () => setWebglActive(true);
-    window.addEventListener("demonz:boot-warmup", onWarmup, { once: true });
-    window.addEventListener("demonz:boot-reveal", onWarmup, { once: true });
-    return () => {
-      window.removeEventListener("demonz:boot-warmup", onWarmup);
-      window.removeEventListener("demonz:boot-reveal", onWarmup);
-    };
-  }, []);
+  const handleEffectContextLost = useCallback(() => {
+    setFailureState((current) => ({
+      key: contextKey,
+      effectFailed: true,
+      logoFailed: current?.key === contextKey ? current.logoFailed : false,
+    }));
+  }, [contextKey]);
+
+  const handleLogoContextLost = useCallback(() => {
+    setFailureState((current) => ({
+      key: contextKey,
+      effectFailed: current?.key === contextKey ? current.effectFailed : false,
+      logoFailed: true,
+    }));
+  }, [contextKey]);
+
+  const desktopReady =
+    isMobile === false && prefersReducedMotion !== null && quality !== null;
+  const mobileReady =
+    isMobile === true && prefersReducedMotion !== null && quality !== null;
+  const webglQuality: Exclude<RenderQuality, "static"> =
+    quality === "reduced" ? "reduced" : "high";
+  const desktopUsesStatic =
+    desktopReady &&
+    (prefersReducedMotion || quality === "static" || logoFailed);
+  const mobileUsesStatic =
+    mobileReady &&
+    (prefersReducedMotion || quality === "static" || logoFailed);
+  const showMobileEffect =
+    mobileReady &&
+    !prefersReducedMotion &&
+    quality !== "static" &&
+    !effectFailed;
 
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -291,43 +382,49 @@ export function Hero() {
 
       {/* WebGL Canvas Background / Artifact (Desktop) */}
       <div className="hidden md:flex absolute inset-0 z-0 items-center justify-center opacity-40 artifact-blend pointer-events-auto">
-        {!isMobile &&
-          (prefersReducedMotion ? (
-            <Image
-              src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
-              alt="DEMONZ Logo"
-              fill
-              sizes="100vw"
-              className="object-contain brand-logo"
-              priority
-            />
+        {desktopReady &&
+          (desktopUsesStatic ? (
+            <StaticHeroLogo sizes="100vw" />
           ) : (
-            <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive && !isMobile} />
+            <WebGLBoundary fallback={<StaticHeroLogo sizes="100vw" />}>
+              <DemonzLogo
+                scrollProgress={scrollProgress}
+                active={inView && webglActive && !isMobile}
+                quality={webglQuality}
+                onContextLost={handleLogoContextLost}
+              />
+            </WebGLBoundary>
           ))}
       </div>
 
       {/* Animated Geometric Artifact (Mobile) */}
       <div className="flex md:hidden absolute inset-0 z-0 items-center justify-center pointer-events-none overflow-hidden">
-        {isMobile && !prefersReducedMotion && (
-          <DemonzEffectField
-            scrollProgress={scrollProgress}
-            active={inView && webglActive}
-          />
+        {showMobileEffect && (
+          <WebGLBoundary fallback={null}>
+            <DemonzEffectField
+              scrollProgress={scrollProgress}
+              active={inView && webglActive}
+              quality={webglQuality}
+              onSlowFrame={handleSlowFrame}
+              onContextLost={handleEffectContextLost}
+            />
+          </WebGLBoundary>
         )}
 
-        {isMobile && (
+        {mobileReady && (
           <div className="relative w-[min(86vw,400px,51.4svh)] aspect-[454/512] hero-mobile-artifact z-[1]">
-            {prefersReducedMotion ? (
-              <Image
-                src={assetPath("/assets/brand/demonz-logo-purple-transparent.webp")}
-                alt="DEMONZ Logo"
-                fill
-                sizes="(max-width: 767px) 86vw, 400px"
-                className="object-contain brand-logo"
-                priority
-              />
+            {mobileUsesStatic ? (
+              <StaticHeroLogo sizes={MOBILE_LOGO_SIZES} />
             ) : (
-              <DemonzLogo scrollProgress={scrollProgress} active={inView && webglActive} mobileFit />
+              <WebGLBoundary fallback={<StaticHeroLogo sizes={MOBILE_LOGO_SIZES} />}>
+                <DemonzLogo
+                  scrollProgress={scrollProgress}
+                  active={inView && webglActive}
+                  mobileFit
+                  quality={webglQuality}
+                  onContextLost={handleLogoContextLost}
+                />
+              </WebGLBoundary>
             )}
           </div>
         )}
